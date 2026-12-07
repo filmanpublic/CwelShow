@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Teleturniej</title>
+<meta name="theme-color" content="#0b0f26">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Teleturniej">
+<style>
+:root{--bg:#0b0f26;--card:#161b3d;--c2:#1f2650;--ac:#ffd24a;--vi:#7c5cff;--tx:#f1f3ff;--mu:#9aa1c9;--ok:#32d583;--no:#ff5d6c;--bd:#2f3770}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(1100px 560px at 15% -10%,#2b1b70 0,transparent 60%),var(--bg);color:var(--tx);padding:14px}
+.wrap{max-width:1200px;margin:0 auto}.narrow{max-width:780px;margin:0 auto}
+h1,h2,h3{margin:.2em 0 .5em}h3{font-size:1.05em;color:var(--ac)}.mu{color:var(--mu);font-size:.9em}.pad{padding:8px 12px}
+button,select,input,textarea{font:inherit;color:var(--tx);background:var(--c2);border:1px solid var(--bd);border-radius:10px;padding:9px 13px}
+input,textarea{width:100%}input[type=checkbox]{width:auto}select{max-width:100%}input.pts{width:90px}
+button{cursor:pointer;transition:.15s}button:hover:not(:disabled){border-color:var(--ac);transform:translateY(-1px)}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.pri{background:linear-gradient(135deg,var(--ac),#ffb020);color:#1b1500;border:0;font-weight:800}
+.ok{background:var(--ok);color:#032;border:0;font-weight:800}.no{background:var(--no);color:#2a0008;border:0;font-weight:800}
+.ghost{background:transparent}.big{padding:14px 24px;font-size:1.1em}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px;margin-bottom:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}.between{justify-content:space-between}
+.top{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}.top .sp{flex:1}
+.code{background:var(--ac);color:#111;padding:4px 14px;border-radius:10px;font-weight:900;letter-spacing:4px;font-size:1.3em}
+/* start */
+.hero{text-align:center;margin-top:5vh}.logo{font-size:3.4em}.hero h1{font-size:2.4em;margin:0}
+.tiles{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));margin-top:22px}
+.tile{display:flex;flex-direction:column;gap:6px;align-items:center;padding:26px 14px;border-radius:18px;background:var(--card);font-size:1.1em}
+.tile .ic{font-size:2.4em}.save{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;text-align:left;margin-top:18px;border-color:var(--ok)}
+/* kreator */
+.steps{display:flex;gap:8px;margin:12px 0}.stp{flex:1;padding:10px;border-radius:12px;background:var(--card);text-align:center;color:var(--mu);font-size:.9em}
+.stp span{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--c2);margin-right:6px;font-weight:700}
+.stp.on{color:var(--tx);outline:2px solid var(--vi)}.stp.done span{background:var(--ok);color:#012}
+.stepper{display:flex;align-items:center;gap:14px}.stepper b{font-size:1.8em;min-width:32px;text-align:center}.stepper button{width:44px;height:44px;font-size:1.4em;padding:0}
+.tgrid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.tin{display:flex;align-items:center;gap:8px;border-left:6px solid;border-radius:10px}.dot2{width:12px;height:12px;border-radius:50%;flex:none}
+.cat{border:1px solid var(--bd);border-radius:14px;margin:12px 0;overflow:hidden;background:#12173a}
+.cat-h{display:flex;gap:8px;padding:10px;background:linear-gradient(90deg,#3b2a9c,#2a2f78);align-items:center}.cat-h input{font-weight:700;background:rgba(0,0,0,.3)}
+.qr{display:grid;grid-template-columns:90px 1fr 1fr 42px;gap:8px;padding:8px 10px;align-items:start;border-top:1px solid var(--bd)}
+.qr textarea{resize:vertical}
+@media(max-width:720px){.qr{grid-template-columns:90px 1fr 42px}.qr .qa{grid-column:1/3}}
+.empty{border:2px dashed var(--bd);border-radius:14px;padding:26px;text-align:center;color:var(--mu);margin:12px 0}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{border:2px solid;border-radius:20px;padding:4px 14px}
+/* plansza */
+.bw{overflow-x:auto;padding-bottom:6px}.board{display:grid;gap:8px}
+.ch{background:linear-gradient(135deg,#4630c4,#2d3190);padding:12px 6px;text-align:center;font-weight:800;border-radius:10px;display:grid;place-items:center;min-height:54px}
+.cell{padding:20px 4px;font-size:1.5em;font-weight:900;color:var(--ac);background:linear-gradient(160deg,#243080,#161b55);border:1px solid #34408f}
+.cell.used{opacity:.12}.cell.cur{background:var(--ac);color:#111}
+.sc{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:14px}
+.team{border-radius:14px;padding:10px 12px;background:var(--card);border:1px solid var(--bd);border-top:6px solid;text-align:center}
+.team b{display:block;overflow:hidden;text-overflow:ellipsis}.team .n{font-size:2.2em;font-weight:900;display:block}.team button{padding:3px 10px;font-size:.8em}
+.host{display:grid;grid-template-columns:1fr 320px;gap:14px}@media(max-width:920px){.host{grid-template-columns:1fr}}
+.qcard{border-color:var(--ac)}.q{font-size:1.6em;line-height:1.35;margin:10px 0;white-space:pre-wrap}
+.ans{background:rgba(50,213,131,.12);border:1px solid var(--ok);border-radius:10px;padding:8px 12px;margin:8px 0}
+.tm{font-size:3.6em;font-weight:900;color:var(--ac);font-variant-numeric:tabular-nums}.tm.low{color:var(--no)}
+.log{max-height:240px;overflow:auto;font-size:.85em;color:var(--mu)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--no)}.dot.on{background:var(--ok)}
+.tv .cell{font-size:2.6em;padding:32px 4px}.tv .ch{font-size:1.4em}.tv .q{font-size:2.6em}.tv .team .n{font-size:3em}
+#bn{position:fixed;top:0;left:0;right:0;background:var(--no);color:#fff;text-align:center;padding:6px;display:none;z-index:60}#bn button{padding:2px 10px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.7);display:grid;place-items:center;z-index:50;padding:14px}
+.md{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:18px;max-width:560px;width:100%;max-height:90vh;overflow:auto}
+.md textarea{min-height:220px;font-family:ui-monospace,monospace;font-size:.85em}.end{justify-content:flex-end}
+</style></head>
+<body><div id="bn"></div><div id="app"></div>
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script>
+const $=s=>document.querySelector(s),app=$('#app');
+const COL=['#ff5d6c','#4da3ff','#32d583','#ffd24a','#b57cff','#ff9f43','#2ee6d6','#ff7eb6'];
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const mkStore=t=>{const m={};return{g:k=>{try{const v=window[t].getItem(k);if(v!==null)return v}catch(e){}return m[k]??null},
+ s:(k,v)=>{try{window[t].setItem(k,v)}catch(e){}m[k]=String(v)},d:k=>{try{window[t].removeItem(k)}catch(e){}delete m[k]}}};
+const LS=mkStore('localStorage'),SS=mkStore('sessionStorage');
+let DIP=null,S=null,P=null,D=null,peer,conns={},cl=null,role=null,audio,retry,tmr;
+const beep=(f=600,d=.15)=>{try{audio=audio||new AudioContext();const o=audio.createOscillator(),g=audio.createGain();o.frequency.value=f;o.connect(g);g.connect(audio.destination);g.gain.setValueAtTime(.15,audio.currentTime);o.start();o.stop(audio.currentTime+d)}catch(e){}};
+const gen=()=>Array.from({length:5},()=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[Math.random()*32|0]).join('');
+
+/* ---------- własne okna (systemowe bywają zablokowane) ---------- */
+function modal(html,btns){return new Promise(res=>{const o=document.createElement('div');o.className='ov';
+ o.innerHTML=`<div class="md" role="dialog" aria-modal="true">${html}<div class="row end">${btns.map((b,i)=>`<button class="${b.c||''}" data-i="${i}">${b.l}</button>`).join('')}</div></div>`;
+ o.addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;const x=btns[b.dataset.i];const v=x.get?x.get(o):x.v;o.remove();res(v)});
+ document.body.appendChild(o);const f=o.querySelector('input,textarea');if(f)f.focus()})}
+const ask=(msg,ok='OK',cls='pri')=>modal(`<p>${esc(msg)}</p>`,[{l:'Anuluj',v:false},{l:ok,c:cls,v:true}]);
+const tell=msg=>modal(`<p>${esc(msg)}</p>`,[{l:'OK',c:'pri',v:true}]);
+
+/* ---------- format pytań ---------- */
+const SAMPLE=`# Historia
+100 | W którym roku rozpoczęła się II wojna światowa? | 1939
+200 | Kto był pierwszym królem Polski? | Bolesław Chrobry
+300 | Jak nazywał się pierwszy prezydent USA? | George Washington
+# Nauka
+100 | Jaki symbol chemiczny ma złoto? | Au
+200 | Ile kości ma dorosły człowiek? | 206
+300 | Jaka planeta jest najbliżej Słońca? | Merkury`;
+function parse(t){const b=[];let c=null;t.split('\n').forEach(l=>{l=l.trim();if(!l)return;
+ if(l[0]=='#'){c={name:l.slice(1).trim(),qs:[]};b.push(c)}
+ else if(c){const p=l.split('|').map(x=>x.trim()),n=parseInt(p[0]);if(p.length>=3&&n>0)c.qs.push({pts:n,q:p.slice(1,-1).join(' | '),a:p[p.length-1],used:false})}});
+ b.forEach(c=>c.qs.sort((x,y)=>x.pts-y.pts));return b.filter(c=>c.qs.length)}
+const unparse=b=>b.map(c=>'# '+c.name+'\n'+c.qs.map(q=>q.pts+' | '+q.q+' | '+q.a).join('\n')).join('\n');
+function exportQ(board){const t=unparse(board);return modal(`<h3>Eksport pytań</h3><p class="mu">Skopiuj tekst albo pobierz plik. Możesz go później zaimportować.</p><textarea readonly>${esc(t)}</textarea>`,
+ [{l:'Zamknij',v:1},{l:'📋 Kopiuj',get:o=>{const x=o.querySelector('textarea');x.select();try{document.execCommand('copy')}catch(e){}}},
+  {l:'⬇ Pobierz plik',c:'pri',get:o=>{try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/plain'}));a.download='pytania.txt';a.click()}catch(e){}}}])}
+
+/* ---------- widoki wspólne ---------- */
+function boardHTML(p,act){
+ const rows=Math.max(...p.board.map(c=>c.qs.length));
+ let h=`<div class="bw"><div class="board" style="grid-template-columns:repeat(${p.board.length},minmax(105px,1fr))">`;
+ p.board.forEach(c=>h+=`<div class="ch">${esc(c.name)}</div>`);
+ for(let r=0;r<rows;r++)p.board.forEach((c,ci)=>{const q=c.qs[r];
+  h+=!q?'<div></div>':`<button class="cell ${q.used?'used':''} ${p.cur&&p.cur.c==ci&&p.cur.i==r?'cur':''}" ${act&&!q.used?`data-a="${act}" data-c="${ci}" data-i="${r}"`:'disabled'}>${q.pts}</button>`});
+ return h+'</div></div>'}
+const scoreHTML=(p,adj)=>`<div class="sc">${p.teams.map((t,i)=>`<div class="team" style="border-top-color:${COL[i]}"><b>${esc(t.name)}</b><span class="n">${t.score}</span>${adj?`<button data-a="adj" data-i="${i}" aria-label="Korekta punktów ${esc(t.name)}">± punkty</button>`:''}</div>`).join('')}</div>`;
+function wait(msg,back){app.className='';app.innerHTML=`<div class="narrow hero card"><p id="wm">${esc(msg)}</p><button data-a="${back}">← Anuluj</button></div>`}
+function banner(t,a){const b=$('#bn');b.innerHTML=esc(t)+` <button data-a="${a}">Wyjdź</button>`;b.style.display='block'}
+
+/* ---------- ekran startowy ---------- */
+function home(){role=null;app.className='';const sv=LS.g('qz-host');let info='';
+ if(sv){try{const z=JSON.parse(sv);info=`${z.mode=='local'?'Gra lokalna':'Gra online'} · drużyny: ${z.teams.length} · kategorie: ${z.board.length}`}catch(e){}}
+ app.innerHTML=`<div class="narrow hero"><div class="logo">🎤</div><h1>Teleturniej</h1><p class="mu">Quiz drużynowy z pełną kontrolą hosta. Działa bez serwera gry.</p>
+ ${sv?`<div class="card save"><div><b>Zapisana gra</b><div class="mu">${esc(info)}</div></div><div class="row"><button class="pri" data-a="resume">▶ Wznów</button><button class="no" data-a="delsave">🗑 Usuń</button></div></div>`:''}
+ ${DIP?'<p><button class="ok big" data-a="install">📲 Zainstaluj jako aplikację</button></p>':''}
+ <div class="tiles"><button class="tile" data-a="ilocal"><span class="ic">🖥</span><b>Gra lokalna</b><span class="mu">jedno urządzenie, wszyscy przy jednym ekranie</span></button>
+ <button class="tile" data-a="ihost"><span class="ic">🌐</span><b>Online: tworzę pokój</b><span class="mu">jesteś hostem, gracze dołączają kodem</span></button>
+ <button class="tile" data-a="ijoin"><span class="ic">🔑</span><b>Online: dołączam</b><span class="mu">wpisz kod od hosta</span></button></div></div>`}
+
+/* ---------- kreator gry ---------- */
+const defD=()=>({teams:['',''],cats:[],time:60,step:0,mode:'local'});
+const saveDraft=()=>LS.s('qz-draft',JSON.stringify(D));
+function openSetup(mode){try{D=JSON.parse(LS.g('qz-draft'))}catch(e){D=null}if(!D||!D.teams||!D.cats)D=defD();D.mode=mode;D.step=0;renderSetup()}
+const cleanCats=()=>D.cats.map(c=>({name:c.name.trim()||'Kategoria',qs:c.qs.filter(q=>q.q.trim()).map(q=>({pts:q.pts>0?q.pts:100,q:q.q.trim(),a:q.a.trim()||'—',used:false})).sort((x,y)=>x.pts-y.pts)})).filter(c=>c.qs.length);
+const catHTML=(c,ci)=>`<div class="cat"><div class="cat-h"><span>📂</span><input data-f="cname" data-ci="${ci}" placeholder="Nazwa kategorii" value="${esc(c.name)}">
+ <button data-a="upcat" data-ci="${ci}" ${ci==0?'disabled':''} aria-label="Kategoria wyżej">↑</button><button data-a="downcat" data-ci="${ci}" ${ci==D.cats.length-1?'disabled':''} aria-label="Kategoria niżej">↓</button>
+ <button class="no" data-a="delcat" data-ci="${ci}" aria-label="Usuń kategorię">🗑</button></div>
+ ${c.qs.map((q,qi)=>`<div class="qr"><input class="pts" type="number" min="1" step="10" data-f="pts" data-ci="${ci}" data-qi="${qi}" value="${q.pts}" aria-label="Punkty">
+ <textarea rows="2" data-f="q" data-ci="${ci}" data-qi="${qi}" placeholder="Treść pytania">${esc(q.q)}</textarea>
+ <input class="qa" data-f="a" data-ci="${ci}" data-qi="${qi}" placeholder="Odpowiedź (widzi tylko host)" value="${esc(q.a)}">
+ <button class="no" data-a="delq" data-ci="${ci}" data-qi="${qi}" aria-label="Usuń pytanie">✕</button></div>`).join('')||'<p class="mu pad">Ta kategoria nie ma jeszcze pytań.</p>'}
+ <div class="pad"><button data-a="addq" data-ci="${ci}">➕ Dodaj pytanie</button></div></div>`;
+function renderSetup(){const loc=D.mode=='local',st=D.step;let body='';
+ if(st==0)body=`<h3>Ile drużyn?</h3><div class="stepper"><button data-a="tminus" ${D.teams.length<=2?'disabled':''} aria-label="Mniej drużyn">−</button><b>${D.teams.length}</b><button data-a="tplus" ${D.teams.length>=8?'disabled':''} aria-label="Więcej drużyn">+</button><span class="mu">od 2 do 8</span></div>
+ <h3>Nazwy drużyn</h3><div class="tgrid">${D.teams.map((n,i)=>`<label class="tin" style="border-color:${COL[i]}"><span class="dot2" style="background:${COL[i]}"></span><input data-f="team" data-ti="${i}" placeholder="Drużyna ${i+1}" value="${esc(n)}"></label>`).join('')}</div>`;
+ else if(st==1)body=`<div class="row between"><h3 style="margin:0">Kategorie i pytania</h3><div class="row"><button data-a="impt">📥 Importuj</button><button data-a="expd">📤 Eksportuj</button><button data-a="sample">✨ Wczytaj przykład</button></div></div>
+ <p class="mu">Każda kategoria to kolumna na planszy, a pytania w niej układają się rosnąco według punktów. Gracze widzą tylko punkty.</p>
+ ${D.cats.map(catHTML).join('')||'<div class="empty">Nie ma jeszcze żadnej kategorii.<br>Dodaj pierwszą albo wczytaj przykład.</div>'}
+ <button class="pri big" data-a="addcat">➕ Dodaj kategorię</button>`;
+ else{const b=cleanCats(),n=b.reduce((s,c)=>s+c.qs.length,0);
+  body=`<h3>Podsumowanie</h3><div class="chips">${D.teams.map((t,i)=>`<span class="chip" style="border-color:${COL[i]}">${esc(t.trim()||'Drużyna '+(i+1))}</span>`).join('')}</div>
+  <p>Kategorie: <b>${b.length}</b> · pytania: <b>${n}</b></p><label class="mu" for="tt">Czas na odpowiedź (sekundy)</label><p><input id="tt" class="pts" type="number" min="5" step="5" data-f="time" value="${D.time}"></p>
+  <p class="mu">${loc?'Gra lokalna: wszystko robisz na tym urządzeniu.':'Po utworzeniu pokoju dostaniesz kod dla graczy.'}</p>`}
+ app.innerHTML=`<div class="narrow"><div class="top"><button class="ghost" data-a="home">← Menu</button><h2 style="margin:0">${loc?'🖥 Gra lokalna':'🌐 Gra online'}</h2></div>
+ <div class="steps">${['Drużyny','Pytania','Start'].map((s,i)=>`<div class="stp ${i==st?'on':''} ${i<st?'done':''}"><span>${i<st?'✓':i+1}</span>${s}</div>`).join('')}</div>
+ <div class="card">${body}</div>
+ <div class="row between">${st>0?'<button data-a="prev">← Wstecz</button>':'<span></span>'}${st<2?'<button class="pri big" data-a="next">Dalej →</button>':`<button class="ok big" data-a="create">🚀 ${loc?'Start gry':'Utwórz pokój'}</button>`}</div></div>`}
+document.addEventListener('input',e=>{const t=e.target,f=t.dataset&&t.dataset.f;if(!f||!D)return;const ci=+t.dataset.ci,qi=+t.dataset.qi;
+ if(f=='team')D.teams[+t.dataset.ti]=t.value;else if(f=='cname')D.cats[ci].name=t.value;
+ else if(f=='pts')D.cats[ci].qs[qi].pts=parseInt(t.value)||0;else if(f=='q')D.cats[ci].qs[qi].q=t.value;
+ else if(f=='a')D.cats[ci].qs[qi].a=t.value;else if(f=='time')D.time=parseInt(t.value)||60;saveDraft()});
+document.addEventListener('change',e=>{
+ if(role=='host'&&S&&e.target.dataset.p){S.players[e.target.dataset.p].team=+e.target.value;log('Przeniesiono: '+S.players[e.target.dataset.p].name+' → '+S.teams[+e.target.value].name);commit()}
+ if(role=='host'&&S&&S.cur&&e.target.id=='pt'){S.cur.award=+e.target.value;save()}});
+const edit=(fn,focus)=>{fn();saveDraft();renderSetup();if(focus)focus()};
+
+/* ---------- akcje ---------- */
+const H={ // akcje hosta w grze
+ approve(){S.cur.status='live';S.time=S.tdef||60;S.running=false;log('Odsłonięto: '+S.board[S.cur.c].name+' za '+cq().pts);beep(700)},
+ reject(){log('Odrzucono wybór pytania');S.cur=null},
+ start(){S.running=!S.running;log(S.running?'Start czasu':'Stop czasu');beep(500)},
+ plus(){S.time+=10;log('+10 s')},
+ minus(){S.time=Math.max(0,S.time-10);log('−10 s')},
+ good(){const q=cq(),t=S.cur.award;S.teams[t].score+=q.pts;q.used=true;log(`DOBRZE: ${S.teams[t].name} +${q.pts}`);S.cur=null;S.running=false;beep(880,.4)},
+ bad(){const q=cq();q.used=true;log(`ŹLE / bez punktów, pytanie przepada (${q.pts})`);S.cur=null;S.running=false;beep(180,.5)},
+ back(){log('Pytanie odłożone na planszę');S.cur=null;S.running=false},
+ hpick(b){S.cur={c:+b.dataset.c,i:+b.dataset.i,by:null,team:0,award:0,status:'live'};S.time=S.tdef||60;S.running=false;log('Host odsłonił pytanie');beep(700)},
+ async adj(b){const i=+b.dataset.i;const v=await modal(`<h3>Korekta punktów</h3><p>${esc(S.teams[i].name)}: dodaj lub odejmij punkty (np. 50 albo −50).</p><input type="number" step="10" placeholder="np. 50">`,[{l:'Anuluj',v:null},{l:'Zastosuj',c:'pri',get:o=>parseInt(o.querySelector('input').value)}]);
+  if(!v)return false;S.teams[i].score+=v;log(`Korekta: ${S.teams[i].name} ${v>0?'+':''}${v}`)},
+ async exp(){await exportQ(S.board);return false},
+ async menu(){if(S.mode!='local'&&Object.keys(conns).length&&!await ask('Gracze zostaną rozłączeni. Wyjść do menu? Zapis gry zostanie.','Wyjdź'))return false;leaveHost(false);return false},
+ async end(){if(!await ask('Zakończyć grę i USUNĄĆ zapis? Tego nie da się cofnąć.','Zakończ i usuń','no'))return false;leaveHost(true);return false},
+ async kick(b){const k=b.dataset.p,p=S.players[k];if(!p||!await ask('Usunąć gracza '+p.name+' z gry?','Usuń','no'))return false;log('Usunięto gracza: '+p.name);const c=conns[k];delete S.players[k];delete conns[k];
+  if(c){try{c.send({t:'bye',why:'Host usunął Cię z gry.'})}catch(e){}setTimeout(()=>{try{c.close()}catch(e){}},300)}}
+};
+const A={
+ async install(){if(!DIP)return;DIP.prompt();try{await DIP.userChoice}catch(e){}DIP=null;if($('.tiles'))home()},
+ ilocal(){openSetup('local')},ihost(){openSetup('online')},home(){home()},
+ prev(){D.step--;renderSetup()},
+ next(){if(D.step==1&&!cleanCats().length)return tell('Dodaj przynajmniej jedną kategorię z jednym pytaniem (z wpisaną treścią).');D.step++;renderSetup()},
+ tplus(){edit(()=>D.teams.length<8&&D.teams.push(''))},tminus(){edit(()=>D.teams.length>2&&D.teams.pop())},
+ addcat(){edit(()=>D.cats.push({name:'',qs:[{pts:100,q:'',a:''}]}),()=>{const e=document.querySelectorAll('[data-f=cname]');e[e.length-1].focus()})},
+ delcat(b){const ci=+b.dataset.ci;edit(()=>D.cats.splice(ci,1))},
+ upcat(b){const ci=+b.dataset.ci;edit(()=>{if(ci>0)[D.cats[ci-1],D.cats[ci]]=[D.cats[ci],D.cats[ci-1]]})},
+ downcat(b){const ci=+b.dataset.ci;edit(()=>{if(ci<D.cats.length-1)[D.cats[ci+1],D.cats[ci]]=[D.cats[ci],D.cats[ci+1]]})},
+ addq(b){const ci=+b.dataset.ci,c=D.cats[ci];edit(()=>c.qs.push({pts:(Math.max(0,...c.qs.map(q=>q.pts))||0)+100,q:'',a:''}),()=>{const t=document.querySelectorAll('.cat')[ci].querySelectorAll('textarea');t[t.length-1].focus()})},
+ delq(b){edit(()=>D.cats[+b.dataset.ci].qs.splice(+b.dataset.qi,1))},
+ sample(){edit(()=>D.cats.push(...parse(SAMPLE).map(c=>({name:c.name,qs:c.qs.map(q=>({pts:q.pts,q:q.q,a:q.a}))}))))},
+ async impt(){const t=await modal(`<h3>Importuj z tekstu</h3><p class="mu">Format: linia <b># Kategoria</b>, potem linie <b>punkty | pytanie | odpowiedź</b>.</p><textarea placeholder="# Historia&#10;100 | Pytanie? | Odpowiedź"></textarea>`,[{l:'Anuluj',v:null},{l:'Importuj',c:'pri',get:o=>o.querySelector('textarea').value}]);
+  if(t==null)return;const b=parse(t);if(!b.length)return tell('Nie znalazłem poprawnych pytań w tym tekście.');
+  edit(()=>D.cats.push(...b.map(c=>({name:c.name,qs:c.qs.map(q=>({pts:q.pts,q:q.q,a:q.a}))}))))},
+ async expd(){const b=cleanCats();if(!b.length)return tell('Najpierw dodaj jakieś pytania.');await exportQ(b)},
+ create(){const board=cleanCats();if(!board.length)return tell('Dodaj przynajmniej jedną kategorię z pytaniem.');
+  const teams=D.teams.map((n,i)=>({name:n.trim()||'Drużyna '+(i+1),score:0})),tm=Math.max(5,D.time||60);
+  S={mode:D.mode,code:D.mode=='local'?null:gen(),teams,players:{},board,cur:null,time:tm,tdef:tm,running:false,log:[]};role='host';
+  D.mode=='local'?startLocal():openHost(S.code,true)},
+ async resume(){let z;try{z=JSON.parse(LS.g('qz-host'))}catch(e){}
+  if(!z||!z.teams||!z.board){LS.d('qz-host');home();return tell('Zapis jest uszkodzony i został usunięty.')}
+  S=z;S.running=false;role='host';S.mode=='local'?startLocal():openHost(S.code,false)},
+ async delsave(){if(await ask('Usunąć zapisaną grę? Tego nie da się cofnąć.','Usuń','no')){LS.d('qz-host');home()}},
+ abort(){leaveHost(false)},
+ async leave(){if(!P||await ask('Wyjść z gry?','Wyjdź'))leaveClient()},
+ ijoin(){app.innerHTML=`<div class="narrow"><div class="top"><button class="ghost" data-a="home">← Menu</button><h2 style="margin:0">🔑 Dołącz do gry</h2></div>
+  <div class="card"><label class="mu" for="jc">Kod pokoju</label><p><input id="jc" placeholder="np. K7M2Q" style="text-transform:uppercase;text-align:center;font-size:1.6em;letter-spacing:4px" maxlength="5"></p>
+  <label class="mu" for="jn">Twoje imię</label><p><input id="jn" placeholder="Imię lub pseudonim"></p>
+  <p><label><input type="checkbox" id="jt"> Widok TV (tylko oglądanie, np. na duży ekran)</label></p><button class="pri big" data-a="go">Wejdź do gry</button></div></div>`;$('#jc').focus()},
+ go(){const code=$('#jc').value.trim().toUpperCase(),tv=$('#jt').checked,name=$('#jn').value.trim()||(tv?'TV':'');
+  if(!code||!name)return tell('Podaj kod pokoju i swoje imię.');
+  cl={code,name,tv,tok:SS.g('qzt')||(SS.s('qzt',(tv?'tv':'p')+Math.random().toString(36).slice(2,10)),SS.g('qzt'))};
+  SS.d('qzok');SS.s('qzj',JSON.stringify({code,name,tv}));connect()},
+ pick(b){cl.conn.send({t:'pick',c:+b.dataset.c,i:+b.dataset.i})}
+};
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
+ if(A[a])return A[a](b);
+ if(role=='host'&&S&&H[a]){if(await H[a](b)===false)return;commit()}});
+document.addEventListener('keydown',e=>{if(e.key=='Enter'&&(e.target.id=='jc'||e.target.id=='jn'))A.go()});
+addEventListener('beforeunload',e=>{if(role=='host'&&S){e.preventDefault();e.returnValue=''}});
+
+/* ---------- HOST ---------- */
+const cq=()=>S.board[S.cur.c].qs[S.cur.i];
+const log=t=>{S.log.unshift(new Date().toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-digit',second:'2-digit'})+'  '+t);S.log.length=Math.min(S.log.length,150)};
+const save=()=>LS.s('qz-host',JSON.stringify(S));
+function pub(){const c=S.cur;return{teams:S.teams,
+ players:Object.entries(S.players).filter(([k,p])=>!p.tv).map(([k,p])=>({id:k,name:p.name,team:p.team,on:!!(conns[k]&&conns[k].open)})),
+ board:S.board.map(x=>({name:x.name,qs:x.qs.map(q=>({pts:q.pts,used:q.used}))})),
+ cur:c&&{c:c.c,i:c.i,by:c.by&&S.players[c.by]?S.players[c.by].name:'host',team:c.team,status:c.status,pts:cq().pts,q:c.status=='live'?cq().q:null},
+ time:S.time,run:S.running}}
+const bcast=()=>{const s=pub();for(const k in conns)if(conns[k].open)conns[k].send({t:'s',s})};
+const commit=()=>{save();bcast();renderHost()};
+function openHost(code,fresh){
+ let opened=false;wait('Tworzę pokój… łączenie z brokerem PeerJS','abort');
+ setTimeout(()=>{const e=$('#wm');if(!opened&&e&&role=='host')e.textContent+=' (trwa dłużej niż zwykle, sprawdź internet)'},10000);
+ peer=new Peer('qz-'+code);
+ peer.on('open',()=>{if(!S)return;opened=true;S.code=code;save();renderHost()});
+ peer.on('disconnected',()=>{try{peer.reconnect()}catch(e){}});
+ peer.on('error',e=>{if(!S)return;
+  if(e.type=='unavailable-id'){if(fresh)return openHost(gen(),true);wait('Ten kod jest zajęty (czy gra jest otwarta w innej karcie?)','abort')}
+  else if(!opened)wait('Nie udało się połączyć: '+e.type,'abort');else banner('Problem z połączeniem: '+e.type,'menu')});
+ peer.on('connection',c=>c.on('data',m=>onMsg(c,m)));
+ startTimer()}
+function leaveHost(del){
+ for(const k in conns){try{conns[k].send({t:'bye',why:del?'Host zakończył grę.':'Host wyszedł z gry.'})}catch(e){}}
+ const pr=peer;setTimeout(()=>{try{pr&&pr.destroy()}catch(e){}},300);
+ clearInterval(tmr);tmr=null;if(del)LS.d('qz-host');
+ conns={};S=null;peer=null;$('#bn').style.display='none';home()}
+function startLocal(){startTimer();commit()}
+function startTimer(){if(tmr)return;tmr=setInterval(()=>{if(!S||!S.running)return;S.time--;
+  if(S.time<=0){S.time=0;S.running=false;log('Koniec czasu');beep(200,.7);return commit()}
+  const e=$('#tm');if(e){e.textContent=S.time;e.classList.toggle('low',S.time<=10)}for(const k in conns)if(conns[k].open)conns[k].send({t:'tm',time:S.time})},1000)}
+function onMsg(c,m){if(!S)return;
+ if(m.t=='join'){const k=m.tok;let p=S.players[k];
+  if(!p){const cnt=S.teams.map((_,i)=>Object.values(S.players).filter(x=>!x.tv&&x.team==i).length);
+   p=S.players[k]={name:m.name,team:cnt.indexOf(Math.min(...cnt)),tv:!!m.tv};log(p.tv?'Dołączył widok TV':m.name+' dołączył(a) do: '+S.teams[p.team].name)}
+  else p.name=m.name||p.name;
+  conns[k]=c;c.tok=k;c.on('close',()=>{if(conns[k]===c){delete conns[k];commit()}});commit()}
+ else if(m.t=='leave'){const p=S.players[c.tok];if(p)log(p.name+' wyszedł(-ła)')}
+ else if(m.t=='pick'){const p=S.players[c.tok];if(!p||p.tv||S.cur)return;const q=S.board[m.c]&&S.board[m.c].qs[m.i];if(!q||q.used)return;
+  S.cur={c:m.c,i:m.i,by:c.tok,team:p.team,award:p.team,status:'pending'};log(`${p.name} wybiera: ${S.board[m.c].name} za ${q.pts}`);beep(500);commit()}}
+function renderHost(){const p=pub(),c=S.cur,online=S.mode!='local';let cur='';
+ if(c){const q=cq();cur=`<div class="card qcard"><div class="mu">${esc(S.board[c.c].name)} · <b>${q.pts} pkt</b>${c.by?` · wybrał(a): ${esc(p.cur.by)} (${esc(S.teams[c.team].name)})`:''}</div>
+  <div class="q">${esc(q.q)}</div><div class="ans">🔑 Odpowiedź: <b>${esc(q.a)}</b></div>
+  ${c.status=='pending'?`<div class="row"><button class="ok big" data-a="approve">✔ Zatwierdź wybór</button><button class="no" data-a="reject">✖ Odrzuć</button></div>`:
+  `<div class="tm ${S.time<=10?'low':''}" id="tm">${S.time}</div>
+  <div class="row"><button class="pri" data-a="start" ${!S.running&&S.time<=0?'disabled':''}>${S.running?'⏸ Stop':'▶ Start czasu'}</button><button data-a="minus">−10 s</button><button data-a="plus">+10 s</button></div>
+  <div class="row"><label for="pt" class="mu">Punkty dla:</label><select id="pt">${S.teams.map((t,i)=>`<option value="${i}" ${i==c.award?'selected':''}>${esc(t.name)}</option>`).join('')}</select>
+  <button class="ok" data-a="good">✔ Dobra (+${q.pts})</button><button class="no" data-a="bad">✖ Zła / bez punktów</button><button class="ghost" data-a="back">↩ Odłóż</button></div>`}</div>`}
+ app.className='';
+ app.innerHTML=`<div class="wrap"><div class="top">${online?`<span class="code">${S.code}</span><span class="mu">kod dla graczy</span>`:`<b>🖥 Gra lokalna</b>`}<span class="sp"></span>
+ <button data-a="exp">📤 Eksport pytań</button><button data-a="menu">← Wyjdź do menu</button><button class="no" data-a="end">🗑 Zakończ i usuń zapis</button></div>
+ <div class="host"><div>${scoreHTML(p,true)}${cur}${boardHTML(p,c?'':'hpick')}</div>
+ <div>${online?`<div class="card"><h3>Gracze</h3>${p.players.map(x=>`<div class="row"><span class="dot ${x.on?'on':''}"></span><span style="flex:1">${esc(x.name)}</span>
+  <select data-p="${x.id}" aria-label="Drużyna gracza ${esc(x.name)}">${S.teams.map((t,i)=>`<option value="${i}" ${i==x.team?'selected':''}>${esc(t.name)}</option>`).join('')}</select><button data-a="kick" data-p="${x.id}" aria-label="Usuń gracza ${esc(x.name)}">✕</button></div>`).join('')||'<span class="mu">Nikt jeszcze nie dołączył. Gracze wybierają „Online: dołączam” i wpisują kod.</span>'}</div>`:''}
+ <div class="card"><h3>Historia</h3><div class="log">${S.log.map(l=>`<div>${esc(l)}</div>`).join('')||'<span class="mu">Tu pojawią się zdarzenia z gry.</span>'}</div></div></div></div></div>`}
+
+/* ---------- GRACZ / TV ---------- */
+function connect(){if(!P)wait('Łączenie…','leave');role='client';
+ try{peer&&peer.destroy()}catch(e){}
+ const my=peer=new Peer();
+ peer.on('open',()=>{const c=peer.connect('qz-'+cl.code,{reliable:true});cl.conn=c;
+  c.on('open',()=>{$('#bn').style.display='none';c.send({t:'join',tok:cl.tok,name:cl.name,tv:cl.tv})});
+  c.on('data',onClient);c.on('close',()=>{if(peer===my)lost()})});
+ peer.on('error',e=>{if(peer!==my||!cl)return;if(e.type=='peer-unavailable'&&!SS.g('qzok'))leaveClient('Nie ma takiego pokoju. Sprawdź kod.');else lost()})}
+function lost(){if(!cl)return;banner('Rozłączono, łączę ponownie…','leave');clearTimeout(retry);retry=setTimeout(()=>{if(cl)connect()},2500)}
+function leaveClient(msg){clearTimeout(retry);const pr=peer,c=cl&&cl.conn;
+ try{c&&c.open&&c.send({t:'leave'})}catch(e){}
+ setTimeout(()=>{try{c&&c.close();pr&&pr.destroy()}catch(e){}},300);
+ SS.d('qzj');SS.d('qzok');cl=null;P=null;peer=null;$('#bn').style.display='none';home();if(msg)tell(msg)}
+function onClient(m){
+ if(m.t=='bye')return leaveClient(m.why);
+ if(m.t=='s'){const old=P;P=m.s;SS.s('qzok','1');if(!old||!old.cur||old.cur.status!='live')if(P.cur&&P.cur.status=='live')beep(700);if(old&&old.time>0&&P.time==0)beep(200,.7);renderClient()}
+ else if(m.t=='tm'&&P){P.time=m.time;const e=$('#tm');if(e){e.textContent=m.time;e.classList.toggle('low',m.time<=10)}}}
+function renderClient(){const p=P,c=p.cur,me=p.players.find(x=>x.id==cl.tok);let q='';
+ if(c)q=`<div class="card qcard"><div class="mu">${esc(p.board[c.c].name)} · <b>${c.pts} pkt</b> · wybrał(a): ${esc(c.by)}</div>
+  ${c.status=='live'?`<div class="q">${esc(c.q)}</div><div class="tm ${p.time<=10?'low':''}" id="tm">${p.time}</div>`:`<div class="q">Czekam na zatwierdzenie przez hosta…</div>`}</div>`;
+ app.className=cl.tv?'tv':'';
+ app.innerHTML=`<div class="wrap"><div class="top"><b>${cl.tv?'📺 Widok TV':esc(cl.name)}</b>${me?`<span style="color:${COL[me.team]}">● ${esc(p.teams[me.team].name)}</span>`:''}<span class="mu">pokój ${esc(cl.code)}</span><span class="sp"></span><button data-a="leave">← Wyjdź</button></div>
+ ${scoreHTML(p,false)}${q}${boardHTML(p,!cl.tv&&!c?'pick':'')}</div>`}
+
+/* ---------- aplikacja (PWA) ---------- */
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();DIP=e;if($('.tiles'))home()});
+addEventListener('appinstalled',()=>{DIP=null;if($('.tiles'))home()});
+if('serviceWorker' in navigator&&(location.protocol=='https:'||location.hostname=='localhost'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+
+/* ---------- start ---------- */
+if(SS.g('qzj')){try{cl=JSON.parse(SS.g('qzj'));cl.tok=SS.g('qzt');connect()}catch(e){home()}}else home();
+</script></body></html>
