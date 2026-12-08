@@ -112,17 +112,15 @@ input:focus,textarea:focus,select:focus{border-color:var(--cy)}
 details{margin-top:10px}summary{cursor:pointer;color:var(--ac);font-weight:700}.skd{padding:7px 0;border-top:1px solid var(--bd)}.skd:first-of-type{margin-top:8px}
 .log{max-height:420px;overflow:auto;font-size:.85em;color:var(--mu)}.log div{padding:3px 0;border-top:1px solid rgba(255,255,255,.05)}
 /* gracz */
-.play{display:grid;grid-template-columns:minmax(0,1fr) 350px;grid-template-areas:"qa sk" "bd sk";gap:16px;align-items:start}
-.play.nosk{grid-template-columns:1fr;grid-template-areas:"qa" "bd"}
-.play>.qa{grid-area:qa}.play>.sks{grid-area:sk;position:sticky;top:12px}.play>.bd{grid-area:bd}.sks .card{margin-bottom:0}
-@media(max-width:980px){.play,.play.skmin{grid-template-columns:1fr;grid-template-areas:"qa" "sk" "bd"}.play>.sks{position:static}}
-.skl{display:grid;gap:10px;margin-top:6px}
+.play{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"qa" "bd" "sk";gap:16px;align-items:start}
+.play.nosk{grid-template-areas:"qa" "bd"}
+.play>.qa{grid-area:qa}.play>.sks{grid-area:sk;min-width:0}.play>.bd{grid-area:bd}.sks .card{margin-bottom:0}
+.skl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px;margin-top:6px}
 .chipw{display:inline-flex;align-items:center;gap:3px}.chipb.x{padding:5px 10px;min-width:32px;min-height:30px;border-color:var(--no)}
 .sktog{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;margin:0;padding:6px 4px;text-align:left;font-size:1.05em;font-weight:800;background:transparent;border:0;border-radius:12px;color:inherit;cursor:pointer;box-shadow:none}
 .sktog .tt{flex:1;min-width:0}.sktog .bdg{background:var(--ok);color:#04230f;border-radius:99px;padding:1px 9px;font-size:.85em;font-weight:900}.sktog .chev{font-size:1.15em;color:var(--mu)}
 .sktog.hot{animation:pl .7s infinite alternate}
 .limt{margin:0 4px 4px}.card.skoff{padding-top:6px;padding-bottom:6px}.card.skoff>:not(.sktog){display:none}
-.play.skmin{grid-template-columns:minmax(0,1fr) 220px}
 .skc{display:grid;grid-template-columns:46px 1fr auto;gap:12px;align-items:center;padding:12px;border-radius:16px;background:var(--card2);border:1px solid var(--bd)}
 .skc .ic{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;font-size:1.5em;background:rgba(139,92,255,.3)}
 .skc.on{border-color:var(--ok);box-shadow:0 0 20px rgba(52,227,154,.22)}
@@ -542,7 +540,7 @@ function renderClient(){const p=P,c=p.cur,me=p.players.find(x=>x.id==cl.tok),t=p
   ${my.length?`<div class="skl">${my.map(x=>{const d=SK[x.id];return `<div class="skc ${x.ok?'on':''} ${x.ok&&x.id=='przejmij'?'hot':''}"><span class="ic">${d.i}</span><div><b>${esc(d.n)}${x.n>1?` <span class="cnt">×${x.n}</span>`:''}</b><div class="mu">${esc(d.d)}</div><div class="when">${x.ok?'✅ Możesz użyć teraz':'⏳ '+(x.why&&/Limit/.test(x.why)?esc(x.why):'Kiedy: '+esc(d.w))}</div></div><button class="${x.ok?'ok':''}" data-a="use" data-id="${x.id}" ${x.ok?'':'disabled'}>Użyj</button></div>`}).join('')}</div>`:'<p class="mu">Nie masz teraz żadnych umiejętności. Host może Ci je przyznać.</p>'}</div>`:'';
  app.className=tv?'tv':'';
  app.innerHTML=`<div class="wrap"><div class="top"><img class="brand" src="icon-192.png" alt=""><b>${tv?'📺 Widok TV':esc(cl.name)}</b>${me&&me.team!=null?`<span style="color:${COL[me.team]}">● ${esc(p.teams[me.team].name)}${p.leaders[me.team]==cl.tok?' ⭐ lider':''}</span>`:''}<span class="mu">pokój ${esc(cl.code)}</span><span class="sp"></span><button data-a="snd" aria-label="Dźwięk">${SND?'🔊':'🔇'}</button><button data-a="leave">← Wyjdź</button></div>
- ${scoreHTML(p,false,me&&me.team!=null?me.team:null)}<div class="play ${sks?'':'nosk'} ${sks&&SKC?'skmin':''}"><div class="qa">${qa}</div>${sks?`<aside class="sks">${sks}</aside>`:''}<div class="bd">${boardHTML(p,canPick?'pick':'')}</div></div></div>`}
+ ${scoreHTML(p,false,me&&me.team!=null?me.team:null)}<div class="play ${sks?'':'nosk'}"><div class="qa">${qa}</div>${sks?`<aside class="sks">${sks}</aside>`:''}<div class="bd">${boardHTML(p,canPick?'pick':'')}</div></div></div>`}
 
 /* ---------- aplikacja (PWA) ---------- */
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();DIP=e;if($('.tiles'))home()});
