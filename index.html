@@ -115,8 +115,14 @@ details{margin-top:10px}summary{cursor:pointer;color:var(--ac);font-weight:700}.
 .play{display:grid;grid-template-columns:minmax(0,1fr) 350px;grid-template-areas:"qa sk" "bd sk";gap:16px;align-items:start}
 .play.nosk{grid-template-columns:1fr;grid-template-areas:"qa" "bd"}
 .play>.qa{grid-area:qa}.play>.sks{grid-area:sk;position:sticky;top:12px}.play>.bd{grid-area:bd}.sks .card{margin-bottom:0}
-@media(max-width:980px){.play{grid-template-columns:1fr;grid-template-areas:"qa" "sk" "bd"}.play>.sks{position:static}}
+@media(max-width:980px){.play,.play.skmin{grid-template-columns:1fr;grid-template-areas:"qa" "sk" "bd"}.play>.sks{position:static}}
 .skl{display:grid;gap:10px;margin-top:6px}
+.chipw{display:inline-flex;align-items:center;gap:3px}.chipb.x{padding:5px 10px;min-width:32px;min-height:30px;border-color:var(--no)}
+.sktog{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;margin:0;padding:6px 4px;text-align:left;font-size:1.05em;font-weight:800;background:transparent;border:0;border-radius:12px;color:inherit;cursor:pointer;box-shadow:none}
+.sktog .tt{flex:1;min-width:0}.sktog .bdg{background:var(--ok);color:#04230f;border-radius:99px;padding:1px 9px;font-size:.85em;font-weight:900}.sktog .chev{font-size:1.15em;color:var(--mu)}
+.sktog.hot{animation:pl .7s infinite alternate}
+.limt{margin:0 4px 4px}.card.skoff{padding-top:6px;padding-bottom:6px}.card.skoff>:not(.sktog){display:none}
+.play.skmin{grid-template-columns:minmax(0,1fr) 220px}
 .skc{display:grid;grid-template-columns:46px 1fr auto;gap:12px;align-items:center;padding:12px;border-radius:16px;background:var(--card2);border:1px solid var(--bd)}
 .skc .ic{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;font-size:1.5em;background:rgba(139,92,255,.3)}
 .skc.on{border-color:var(--ok);box-shadow:0 0 20px rgba(52,227,154,.22)}
@@ -274,9 +280,12 @@ const H={ // akcje hosta w grze
  retry(){const c=S.cur;if(!c||!c.life)return false;c.life=0;startQ(c.team);log('Zła odpowiedź, druga szansa: '+S.teams[c.award].name)},
  closewin(){if(!S.cur||S.cur.status!='window')return false;log('Okno przejęcia zamknięte');fin()},
  newround(){dropFx(false);S.used=S.teams.map(()=>0);S.shield=S.teams.map(()=>false);S.round++;log('Nowa runda: '+S.round)},
+ take(b){const id=b.dataset.id,k=b.dataset.p;if(!SK[id])return false;
+  if(k){if(!S.players[k]||!((S.pinv[k]||{})[id]>0))return false;S.pinv[k][id]--;log(`Zabrano umiejętność ${SK[id].n}: gracz ${S.players[k].name}`)}
+  else{const t=+b.dataset.t;if(!S.teams[t]||!(S.inv[t][id]>0))return false;S.inv[t][id]--;log(`Zabrano umiejętność ${SK[id].n}: ${S.teams[t].name}`)}},
  async huse(b){const t=+b.dataset.t,id=b.dataset.id;let tg=null;if(SK[id].tg){tg=await pickTeam(S.teams,t);if(tg==null)return false}const e=useSkill(t,id,tg,null,true);if(e){await tell(e);return false}},
- async grant(){const o=S.teams.map((t,i)=>`<option value="t${i}">Drużyna: ${esc(t.name)}</option>`).join('')+Object.entries(S.players).filter(([k,p])=>!p.tv).map(([k,p])=>`<option value="p${k}">Gracz: ${esc(p.name)}</option>`).join('');
-  const v=await modal(`<h3>Daj / zabierz umiejętność</h3><p class="mu">Umiejętność gracza może użyć tylko on.</p><select id="gm"><option value="1">Daj</option><option value="-1">Zabierz</option></select> <select id="gt">${o}</select> <select id="gs">${Object.entries(SK).map(([k,d])=>`<option value="${k}">${d.i} ${d.n}</option>`).join('')}</select> <input id="gn" type="number" min="1" value="1">`,[{l:'Anuluj',v:null},{l:'Zastosuj',c:'pri',get:o=>({t:o.querySelector('#gt').value,s:o.querySelector('#gs').value,n:Math.abs(parseInt(o.querySelector('#gn').value)||0)*(+o.querySelector('#gm').value)})}]);
+ async grant(b){const o=S.teams.map((t,i)=>`<option value="t${i}">Drużyna: ${esc(t.name)}</option>`).join('')+Object.entries(S.players).filter(([k,p])=>!p.tv).map(([k,p])=>`<option value="p${k}">Gracz: ${esc(p.name)}</option>`).join('');
+  const v=await modal(`<h3>Daj / zabierz umiejętność</h3><p class="mu">Umiejętność gracza może użyć tylko on.</p><select id="gm"><option value="1">Daj</option><option value="-1" ${b&&b.dataset&&b.dataset.m=='-1'?'selected':''}>Zabierz</option></select> <select id="gt">${o}</select> <select id="gs">${Object.entries(SK).map(([k,d])=>`<option value="${k}">${d.i} ${d.n}</option>`).join('')}</select> <input id="gn" type="number" min="1" value="1">`,[{l:'Anuluj',v:null},{l:'Zastosuj',c:'pri',get:o=>({t:o.querySelector('#gt').value,s:o.querySelector('#gs').value,n:Math.abs(parseInt(o.querySelector('#gn').value)||0)*(+o.querySelector('#gm').value)})}]);
   if(!v||!v.n)return false;const g=(m,k)=>{m[k]=Math.max(0,(m[k]||0)+v.n)};if(v.n>0){if(S.sk[v.s])S.sk[v.s].on=true;else S.sk[v.s]={on:true,n:0}}
   if(v.t[0]=='t'){g(S.inv[+v.t.slice(1)],v.s);log(`Umiejętność ${SK[v.s].n} ${v.n>0?'+':''}${v.n}: ${S.teams[+v.t.slice(1)].name}`)}
   else{const k=v.t.slice(1);S.pinv[k]=S.pinv[k]||{};g(S.pinv[k],v.s);log(`Umiejętność ${SK[v.s].n} ${v.n>0?'+':''}${v.n}: gracz ${S.players[k]?S.players[k].name:'?'}`)}},
@@ -334,6 +343,7 @@ const A={
   SS.d('qzok');SS.s('qzj',JSON.stringify({code,name,tv}));connect()},
  pick(b){cl.conn.send({t:'pick',c:+b.dataset.c,i:+b.dataset.i})},
  jteam(b){cl.conn.send({t:'team',i:+b.dataset.i})},
+ sktog(){SKC=!SKC;SS.s('qzsk',SKC?'1':'0');if(cl&&P)renderClient()},
  async use(b){const id=b.dataset.id;let tg=null;if(SK[id].tg){const me=P.players.find(x=>x.id==cl.tok);tg=await pickTeam(P.teams,me?me.team:-1);if(tg==null)return}cl.conn.send({t:'use',id,tg})},
  htab(b){HT=b.dataset.t;if(S&&role=='host')renderHost()},
  snd(b){SND=!SND;LS.s('qz-snd',SND?'1':'0');b.textContent=SND?'🔊':'🔇';if(SND)beep(880,.12)},
@@ -351,7 +361,7 @@ addEventListener('beforeunload',e=>{if(role=='host'&&S){e.preventDefault();e.ret
 const cq=()=>S.board[S.cur.c].qs[S.cur.i];
 const log=t=>{S.log.unshift(new Date().toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-digit',second:'2-digit'})+'  '+t);S.log.length=Math.min(S.log.length,150)};
 const save=()=>LS.s('qz-host',JSON.stringify(S));
-const UL={approve:'zatwierdzenie pytania',reject:'odrzucenie wyboru',good:'dobra odpowiedź',bad:'zła odpowiedź',back:'odłożenie pytania',hpick:'odsłonięcie pytania',adj:'korekta punktów',turn:'nadanie tury',nextturn:'następna tura',noturn:'zdjęcie tury',renew:'odnowienie czasu na wybór',pick:'wybór pytania przez gracza',skill:'użycie umiejętności',nopen:'zła bez kary',retry:'druga szansa',closewin:'zamknięcie okna',grant:'zmiana umiejętności',newround:'nowa runda'};
+const UL={approve:'zatwierdzenie pytania',reject:'odrzucenie wyboru',good:'dobra odpowiedź',bad:'zła odpowiedź',back:'odłożenie pytania',hpick:'odsłonięcie pytania',adj:'korekta punktów',turn:'nadanie tury',nextturn:'następna tura',noturn:'zdjęcie tury',renew:'odnowienie czasu na wybór',pick:'wybór pytania przez gracza',skill:'użycie umiejętności',nopen:'zła bez kary',retry:'druga szansa',closewin:'zamknięcie okna',grant:'zmiana umiejętności',take:'zabranie umiejętności',newround:'nowa runda'};
 const pushSnap=a=>{UND.push({l:UL[a],s:JSON.stringify({teams:S.teams,board:S.board,cur:S.cur,turn:S.turn,time:S.time,tdef:S.tdef,inv:S.inv,pinv:S.pinv,used:S.used,shield:S.shield,fx:S.fx,mods:S.mods})});if(UND.length>30)UND.shift()};
 const cnt=(t,id,k)=>{const L=lead(t);return((k&&S.pinv[k]&&S.pinv[k][id])||0)+((!k||!L||L==k)?(S.inv[t][id]||0):0)};
 const allDone=()=>S.board.every(c=>c.qs.every(q=>q.used));
@@ -396,9 +406,12 @@ function useSkill(t,id,tg,k,host){const e=okUse(t,id,k,host);if(e)return e;const
  else if(id=='cz')c.cz=tg;
  else if(id=='oddaj'){if(blk(tg))m+=bl;else{c.team=c.award=tg;c.va=0;c.life=0;c.cz=null;startQ(tg)}}
  log(m);commit();return null}
-function skillsHTML(){return `<div>${S.teams.map((t,i)=>`<div class="skt" style="--tc:${COL[i]}"><div class="row" style="margin:2px 0"><b>${esc(t.name)}</b>${S.shield[i]?'🛡':''}<span class="mu">użyte ${S.used[i]}${S.lim?'/'+S.lim:''}</span></div><div class="row" style="margin:4px 0">${Object.entries(S.inv[i]).filter(([k,v])=>v>0&&SK[k]).map(([k,v])=>{const ok=!okUse(i,k,null,true);return `<button class="chipb ${ok?'on':''}" data-a="huse" data-t="${i}" data-id="${k}" title="${esc(SK[k].n+': '+SK[k].d)}" ${ok?'':'disabled'}>${SK[k].i} ${esc(SK[k].n)}${v>1?' ×'+v:''}</button>`}).join('')||'<span class="mu">brak</span>'}</div></div>`).join('')}
+function playerSkHTML(){const rows=Object.entries(S.players).filter(([k,p])=>!p.tv&&Object.entries(S.pinv[k]||{}).some(([a,v])=>v>0&&SK[a]));if(!rows.length)return '';
+ return `<div class="skt" style="--tc:var(--mu)"><div class="row" style="margin:2px 0"><b>Gracze (umiejętności osobiste)</b></div>${rows.map(([k,p])=>`<div class="row" style="margin:4px 0"><span class="mu">${esc(p.name)}</span>${Object.entries(S.pinv[k]).filter(([a,v])=>v>0&&SK[a]).map(([a,v])=>`<span class="chipw"><button class="chipb" disabled>${SK[a].i} ${esc(SK[a].n)}${v>1?' ×'+v:''}</button><button class="chipb x" data-a="take" data-p="${k}" data-id="${a}" title="Zabierz 1 szt.: ${esc(SK[a].n)}" aria-label="Zabierz 1 szt.: ${esc(SK[a].n)} (${esc(p.name)})">−</button></span>`).join('')}</div>`).join('')}</div>`}
+function skillsHTML(){return `<div>${S.teams.map((t,i)=>`<div class="skt" style="--tc:${COL[i]}"><div class="row" style="margin:2px 0"><b>${esc(t.name)}</b>${S.shield[i]?'🛡':''}<span class="mu">użyte ${S.used[i]}${S.lim?'/'+S.lim:''}</span></div><div class="row" style="margin:4px 0">${Object.entries(S.inv[i]).filter(([k,v])=>v>0&&SK[k]).map(([k,v])=>{const ok=!okUse(i,k,null,true);return `<span class="chipw"><button class="chipb ${ok?'on':''}" data-a="huse" data-t="${i}" data-id="${k}" title="${esc(SK[k].n+': '+SK[k].d)}" ${ok?'':'disabled'}>${SK[k].i} ${esc(SK[k].n)}${v>1?' ×'+v:''}</button><button class="chipb x" data-a="take" data-t="${i}" data-id="${k}" title="Zabierz 1 szt.: ${esc(SK[k].n)}" aria-label="Zabierz 1 szt.: ${esc(SK[k].n)} (${esc(t.name)})">−</button></span>`}).join('')||'<span class="mu">brak</span>'}</div></div>`).join('')}
+ ${playerSkHTML()}
  <p class="mu">Zielone można użyć teraz. Va banque, Czarnuch i Tarcza (z wyboru) włączają się w czasie wyboru pytania, ale zadziałają dopiero od początku odpowiedzi.</p>
- <div class="row"><button data-a="grant">🎁 Daj / zabierz</button><button data-a="newround">⟳ Nowa runda</button></div>
+ <div class="row"><button data-a="grant">🎁 Daj / zabierz</button><button data-a="grant" data-m="-1">➖ Zabierz</button><button data-a="newround">⟳ Nowa runda</button></div>
  <details><summary>📖 Co robią umiejętności?</summary>${Object.entries(SK).filter(([k])=>S.sk[k]&&S.sk[k].on).map(([k,d])=>`<div class="skd"><b>${d.i} ${esc(d.n)}</b><div class="mu">${esc(d.d)}</div><div class="mu">Kiedy: ${esc(d.w)}</div></div>`).join('')}</details></div>`}
 const pk=k=>Object.entries(S.pinv[k]||{}).filter(([a,v])=>v>0&&SK[a]).map(([a,v])=>SK[a].i+(v>1?'×'+v:'')).join('');
 const rp=()=>{if(S.turn){S.turn.left=S.pdef;S.turn.run=true;S.turn.endAt=Date.now()+S.pdef*1000}};
@@ -510,6 +523,7 @@ function onClient(m){
  if(m.t=='err')return tell(m.msg);
  if(m.t=='s'){const old=P;P=m.s;SS.s('qzok','1');if(!old||!old.cur||old.cur.status!='live')if(P.cur&&P.cur.status=='live')beep(700);if(old&&old.time>0&&P.time==0)beep(200,.7);if(P.turn&&(!old||!old.turn||old.turn.team!=P.turn.team))beep(600);renderClient()}
  else if(m.t=='tm'&&P){P.time=m.time;if(P.turn)P.turn.left=m.pk;setTm('tm',m.time);setTm('pk',m.pk);if(P.cur)P.cur.wl=m.wl||0;setTm('wl',m.wl||0)}}
+let SKC=SS.g('qzsk')=='1';
 function renderClient(){const p=P,c=p.cur,me=p.players.find(x=>x.id==cl.tok),t=p.turn,tv=cl.tv;
  if(me&&me.team==null&&!tv){app.className='';
   app.innerHTML=`<div class="narrow"><div class="top"><img class="brand" src="icon-192.png" alt=""><b>${esc(cl.name)}</b><span class="mu">pokój ${esc(cl.code)}</span><span class="sp"></span><button data-a="leave">← Wyjdź</button></div>
@@ -524,11 +538,11 @@ function renderClient(){const p=P,c=p.cur,me=p.players.find(x=>x.id==cl.tok),t=p
  else if(p.done)qa=`<div class="card stage"><h2>🏆 Koniec gry!</h2>${rankHTML(p.teams)}</div>`;
  else if(t)qa=`<div class="card stage"><div class="row between" style="margin:0"><div><div class="mu">TURA</div><h2 style="margin:.1em 0;color:${COL[t.team]}">${esc(p.teams[t.team].name)}</h2><div class="mu">${t.left>0?(lp?'Pytanie wybiera lider: '+esc(lp.name):'Pytanie może wybrać każdy z drużyny'):'Czas na wybór minął, czekamy na hosta'}</div></div>${ringHTML('pk',t.left,p.pdef,'sm')}</div>${fxHTML(p.fx,p.teams)}${canPick?'<p style="color:var(--ok);font-weight:800;margin-bottom:0">Twoja kolej: kliknij pytanie na planszy!</p>':''}</div>`;
  else qa='<div class="card stage mu">Czekamy, aż host nada turę…</div>';
- const my=p.my||[],sks=!tv&&me&&me.team!=null?`<div class="card"><div class="row between" style="margin-top:0"><h3 style="margin:0">✨ Twoje umiejętności</h3>${p.lim?`<span class="mu">użyte ${p.used[me.team]}/${p.lim} w rundzie</span>`:''}</div>
+ const my=p.my||[],sks=!tv&&me&&me.team!=null?`<div class="card ${SKC?'skoff':''}"><button class="sktog ${SKC&&my.some(x=>x.ok&&x.id=='przejmij')?'hot':''}" data-a="sktog" aria-expanded="${SKC?'false':'true'}" aria-label="${SKC?'Rozwiń':'Zwiń'} umiejętności"><span class="tt">✨ Twoje umiejętności</span>${my.some(x=>x.ok)?`<span class="bdg" title="Do użycia teraz">${my.filter(x=>x.ok).length}</span>`:''}<span class="chev">${SKC?'▸':'▾'}</span></button>${p.lim?`<div class="mu limt">użyte ${p.used[me.team]}/${p.lim} w rundzie</div>`:''}
   ${my.length?`<div class="skl">${my.map(x=>{const d=SK[x.id];return `<div class="skc ${x.ok?'on':''} ${x.ok&&x.id=='przejmij'?'hot':''}"><span class="ic">${d.i}</span><div><b>${esc(d.n)}${x.n>1?` <span class="cnt">×${x.n}</span>`:''}</b><div class="mu">${esc(d.d)}</div><div class="when">${x.ok?'✅ Możesz użyć teraz':'⏳ '+(x.why&&/Limit/.test(x.why)?esc(x.why):'Kiedy: '+esc(d.w))}</div></div><button class="${x.ok?'ok':''}" data-a="use" data-id="${x.id}" ${x.ok?'':'disabled'}>Użyj</button></div>`}).join('')}</div>`:'<p class="mu">Nie masz teraz żadnych umiejętności. Host może Ci je przyznać.</p>'}</div>`:'';
  app.className=tv?'tv':'';
  app.innerHTML=`<div class="wrap"><div class="top"><img class="brand" src="icon-192.png" alt=""><b>${tv?'📺 Widok TV':esc(cl.name)}</b>${me&&me.team!=null?`<span style="color:${COL[me.team]}">● ${esc(p.teams[me.team].name)}${p.leaders[me.team]==cl.tok?' ⭐ lider':''}</span>`:''}<span class="mu">pokój ${esc(cl.code)}</span><span class="sp"></span><button data-a="snd" aria-label="Dźwięk">${SND?'🔊':'🔇'}</button><button data-a="leave">← Wyjdź</button></div>
- ${scoreHTML(p,false,me&&me.team!=null?me.team:null)}<div class="play ${sks?'':'nosk'}"><div class="qa">${qa}</div>${sks?`<aside class="sks">${sks}</aside>`:''}<div class="bd">${boardHTML(p,canPick?'pick':'')}</div></div></div>`}
+ ${scoreHTML(p,false,me&&me.team!=null?me.team:null)}<div class="play ${sks?'':'nosk'} ${sks&&SKC?'skmin':''}"><div class="qa">${qa}</div>${sks?`<aside class="sks">${sks}</aside>`:''}<div class="bd">${boardHTML(p,canPick?'pick':'')}</div></div></div>`}
 
 /* ---------- aplikacja (PWA) ---------- */
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();DIP=e;if($('.tiles'))home()});
