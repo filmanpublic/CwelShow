@@ -116,6 +116,55 @@ details{margin-top:10px}summary{cursor:pointer;color:var(--ac);font-weight:700}.
 .play.nosk{grid-template-areas:"qa" "bd"}
 .play>.qa{grid-area:qa}.play>.sks{grid-area:sk;min-width:0}.play>.bd{grid-area:bd}.sks .card{margin-bottom:0}
 .skl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px;margin-top:6px}
+
+/* ---------- ROSYJSKA RULETKA ---------- */
+@keyframes rrSlam{0%{opacity:0;transform:scale(3.2) rotate(-4deg);filter:blur(14px)}55%{opacity:1;transform:scale(.94) rotate(1deg);filter:blur(0)}78%{transform:scale(1.04)}100%{opacity:1;transform:scale(1)}}
+@keyframes rrShake{0%,100%{translate:0 0}20%{translate:-6px 3px}40%{translate:5px -4px}60%{translate:-4px -2px}80%{translate:4px 3px}}
+@keyframes rrSpin{from{transform:rotate(0)}to{transform:rotate(1080deg)}}
+@keyframes rrBlink{50%{opacity:.25}}
+@keyframes rrIn{from{opacity:0;transform:translateY(-16px) scale(.9)}to{opacity:1;transform:none}}
+@keyframes rrPulse{0%,100%{transform:scale(1);box-shadow:0 0 0 6px rgba(255,77,94,.22),0 16px 46px rgba(255,40,70,.45),inset 0 -8px 0 rgba(0,0,0,.22)}50%{transform:scale(1.025);box-shadow:0 0 0 14px rgba(255,77,94,.1),0 20px 62px rgba(255,40,70,.7),inset 0 -8px 0 rgba(0,0,0,.22)}}
+@keyframes rrGlow{0%,100%{box-shadow:0 0 0 0 rgba(255,77,94,.55)}50%{box-shadow:0 0 0 7px rgba(255,77,94,0)}}
+@keyframes rrPop{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:none}}
+.rrintro{position:fixed;inset:0;z-index:300;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 50% 46%,#5e0b19 0,#240510 52%,#05010a 100%);transition:opacity .7s ease}
+.rrintro::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,transparent 42%,rgba(0,0,0,.78));animation:rrBlink 1.3s ease-in-out infinite;pointer-events:none}
+.rrintro.out{opacity:0;pointer-events:none}
+.rrintro .rrcyl{position:absolute;width:min(94vw,94vh);opacity:.3;animation:rrSpin 2.3s cubic-bezier(.12,.75,.25,1) both}
+.rrt{position:relative;z-index:2;text-align:center;padding:0 10px;transition:transform .7s cubic-bezier(.6,0,.2,1),opacity .7s;animation:rrSlam .65s cubic-bezier(.2,.9,.3,1) both,rrShake .5s .65s}
+.rrintro.out .rrt{transform:translateY(-40vh) scale(.26);opacity:0}
+.rrt .l1,.rrt .l2{font-size:clamp(2.5rem,12.5vw,9rem);font-weight:900;line-height:1;letter-spacing:.05em;background:linear-gradient(180deg,#fff3c4 0,#ffb84a 38%,#ff2d4d 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 26px rgba(255,45,77,.65)) drop-shadow(0 6px 0 rgba(0,0,0,.45))}
+.rrt .rrsub{margin-top:.9em;font-size:clamp(.85rem,3vw,1.5rem);letter-spacing:.34em;text-transform:uppercase;color:#ffb3bd;animation:rrBlink 1s steps(2) infinite}
+.rrscr{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;gap:14px;max-width:980px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom));background:radial-gradient(ellipse at 50% -8%,rgba(255,45,77,.3),transparent 62%)}
+.rrhead{display:flex;flex-direction:column;align-items:center;gap:8px;animation:rrIn .6s .1s both}
+.rrlogo{font-weight:900;letter-spacing:.14em;font-size:clamp(1rem,4.2vw,1.7rem);background:linear-gradient(90deg,#ffe6a8,#ff4d5e);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 14px rgba(255,45,77,.5));text-align:center}
+.rrstk{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.rrst{border-radius:99px;padding:4px 15px;font-weight:800;font-size:.98em;border:1px solid}
+.rrst.ok{background:rgba(52,227,154,.14);border-color:rgba(52,227,154,.6);color:#8dffc9}.rrst.no{background:rgba(255,84,112,.14);border-color:rgba(255,84,112,.65);color:#ff9aab}
+.rrmain{flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px;min-height:0;animation:rrPop .45s .2s both}
+.rrq{font-size:clamp(1.45rem,5.2vw,3rem);line-height:1.32;font-weight:700;text-align:center;white-space:pre-wrap;word-break:break-word;padding:clamp(16px,4vw,34px);border-radius:26px;background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.03));border:1px solid rgba(255,120,140,.4);box-shadow:0 0 54px rgba(255,45,77,.14),0 18px 40px rgba(0,0,0,.35)}
+.rrhint{text-align:center}
+.rrst.gift{background:rgba(255,210,74,.14);border-color:rgba(255,210,74,.7);color:#ffe27a}
+.rrgift{font-size:clamp(1.1rem,4vw,1.8rem);font-weight:800;color:#ffe27a;background:rgba(255,210,74,.12);border:1px solid rgba(255,210,74,.55);border-radius:16px;padding:10px 18px}
+.md.qpk{max-width:min(96vw,980px)}.qpk .bw{overflow-x:auto}.qpk .cell{padding:14px 2px;font-size:1.25em}.qpk .ch{font-size:.85em}
+.rrfoot{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom));padding-top:4px}
+.rrbuzz{display:block;width:100%;min-height:26vh;min-height:26dvh;font-size:clamp(1.6rem,7.4vw,3.4rem);font-weight:900;letter-spacing:.05em;color:#fff;border:0;border-radius:30px;background:linear-gradient(180deg,#ff5667,#c4122b);text-shadow:0 3px 0 rgba(0,0,0,.35);animation:rrPulse 1.15s ease-in-out infinite;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+.rrbuzz:active:not(:disabled){transform:scale(.96);animation:none}
+.rrbuzz:disabled{animation:none;filter:grayscale(.65);opacity:.55;cursor:default;transform:none}
+.rrres,.rrown{text-align:center;border-radius:28px;padding:clamp(22px,6vw,48px) 18px;border:2px solid;display:flex;flex-direction:column;gap:8px;align-items:center}
+.rrres.ok{background:rgba(52,227,154,.12);border-color:rgba(52,227,154,.7);box-shadow:0 0 60px rgba(52,227,154,.2)}
+.rrres.no,.rrown.no{background:rgba(255,84,112,.12);border-color:rgba(255,84,112,.7);box-shadow:0 0 60px rgba(255,84,112,.2)}
+.rrown{background:rgba(255,210,74,.1);border-color:var(--tc,rgba(255,210,74,.7))}
+.rric{font-size:clamp(3rem,16vw,7rem);line-height:1}.rrrt{font-size:clamp(1.5rem,6vw,3rem);font-weight:900;line-height:1.15}
+.rrlock{text-align:center;padding:10px 14px;border-radius:16px;border:1px solid var(--tc);background:rgba(255,255,255,.05);font-weight:700}
+.rrtop{background:linear-gradient(135deg,#ff4d5e,#b3122a);border:0;color:#fff;font-weight:800;animation:rrGlow 2.4s infinite}
+.rrtop:disabled{animation:rrBlink 1.2s infinite;opacity:.8}
+.rrh{border-color:rgba(255,77,94,.75);background:linear-gradient(180deg,rgba(255,45,77,.1),rgba(255,255,255,.03));box-shadow:0 0 44px rgba(255,45,77,.18)}
+.rrh .rrq{font-size:clamp(1.3rem,3.2vw,2.1rem);margin:12px 0}
+.rrwait{text-align:center;font-weight:800;font-size:1.15em;margin:8px 0}.rrwait .rrdots{color:#ff4d5e;animation:rrBlink 1s infinite}
+.rrteams{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:10px 0}
+.rrtm{min-height:54px;padding:10px 22px;font-size:1.05em;font-weight:800;border-width:2px;border-color:var(--tc)}
+.rrwho{text-align:center;font-size:1.35em;font-weight:900;margin:10px 0}.rrwho.no{color:#ff9aab}.rrwho.ok{color:#8dffc9}
+@media(prefers-reduced-motion:reduce){.rrbuzz,.rrtop,.rrt,.rrintro::after,.rrintro .rrcyl,.rrmain,.rrhead,.rrt .rrsub{animation:none!important}}
 .colin{width:46px;height:42px;padding:2px;border-radius:12px;cursor:pointer;flex:none}
 .chipw{display:inline-flex;align-items:center;gap:3px}.chipb.p{padding:5px 10px;min-width:32px;min-height:30px;border-color:var(--ok)}
 .chipb.x{padding:5px 10px;min-width:32px;min-height:30px;border-color:var(--no)}
@@ -172,7 +221,8 @@ const SK={
  plus:{n:'+60 s',i:'⏱',d:'Dodatkowa minuta na odpowiedź.',w:'na swoim pytaniu, w trakcie odliczania',ph:'l',s:'m'},
  minus:{n:'Skróć czas rywalom',i:'⌛',d:'Skracasz o 30 s czas drużyny, która teraz odpowiada.',w:'gdy odpowiada inna drużyna',ph:'l',s:'o'},
  strzal:{n:'Strzał w ciemno',i:'🎯',d:'Pytanie losuje się samo (z losowej kategorii), ale za dobrą odpowiedź dostajesz więcej punktów (domyślnie 150%).',w:'tylko w czasie wyboru pytania (gdy trwa Twoja tura); pytanie losuje się od razu',ph:'t',s:'m'},
- gambling:{n:'Gambling',i:'🃏',d:'Obstawiasz własne punkty, czy rywale odpowiedzą dobrze, czy źle. Trafisz: wygrywasz stawkę, pudło: tracisz ją.',w:'gdy rywale wybierają pytanie (dotyczy tego pytania) lub gdy odpowiadają (dotyczy ich kolejnej tury)',ph:'tl',s:'o'}};
+ gambling:{n:'Gambling',i:'🃏',d:'Obstawiasz własne punkty, czy rywale odpowiedzą dobrze, czy źle. Trafisz: wygrywasz stawkę, pudło: tracisz ją.',w:'gdy rywale wybierają pytanie (dotyczy tego pytania) lub gdy odpowiadają (dotyczy ich kolejnej tury)',ph:'tl',s:'o'},
+ wybor:{n:'Pytanie dla rywala',i:'🧩',d:'Gdy rywale wybierają pytanie, Ty wybierasz dla nich dowolne wolne pytanie z planszy.',w:'tylko w czasie wyboru pytania przez inną drużynę; pytanie startuje od razu',ph:'t',s:'o'}};
 const fxHTML=(fx,teams)=>fx&&fx.length?`<div class="row">${fx.map(f=>`<span class="flag">${SK[f.id].i} ${esc(SK[f.id].n)}${f.id=='tarcza'?' ('+esc(teams[f.t].name)+')':''}${f.id=='cz'&&teams[f.tg]?' → '+esc(teams[f.tg].name):''} · zadziała po wyborze pytania</span>`).join('')}</div>`:'';
 const defSk=()=>Object.fromEntries(Object.keys(SK).map(k=>[k,{on:true,n:1}]));
 const gen=()=>Array.from({length:5},()=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[Math.random()*32|0]).join('');
@@ -185,6 +235,13 @@ function modal(html,btns){return new Promise(res=>{const o=document.createElemen
 const ask=(msg,ok='OK',cls='pri')=>modal(`<p>${esc(msg)}</p>`,[{l:'Anuluj',v:false},{l:ok,c:cls,v:true}]);
 const pickTeam=(ts,skip=-1)=>modal('<h3>Na którą drużynę?</h3>',[{l:'Anuluj',v:null},...ts.map((t,i)=>({l:`<span style="color:${COL[i]}">●</span> ${esc(t.name)}`,v:i})).filter(x=>x.v!=skip)]);
 async function betDlg(ts,tgi,live,gmin,gmax){return modal(`<h3>🃏 Gambling</h3><p>Obstaw, czy <b style="color:${COL[tgi]}">${esc(ts[tgi].name)}</b> odpowie dobrze ${live?'w swojej <b>kolejnej turze</b> (zakład zacznie działać dopiero wtedy)':'na pytanie, które właśnie wybiera'}.</p><p class="mu">Trafisz: +stawka. Pudło: −stawka. Dozwolona stawka: ${gmin}–${gmax} pkt.</p><div class="row"><label><input type="radio" name="gs" value="good" checked> ✅ Dobrze</label><label><input type="radio" name="gs" value="bad"> ❌ Źle</label></div><div class="row"><label class="mu" for="ga">Stawka (pkt)</label><input id="ga" class="pts" type="number" min="${gmin}" max="${gmax}" value="${gmin}"></div>`,[{l:'Anuluj',v:null},{l:'Obstaw',c:'pri',get:o=>({side:o.querySelector('input[name=gs]:checked').value,amt:parseInt(o.querySelector('#ga').value)||0})}])}
+function qPickDlg(board,title){return new Promise(res=>{const o=document.createElement('div');o.className='ov';const rows=Math.max(...board.map(c=>c.qs.length));
+ let g=`<div class="bw"><div class="board" style="grid-template-columns:repeat(${board.length},minmax(72px,1fr))">`;board.forEach(c=>g+=`<div class="ch">${esc(c.name)}</div>`);
+ for(let r=0;r<rows;r++)board.forEach((c,ci)=>{const q=c.qs[r];g+=!q?'<div></div>':`<button class="cell ${q.used?'used':'go'}" ${q.used?'disabled':`data-qc="${ci}" data-qi="${r}"`}>${q.pts}</button>`});
+ g+='</div></div>';
+ o.innerHTML=`<div class="md qpk" role="dialog" aria-modal="true"><h3>${esc(title)}</h3><p class="mu">Kliknij pytanie z planszy. Wolne pytania są podświetlone.</p>${g}<div class="row end"><button data-x="1">Anuluj</button></div></div>`;
+ o.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.x){o.remove();res(null)}else if(b.dataset.qc!=null){o.remove();res({c:+b.dataset.qc,i:+b.dataset.qi})}});
+ document.body.appendChild(o)})}
 const tell=msg=>modal(`<p>${esc(msg)}</p>`,[{l:'OK',c:'pri',v:true}]);
 
 /* ---------- format pytań ---------- */
@@ -300,9 +357,13 @@ const H={ // akcje hosta w grze
  give(b){const id=b.dataset.id,k=b.dataset.p;if(!SK[id])return false;if(!S.sk[id])S.sk[id]={on:true,n:0};S.sk[id].on=true;
   if(k){if(!S.players[k])return false;S.pinv[k]=S.pinv[k]||{};S.pinv[k][id]=(S.pinv[k][id]||0)+1;log(`Dodano umiejętność ${SK[id].n}: gracz ${S.players[k].name}`)}
   else{const t=+b.dataset.t;if(!S.teams[t])return false;S.inv[t][id]=(S.inv[t][id]||0)+1;log(`Dodano umiejętność ${SK[id].n}: ${S.teams[t].name}`)}},
+ async giverand(b){const id=randSk();if(!id){await tell('Brak włączonych umiejętności do wylosowania.');return false}
+  const tgt=b.dataset.p?{pl:b.dataset.p}:{team:+b.dataset.t};if(tgt.pl!=null&&!S.players[tgt.pl])return false;
+  const r=giveSk(tgt,[id]);await tell('🎲 Wylosowano: '+r.names+' → '+r.who)},
  async huse(b){const t=+b.dataset.t,id=b.dataset.id;let tg=null,x=null;if(SK[id].tg){tg=await pickTeam(S.teams,t);if(tg==null)return false}
   if(id=='strzal'&&!await ask('Strzał w ciemno: pytanie wylosuje się od razu. Użyć?','Losuj'))return false;
   if(id=='gambling'){const ti=S.cur?S.cur.team:(S.turn?S.turn.team:null);if(ti==null)return false;x=await betDlg(S.teams,ti,!!S.cur,S.gmin,S.gmax);if(!x)return false}
+  if(id=='wybor'){const ti=S.turn?S.turn.team:null;if(ti==null)return false;x=await qPickDlg(S.board,'Wybierz pytanie dla: '+S.teams[ti].name);if(!x)return false}
   const e=useSkill(t,id,tg,null,true,x);if(e){await tell(e);return false}},
  cancelbet(b){const i=+b.dataset.i,x=S.bets[i];if(!x)return false;S.bets.splice(i,1);if(x.k&&S.pinv[x.k])S.pinv[x.k].gambling=(S.pinv[x.k].gambling||0)+1;else S.inv[x.g].gambling=(S.inv[x.g].gambling||0)+1;S.used[x.g]=Math.max(0,S.used[x.g]-1);log(`Anulowano zakład Gambling: ${S.teams[x.g].name} (umiejętność wróciła)`)},
  async edteams(){const v=await modal(`<h3>✏️ Edytuj drużyny</h3><p class="mu">Zmień nazwy i kolory. Wyniki, gracze i umiejętności zostają bez zmian.</p>${S.teams.map((t,i)=>`<div class="row" style="flex-wrap:nowrap"><input type="color" class="colin" data-i="${i}" value="${okCol(t.color)||COL0[i]}" aria-label="Kolor drużyny ${i+1}"><input class="tnm" data-i="${i}" maxlength="30" value="${esc(t.name)}" placeholder="Drużyna ${i+1}" aria-label="Nazwa drużyny ${i+1}" style="flex:1;min-width:0"></div>`).join('')}`,
@@ -323,8 +384,12 @@ const H={ // akcje hosta w grze
   S.tdef=v.t;S.pdef=v.p;S.auto=v.a;S.max=v.m;S.lim=v.l;S.pct=v.c;S.blind=v.b;S.gmin=v.g1;S.gmax=v.g2;S.opct=v.o;
   v.sk.forEach(([k,on])=>{if(!S.sk[k])S.sk[k]={on:false,n:0};S.sk[k].on=on});log('Zmieniono ustawienia sesji')},
  async grant(b){const o=S.teams.map((t,i)=>`<option value="t${i}">Drużyna: ${esc(t.name)}</option>`).join('')+Object.entries(S.players).filter(([k,p])=>!p.tv).map(([k,p])=>`<option value="p${k}">Gracz: ${esc(p.name)}</option>`).join('');
-  const v=await modal(`<h3>Daj / zabierz umiejętność</h3><p class="mu">Umiejętność gracza może użyć tylko on.</p><select id="gm"><option value="1">Daj</option><option value="-1" ${b&&b.dataset&&b.dataset.m=='-1'?'selected':''}>Zabierz</option></select> <select id="gt">${o}</select> <select id="gs">${Object.entries(SK).map(([k,d])=>`<option value="${k}">${d.i} ${d.n}</option>`).join('')}</select> <input id="gn" type="number" min="1" value="1">`,[{l:'Anuluj',v:null},{l:'Zastosuj',c:'pri',get:o=>({t:o.querySelector('#gt').value,s:o.querySelector('#gs').value,n:Math.abs(parseInt(o.querySelector('#gn').value)||0)*(+o.querySelector('#gm').value)})}]);
-  if(!v||!v.n)return false;const g=(m,k)=>{m[k]=Math.max(0,(m[k]||0)+v.n)};if(v.n>0){if(S.sk[v.s])S.sk[v.s].on=true;else S.sk[v.s]={on:true,n:0}}
+  const v=await modal(`<h3>Daj / zabierz umiejętność</h3><p class="mu">Umiejętność gracza może użyć tylko on.</p><select id="gm"><option value="1">Daj</option><option value="-1" ${b&&b.dataset&&b.dataset.m=='-1'?'selected':''}>Zabierz</option></select> <select id="gt">${o}</select> <select id="gs"><option value="?">🎲 Losowa umiejętność</option>${Object.entries(SK).map(([k,d])=>`<option value="${k}">${d.i} ${d.n}</option>`).join('')}</select> <input id="gn" type="number" min="1" value="1">`,[{l:'Anuluj',v:null},{l:'Zastosuj',c:'pri',get:o=>({t:o.querySelector('#gt').value,s:o.querySelector('#gs').value,n:Math.abs(parseInt(o.querySelector('#gn').value)||0)*(+o.querySelector('#gm').value)})}]);
+  if(!v||!v.n)return false;
+  if(v.s=='?'){if(v.n<0){await tell('Losowa umiejętność działa tylko przy dodawaniu. Przy zabieraniu wybierz konkretną.');return false}
+   const ids=[];for(let z=0;z<v.n;z++){const id=randSk();if(!id){await tell('Brak włączonych umiejętności do wylosowania.');return false}ids.push(id)}
+   const r=giveSk(v.t[0]=='t'?{team:+v.t.slice(1)}:{pl:v.t.slice(1)},ids);await tell('🎲 Wylosowano: '+r.names+' → '+r.who);return}
+  const g=(m,k)=>{m[k]=Math.max(0,(m[k]||0)+v.n)};if(v.n>0){if(S.sk[v.s])S.sk[v.s].on=true;else S.sk[v.s]={on:true,n:0}}
   if(v.t[0]=='t'){g(S.inv[+v.t.slice(1)],v.s);log(`Umiejętność ${SK[v.s].n} ${v.n>0?'+':''}${v.n}: ${S.teams[+v.t.slice(1)].name}`)}
   else{const k=v.t.slice(1);S.pinv[k]=S.pinv[k]||{};g(S.pinv[k],v.s);log(`Umiejętność ${SK[v.s].n} ${v.n>0?'+':''}${v.n}: gracz ${S.players[k]?S.players[k].name:'?'}`)}},
  back(){log('Pytanie odłożone na planszę');S.bets.forEach(b=>{if(b.stage=='armed')b.stage='wait'});S.cur=null;S.running=false;rp()},
@@ -334,9 +399,30 @@ const H={ // akcje hosta w grze
  noturn(){S.turn=null;dropFx(true);log('Zdjęto turę')},
  renew(){if(!S.turn)return false;rp();log('Odnowiono czas na wybór pytania')},
  lead(b){const k=b.dataset.p,p=S.players[k];if(!p||p.team==null)return false;const was=S.leaders[p.team]==k;S.leaders[p.team]=was?null:k;log(was?'Zdjęto lidera: '+p.name:'Lider drużyny '+S.teams[p.team].name+': '+p.name)},
- undo(){const x=UND.pop();if(!x)return false;const keep=S.teams.map(t=>({name:t.name,color:t.color}));Object.assign(S,JSON.parse(x.s));S.teams.forEach((t,i)=>{if(keep[i]){t.name=keep[i].name;t.color=keep[i].color}});S.running=false;if(S.turn&&S.turn.run)S.turn.endAt=Date.now()+S.turn.left*1000;log('↶ Cofnięto: '+x.l)},
+ undo(){if(S.rr)return false;const x=UND.pop();if(!x)return false;const keep=S.teams.map(t=>({name:t.name,color:t.color}));Object.assign(S,JSON.parse(x.s));S.teams.forEach((t,i)=>{if(keep[i]){t.name=keep[i].name;t.color=keep[i].color}});S.running=false;if(S.turn&&S.turn.run)S.turn.endAt=Date.now()+S.turn.left*1000;log('↶ Cofnięto: '+x.l)},
  async adj(b){const i=+b.dataset.i;const v=await modal(`<h3>Korekta punktów</h3><p>${esc(S.teams[i].name)}: dodaj lub odejmij punkty (np. 50 albo −50).</p><input type="number" step="10" placeholder="np. 50">`,[{l:'Anuluj',v:null},{l:'Zastosuj',c:'pri',get:o=>parseInt(o.querySelector('input').value)}]);
   if(!v)return false;S.teams[i].score+=v;log(`Korekta: ${S.teams[i].name} ${v>0?'+':''}${v}`)},
+ async rropen(){if(S.rr)return false;const d=S.rrd||{win:200,lose:100};let v0={q:'',a:'',win:d.win,lose:d.lose,sk:d.sk||'none',indiv:!!d.indiv},v;
+  for(;;){v=await modal(`<h3>☠ Rosyjska Ruletka</h3><p class="mu">Gra zostanie <b>całkowicie wstrzymana</b>: czasy, tura i umiejętności. Gracze zobaczą pytanie i przycisk „Zgłaszam się”.</p>
+   <label class="mu" for="rq">Pytanie (widzą je gracze)</label><textarea id="rq" rows="3" maxlength="400" style="width:100%" placeholder="Wpisz pytanie…">${esc(v0.q)}</textarea>
+   <label class="mu" for="ra">Poprawna odpowiedź (tylko dla Ciebie, opcjonalnie)</label><input id="ra" maxlength="200" style="width:100%" value="${esc(v0.a)}">
+   <div class="row"><label class="mu" for="rw" style="flex:1">Za dobrą odpowiedź (+ pkt)</label><input id="rw" class="pts" type="number" min="0" step="10" value="${v0.win}"></div>
+   <div class="row"><label class="mu" for="rl" style="flex:1">Za złą odpowiedź (− pkt, 0 = bez kary)</label><input id="rl" class="pts" type="number" min="0" step="10" value="${v0.lose}"></div>
+   <div class="row"><label class="mu" for="rs" style="flex:1">🎁 Nagroda: umiejętność</label><select id="rs"><option value="none" ${v0.sk=='none'?'selected':''}>— tylko punkty —</option><option value="rand" ${v0.sk=='rand'?'selected':''}>🎲 Losowa (losowana przy nagrodzie)</option>${Object.entries(SK).map(([k,x])=>`<option value="${k}" ${v0.sk==k?'selected':''}>${x.i} ${esc(x.n)}${S.sk[k]&&S.sk[k].on?'':' (wyłączona w grze)'}</option>`).join('')}</select></div>
+   <div class="row"><label><input type="checkbox" id="ri" ${v0.indiv?'checked':''}> Nagroda indywidualna <span class="mu">(umiejętność dostaje tylko gracz, który odpowiada; w grze lokalnej lub przy ręcznym przypisaniu trafi do drużyny)</span></label></div>`,
+   [{l:'Anuluj',v:null},{l:'☠ Uruchom ruletkę',c:'pri',get:o=>({q:o.querySelector('#rq').value.trim(),a:o.querySelector('#ra').value.trim(),win:Math.min(100000,Math.max(0,parseInt(o.querySelector('#rw').value)||0)),lose:Math.min(100000,Math.max(0,parseInt(o.querySelector('#rl').value)||0)),sk:o.querySelector('#rs').value,indiv:o.querySelector('#ri').checked})}]);
+   if(!v)return false;if(!v.q){v0=v;await tell('Wpisz treść pytania.');continue}break}
+  rrStart(v);if(S.mode=='local')rrIntro()},
+ rrassign(b){const r=S.rr,t=+b.dataset.t;if(!r||r.ph!='open'||!S.teams[t]||r.failed.includes(t))return false;r.ph='ans';r.team=t;r.by=null;r.byName=null;log(`☠ Ruletka: zgłosiła się drużyna ${S.teams[t].name} (przypisał host)`)},
+ rrundo(){const r=S.rr;if(!r||r.ph!='ans')return false;log(`☠ Ruletka: cofnięto zgłoszenie (${S.teams[r.team].name})`);r.ph='open';r.team=null;r.by=null;r.byName=null;r.openAt=Date.now()+700},
+ rrgood(){const r=S.rr;if(!r||r.ph!='ans')return false;const t=r.team;S.teams[t].score+=r.win;let gift=null;
+  if(r.sk&&r.sk!='none'){const id=r.sk=='rand'?randSk():r.sk;if(id){const pl=r.indiv&&r.by&&S.players[r.by]?r.by:null;giveSk(pl?{pl}:{team:t},[id]);gift={id,t,k:pl,indiv:!!pl,who:pl?S.players[pl].name:null}}else log('☠ Ruletka: brak włączonych umiejętności do wylosowania')}
+  r.prev={t,d:r.win,f:false,gift};r.res={ok:true,txt:`${S.teams[t].name}: +${r.win} pkt`,gift};r.ph='res';r.until=Date.now()+5000;log(`☠ Ruletka DOBRZE: ${S.teams[t].name} +${r.win}${gift?' + umiejętność '+SK[gift.id].n:''}`)},
+ rrbad(){const r=S.rr;if(!r||r.ph!='ans')return false;const t=r.team;S.teams[t].score-=r.lose;r.failed.push(t);r.prev={t,d:-r.lose,f:true};log(`☠ Ruletka ŹLE: ${S.teams[t].name}${r.lose?' −'+r.lose:' (bez straty punktów)'}`);
+  if(!rrEligible(r).length){r.res={ok:false,txt:`${S.teams[t].name}: ${r.lose?'−'+r.lose+' pkt · ':''}nikt nie odpowiedział poprawnie`};r.ph='res';r.until=Date.now()+5000}else r.ph='bad'},
+ rrreopen(){const r=S.rr;if(!r||r.ph!='bad'||!rrEligible(r).length)return false;r.ph='open';r.team=null;r.by=null;r.byName=null;r.openAt=Date.now()+700;log('☠ Ruletka: zgłoszenia otwarte dla pozostałych drużyn')},
+ rrrevert(){const r=S.rr;if(!r||r.ph!='res'||!r.prev)return false;const x=r.prev;S.teams[x.t].score-=x.d;if(x.f)r.failed.pop();if(x.gift){const g=x.gift;if(g.k&&S.pinv[g.k])S.pinv[g.k][g.id]=Math.max(0,(S.pinv[g.k][g.id]||0)-1);else S.inv[g.t][g.id]=Math.max(0,(S.inv[g.t][g.id]||0)-1)}if(UND.length&&/Ruletka/.test(UND[UND.length-1].l))UND.pop();r.team=x.t;r.ph='ans';r.res=null;r.prev=null;r.until=0;log('☠ Ruletka: cofnięto werdykt')},
+ async rrend(){const r=S.rr;if(!r)return false;if((r.ph=='open'||r.ph=='ans')&&!await ask('Zakończyć Rosyjską Ruletkę bez punktów i wznowić grę?','Zakończ','no'))return false;closeRR(r.ph=='res'?'':'bez dalszych punktów')},
  async hmenu(){const v=await modal('<h3>☰ Menu gry</h3><p class="mu">Gra zapisuje się automatycznie po każdej akcji.</p>',[{l:'Zamknij',v:null},{l:'✏️ Edytuj drużyny',v:'edteams'},{l:'⚙ Ustawienia sesji',v:'settings'},{l:'📤 Eksport pytań',v:'exp'},{l:'🚪 Wyjdź do menu',v:'menu'},{l:'🗑 Zakończ i usuń zapis',c:'no',v:'end'}]);if(v&&await H[v]()!==false)commit();return false},
  async exp(){await exportQ(S.board);return false},
  async menu(){if(S.mode!='local'&&Object.keys(conns).length&&!await ask('Gracze zostaną rozłączeni. Wyjść do menu? Zapis gry zostanie.','Wyjdź'))return false;leaveHost(false);return false},
@@ -385,10 +471,12 @@ const A={
  pick(b){cl.conn.send({t:'pick',c:+b.dataset.c,i:+b.dataset.i})},
  jteam(b){cl.conn.send({t:'team',i:+b.dataset.i})},
  sktog(){SKC=!SKC;SS.s('qzsk',SKC?'1':'0');if(cl&&P)renderClient()},
+ rrbuzz(){if(role!='client'||!cl||!P||!P.rr||P.rr.ph!='open'||RRSENT===P.rr.id)return;RRSENT=P.rr.id;try{cl.conn.send({t:'rrbuzz'});navigator.vibrate&&navigator.vibrate(60)}catch(e){RRSENT=null}renderClient()},
  async use(b){const id=b.dataset.id;let tg=null,x={};if(SK[id].tg){const me=P.players.find(x=>x.id==cl.tok);tg=await pickTeam(P.teams,me?me.team:-1);if(tg==null)return}
   if(id=='strzal'&&!await ask('Strzał w ciemno: pytanie wylosuje się od razu. Użyć?','Losuj'))return;
   if(id=='gambling'){const ti=P.cur?P.cur.team:(P.turn?P.turn.team:null);if(ti==null)return;const v=await betDlg(P.teams,ti,!!P.cur,P.gmin,P.gmax);if(!v)return;x=v}
-  cl.conn.send({t:'use',id,tg,amt:x.amt,side:x.side})},
+  if(id=='wybor'){const ti=P.turn?P.turn.team:null;if(ti==null)return;const v=await qPickDlg(P.board,'Wybierz pytanie dla: '+P.teams[ti].name);if(!v)return;x=v}
+  cl.conn.send({t:'use',id,tg,amt:x.amt,side:x.side,c:x.c,i:x.i})},
  htab(b){HT=b.dataset.t;if(S&&role=='host')renderHost()},
  snd(b){SND=!SND;LS.s('qz-snd',SND?'1':'0');b.textContent=SND?'🔊':'🔇';if(SND)beep(880,.12)},
  copylink(){if(!S||!S.code)return;const url=location.origin+location.pathname+'?k='+S.code,done=()=>toast('Skopiowano link dla graczy');
@@ -397,7 +485,7 @@ const A={
 };
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
  if(A[a])return A[a](b);
- if(role=='host'&&S&&H[a]){const n=UND.length;if(UL[a])pushSnap(a);if(await H[a](b)===false){UND.length=n;return}commit()}});
+ if(role=='host'&&S&&H[a]){if(S.rr&&RRBLOCK.has(a))return;const n=UND.length;if(UL[a])pushSnap(a);if(await H[a](b)===false){UND.length=n;return}commit()}});
 document.addEventListener('keydown',e=>{if(e.key=='Enter'&&(e.target.id=='jc'||e.target.id=='jn'))A.go()});
 addEventListener('beforeunload',e=>{if(role=='host'&&S){e.preventDefault();e.returnValue=''}});
 
@@ -405,7 +493,7 @@ addEventListener('beforeunload',e=>{if(role=='host'&&S){e.preventDefault();e.ret
 const cq=()=>S.board[S.cur.c].qs[S.cur.i];
 const log=t=>{S.log.unshift(new Date().toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-digit',second:'2-digit'})+'  '+t);S.log.length=Math.min(S.log.length,150)};
 const save=()=>LS.s('qz-host',JSON.stringify(S));
-const UL={approve:'zatwierdzenie pytania',reject:'odrzucenie wyboru',good:'dobra odpowiedź',bad:'zła odpowiedź',back:'odłożenie pytania',hpick:'odsłonięcie pytania',adj:'korekta punktów',turn:'nadanie tury',nextturn:'następna tura',noturn:'zdjęcie tury',renew:'odnowienie czasu na wybór',pick:'wybór pytania przez gracza',skill:'użycie umiejętności',nopen:'zła bez kary',retry:'druga szansa',closewin:'zamknięcie okna',grant:'zmiana umiejętności',take:'zabranie umiejętności',give:'dodanie umiejętności',cancelbet:'anulowanie zakładu',newround:'nowa runda'};
+const UL={approve:'zatwierdzenie pytania',reject:'odrzucenie wyboru',good:'dobra odpowiedź',bad:'zła odpowiedź',back:'odłożenie pytania',hpick:'odsłonięcie pytania',adj:'korekta punktów',turn:'nadanie tury',nextturn:'następna tura',noturn:'zdjęcie tury',renew:'odnowienie czasu na wybór',pick:'wybór pytania przez gracza',skill:'użycie umiejętności',nopen:'zła bez kary',retry:'druga szansa',closewin:'zamknięcie okna',grant:'zmiana umiejętności',take:'zabranie umiejętności',give:'dodanie umiejętności',giverand:'dodanie losowej umiejętności',cancelbet:'anulowanie zakładu',newround:'nowa runda',rrgood:'Rosyjska Ruletka: dobra odpowiedź',rrbad:'Rosyjska Ruletka: zła odpowiedź'};
 const pushSnap=a=>{UND.push({l:UL[a],s:JSON.stringify({teams:S.teams,board:S.board,cur:S.cur,turn:S.turn,time:S.time,bets:S.bets,inv:S.inv,pinv:S.pinv,used:S.used,shield:S.shield,fx:S.fx,mods:S.mods})});if(UND.length>30)UND.shift()};
 const cnt=(t,id,k)=>{const L=lead(t);return((k&&S.pinv[k]&&S.pinv[k][id])||0)+((!k||!L||L==k)?(S.inv[t][id]||0):0)};
 const allDone=()=>S.board.every(c=>c.qs.every(q=>q.used));
@@ -430,7 +518,7 @@ function go(c){startQ(c.team)}
 function endBad(pen){const c=S.cur,q=cq(),t=c.award;let m='ŹLE: '+S.teams[t].name;const lp=pen?badPen(c,q):0;if(lp>0){S.teams[t].score-=lp;m+=' −'+lp+(c.va?' (Va banque)':' (oddane pytanie)')}else m+=' (bez punktów, pytanie przepada)';log(m);S.running=false;settleBets(()=>'bad');
  const can=S.sk.przejmij&&S.sk.przejmij.on&&S.teams.some((x,i)=>i!=c.team&&(S.inv[i].przejmij>0||Object.keys(S.players).some(k=>S.players[k].team==i&&(S.pinv[k]||{}).przejmij>0)));
  if(can){c.status='window';c.wl=5;c.we=Date.now()+5000;log('Okno przejęcia: 5 s')}else fin()}
-function okUse(t,id,k,host){const d=SK[id],c=S.cur;if(!d||!S.sk[id]||!S.sk[id].on)return 'Ta umiejętność jest wyłączona.';
+function okUse(t,id,k,host){const d=SK[id],c=S.cur;if(S.rr)return 'Trwa Rosyjska Ruletka: gra jest wstrzymana.';if(!d||!S.sk[id]||!S.sk[id].on)return 'Ta umiejętność jest wyłączona.';
  const u=S.turn;let ph;
  if(c)ph=c.status=='window'?'w':'l';
  else if(u&&u.left>0)ph='t';
@@ -439,18 +527,20 @@ function okUse(t,id,k,host){const d=SK[id],c=S.cur;if(!d||!S.sk[id]||!S.sk[id].o
  if(ph=='t'&&S.fx.some(f=>f.id==id&&f.t==t))return 'Już włączone, zadziała po wyborze pytania.';
  if(ph=='t'&&id=='tarcza'&&S.shield[t])return 'Tarcza już chroni tę drużynę.';
  const mt=c?c.team:u.team;if(d.s=='m'&&t!=mt)return 'To nie jest kolej tej drużyny.';if(d.s=='o'&&t==mt)return 'Tego nie można użyć na własnym czasie.';
- if(!host&&S.lim>0&&S.used[t]>=S.lim)return 'Limit umiejętności na tę rundę wyczerpany.';if(id=='strzal'&&allDone())return 'Nie ma już wolnych pytań.';
+ if(!host&&S.lim>0&&S.used[t]>=S.lim)return 'Limit umiejętności na tę rundę wyczerpany.';if((id=='strzal'||id=='wybor')&&allDone())return 'Nie ma już wolnych pytań.';
  if(id=='gambling'){if(S.bets.some(b=>b.g==t))return 'Ta drużyna ma już obstawiony zakład.';if((S.teams[t].score||0)<S.gmin)return 'Za mało punktów na minimalny zakład ('+S.gmin+').'}
  if(cnt(t,id,k)<1)return 'Brak tej umiejętności.';return null}
 const mine=k=>{const p=S.players[k];if(!p||p.tv||p.team==null)return[];return Object.keys(SK).filter(id=>S.sk[id]&&S.sk[id].on).map(id=>({id,n:cnt(p.team,id,k),why:okUse(p.team,id,k,false)})).filter(x=>x.n>0).map(x=>({id:x.id,n:x.n,ok:!x.why,why:x.why}))};
 function useSkill(t,id,tg,k,host,x){const e=okUse(t,id,k,host);if(e)return e;const d=SK[id],c=S.cur;if(d.tg&&!S.teams[tg])return 'Wybierz drużynę.';if((id=='oddaj'||id=='cz')&&tg==t)return 'Wybierz inną drużynę niż własna.';
  let bet=null;if(id=='gambling'){x=x||{};const a=Math.round(+x.amt);if(!(a>=S.gmin&&a<=S.gmax))return `Stawka musi być między ${S.gmin} a ${S.gmax} pkt.`;if(a>S.teams[t].score)return 'Nie masz tylu punktów.';if(x.side!='good'&&x.side!='bad')return 'Wybierz: dobrze albo źle.';bet={amt:a,side:x.side}}
+ if(id=='wybor'){x=x||{};const wq=S.board[x.c]&&S.board[x.c].qs[x.i];if(!wq||wq.used)return 'Wybierz wolne pytanie z planszy.'}
   const fromP=!!(k&&S.pinv[k]&&S.pinv[k][id]>0);pushSnap('skill');if(fromP)S.pinv[k][id]--;else S.inv[t][id]--;S.used[t]++;
  let m=S.teams[t].name+' używa: '+d.n+(d.tg?' → '+S.teams[tg].name:'');const blk=x=>x!=t&&S.shield[x],bl=' (zablokowane przez Tarczę)';
  if(id=='strzal'){const r=randomQ(),u=S.turn;u.run=false;S.cur={c:r.c,i:r.i,by:null,team:u.team,award:u.team,status:'live',blind:1};applyFx(S.cur);go(S.cur);log(m+': wylosowano '+S.board[r.c].name+' za '+S.board[r.c].qs[r.i].pts+' pkt (×'+(S.blind/100)+')');commit();return null}
+ if(id=='wybor'){const u=S.turn,tgT=u.team;if(blk(tgT)){log(m+bl);commit();return null}u.run=false;S.cur={c:x.c,i:x.i,by:null,team:tgT,award:tgT,status:'live',forced:1};applyFx(S.cur);go(S.cur);log(m+': wybrano '+S.board[x.c].name+' za '+S.board[x.c].qs[x.i].pts+' pkt dla drużyny '+S.teams[tgT].name);commit();return null}
  if(id=='gambling'){const tgT=c?c.team:S.turn.team;S.bets.push({g:t,tg:tgT,amt:bet.amt,side:bet.side,stage:'wait',k:fromP?k:null});log(m+': '+bet.amt+' pkt na '+(bet.side=='good'?'dobrą':'złą')+' odpowiedź: '+S.teams[tgT].name+(c?' (zadziała na ich kolejną turę)':' (zadziała na wybrane pytanie)'));commit();return null}
  if(!c){S.fx.push({id,t,k:fromP?k:null,tg:d.tg?tg:null});log(m+' (w czasie wyboru pytania, zadziała od początku odpowiedzi)');commit();return null}
- if(id=='przejmij'||id=='zabierz'){if(blk(c.team))m+=bl;else{settleBets(b=>b.tg==c.team?'bad':null);c.team=c.award=t;c.blind=0;c.given=0;c.status='live';c.wl=0;c.va=0;c.life=0;c.cz=null;c.note=null;startQ(t)}}
+ if(id=='przejmij'||id=='zabierz'){if(blk(c.team))m+=bl;else{settleBets(b=>b.tg==c.team?'bad':null);c.team=c.award=t;c.blind=0;c.forced=0;c.given=0;c.status='live';c.wl=0;c.va=0;c.life=0;c.cz=null;c.note=null;startQ(t)}}
  else if(id=='tarcza')S.shield[t]=true;
  else if(id=='minus'){if(blk(c.team))m+=bl;else{S.time=Math.max(0,S.time-30);if(S.running)S.endAt=Math.max(Date.now(),S.endAt-30000)}}
  else if(id=='reroll'){S.running=false;S.time=S.tdef;c.note='🎲 REROLL: host wymyśla nowe pytanie, potem wznawia czas'}
@@ -459,12 +549,16 @@ function useSkill(t,id,tg,k,host,x){const e=okUse(t,id,k,host);if(e)return e;con
  else if(id=='zycie')c.life=1;
  else if(id=='va')c.va=1;
  else if(id=='cz')c.cz=tg;
- else if(id=='oddaj'){if(blk(tg))m+=bl;else{settleBets(b=>b.tg==c.team?'bad':null);c.team=c.award=tg;c.blind=0;c.given=1;c.va=0;c.life=0;c.cz=null;startQ(tg)}}
+ else if(id=='oddaj'){if(blk(tg))m+=bl;else{settleBets(b=>b.tg==c.team?'bad':null);c.team=c.award=tg;c.blind=0;c.forced=0;c.given=1;c.va=0;c.life=0;c.cz=null;startQ(tg)}}
  log(m);commit();return null}
 function playerSkHTML(){const rows=Object.entries(S.players).filter(([k,p])=>!p.tv&&Object.entries(S.pinv[k]||{}).some(([a,v])=>v>0&&SK[a]));if(!rows.length)return '';
- return `<div class="skt" style="--tc:var(--mu)"><div class="row" style="margin:2px 0"><b>Gracze (umiejętności osobiste)</b></div>${rows.map(([k,p])=>`<div class="row" style="margin:4px 0"><span class="mu">${esc(p.name)}</span>${Object.entries(S.pinv[k]).filter(([a,v])=>v>0&&SK[a]).map(([a,v])=>`<span class="chipw"><button class="chipb" disabled>${SK[a].i} ${esc(SK[a].n)}${v>1?' ×'+v:''}</button><button class="chipb x" data-a="take" data-p="${k}" data-id="${a}" title="Zabierz 1 szt.: ${esc(SK[a].n)}" aria-label="Zabierz 1 szt.: ${esc(SK[a].n)} (${esc(p.name)})">−</button><button class="chipb p" data-a="give" data-p="${k}" data-id="${a}" title="Dodaj 1 szt.: ${esc(SK[a].n)}" aria-label="Dodaj 1 szt.: ${esc(SK[a].n)} (${esc(p.name)})">+</button></span>`).join('')}</div>`).join('')}</div>`}
-const addRow=i=>{const m=Object.keys(SK).filter(k=>S.sk[k]&&S.sk[k].on&&!(S.inv[i][k]>0));
- return m.length?`<div class="row" style="margin:4px 0"><span class="mu">Dodaj:</span>${m.map(k=>`<button class="chipb p" data-a="give" data-t="${i}" data-id="${k}" title="Dodaj 1 szt.: ${esc(SK[k].n)}" aria-label="Dodaj 1 szt.: ${esc(SK[k].n)} (${esc(S.teams[i].name)})">+ ${SK[k].i}</button>`).join('')}</div>`:''};
+ return `<div class="skt" style="--tc:var(--mu)"><div class="row" style="margin:2px 0"><b>Gracze (umiejętności osobiste)</b></div>${rows.map(([k,p])=>`<div class="row" style="margin:4px 0"><span class="mu">${esc(p.name)}</span>${Object.entries(S.pinv[k]).filter(([a,v])=>v>0&&SK[a]).map(([a,v])=>`<span class="chipw"><button class="chipb" disabled>${SK[a].i} ${esc(SK[a].n)}${v>1?' ×'+v:''}</button><button class="chipb x" data-a="take" data-p="${k}" data-id="${a}" title="Zabierz 1 szt.: ${esc(SK[a].n)}" aria-label="Zabierz 1 szt.: ${esc(SK[a].n)} (${esc(p.name)})">−</button><button class="chipb p" data-a="give" data-p="${k}" data-id="${a}" title="Dodaj 1 szt.: ${esc(SK[a].n)}" aria-label="Dodaj 1 szt.: ${esc(SK[a].n)} (${esc(p.name)})">+</button></span>`).join('')}<button class="chipb p" data-a="giverand" data-p="${k}" title="Dodaj losową umiejętność" aria-label="Dodaj losową umiejętność (${esc(p.name)})">+ 🎲</button></div>`).join('')}</div>`}
+const addRow=i=>{const m=Object.keys(SK).filter(k=>S.sk[k]&&S.sk[k].on&&!(S.inv[i][k]>0)),rnd=Object.keys(SK).some(k=>S.sk[k]&&S.sk[k].on);
+ return m.length||rnd?`<div class="row" style="margin:4px 0"><span class="mu">Dodaj:</span>${m.map(k=>`<button class="chipb p" data-a="give" data-t="${i}" data-id="${k}" title="Dodaj 1 szt.: ${esc(SK[k].n)}" aria-label="Dodaj 1 szt.: ${esc(SK[k].n)} (${esc(S.teams[i].name)})">+ ${SK[k].i}</button>`).join('')}${rnd?`<button class="chipb p" data-a="giverand" data-t="${i}" title="Dodaj losową umiejętność" aria-label="Dodaj losową umiejętność (${esc(S.teams[i].name)})">+ 🎲 losowa</button>`:''}</div>`:''};
+const randSk=()=>{const ks=Object.keys(SK).filter(k=>S.sk[k]&&S.sk[k].on);return ks.length?ks[Math.random()*ks.length|0]:null};
+function giveSk(tgt,ids){const who=tgt.pl!=null?'gracz '+(S.players[tgt.pl]?S.players[tgt.pl].name:'?'):S.teams[tgt.team].name;
+ ids.forEach(id=>{if(!S.sk[id])S.sk[id]={on:true,n:0};S.sk[id].on=true;if(tgt.pl!=null){S.pinv[tgt.pl]=S.pinv[tgt.pl]||{};S.pinv[tgt.pl][id]=(S.pinv[tgt.pl][id]||0)+1}else S.inv[tgt.team][id]=(S.inv[tgt.team][id]||0)+1});
+ const names=ids.map(id=>SK[id].i+' '+SK[id].n).join(', ');log('🎲 Losowa umiejętność: '+names+' → '+who);return {names,who}}
 function betsHTML(){if(!S.bets.length)return '';
  return `<div class="skt" style="--tc:var(--mu)"><div class="row" style="margin:2px 0"><b>🃏 Zakłady (Gambling)</b></div>${S.bets.map((b,i)=>`<div class="row" style="margin:4px 0"><span class="mu">${esc(S.teams[b.g].name)} → ${esc(S.teams[b.tg].name)}: ${b.amt} pkt na ${b.side=='good'?'dobrą':'złą'} odpowiedź · ${b.stage=='armed'?'trwa to pytanie':'czeka na pytanie'}</span><button class="mini" data-a="cancelbet" data-i="${i}">Anuluj</button></div>`).join('')}</div>`}
 function skillsHTML(){return `<div>${S.teams.map((t,i)=>`<div class="skt" style="--tc:${COL[i]}"><div class="row" style="margin:2px 0"><b>${esc(t.name)}</b>${S.shield[i]?'🛡':''}<span class="mu">użyte ${S.used[i]}${S.lim?'/'+S.lim:''}</span></div><div class="row" style="margin:4px 0">${Object.entries(S.inv[i]).filter(([k,v])=>v>0&&SK[k]).map(([k,v])=>{const ok=!okUse(i,k,null,true);return `<span class="chipw"><button class="chipb ${ok?'on':''}" data-a="huse" data-t="${i}" data-id="${k}" title="${esc(SK[k].n+': '+SK[k].d)}" ${ok?'':'disabled'}>${SK[k].i} ${esc(SK[k].n)}${v>1?' ×'+v:''}</button><button class="chipb x" data-a="take" data-t="${i}" data-id="${k}" title="Zabierz 1 szt.: ${esc(SK[k].n)}" aria-label="Zabierz 1 szt.: ${esc(SK[k].n)} (${esc(t.name)})">−</button><button class="chipb p" data-a="give" data-t="${i}" data-id="${k}" title="Dodaj 1 szt.: ${esc(SK[k].n)}" aria-label="Dodaj 1 szt.: ${esc(SK[k].n)} (${esc(t.name)})">+</button></span>`}).join('')||'<span class="mu">brak</span>'}</div>${addRow(i)}</div>`).join('')}
@@ -476,9 +570,49 @@ const pk=k=>Object.entries(S.pinv[k]||{}).filter(([a,v])=>v>0&&SK[a]).map(([a,v]
 const rp=()=>{if(S.turn){S.turn.left=S.pdef;S.turn.run=true;S.turn.endAt=Date.now()+S.pdef*1000}};
 const nt=i=>{dropFx(true);S.turn={team:i,left:S.pdef,run:true,endAt:Date.now()+S.pdef*1000,fx:[]};log('Tura: '+S.teams[i].name);beep(600)};
 const lead=t=>{const L=S.leaders[t];return L&&conns[L]&&conns[L].open?L:null};
+/* ---------- ROSYJSKA RULETKA ---------- */
+const RR_INTRO=2600;
+const RRBLOCK=new Set(['hpick','good','bad','nopen','retry','closewin','back','renew','turn','nextturn','noturn','huse','newround','undo','approve','reject']);
+function rrStart(v){const n=Date.now();S.rr={id:n,ph:'open',q:v.q,a:v.a,win:v.win,lose:v.lose,sk:v.sk||'none',indiv:!!v.indiv,t0:n,openAt:n+RR_INTRO,team:null,by:null,byName:null,failed:[],res:null,until:0,prev:null};S.rrd={win:v.win,lose:v.lose,sk:v.sk||'none',indiv:!!v.indiv};
+ log(`☠ Rosyjska Ruletka (gra wstrzymana): „${v.q.slice(0,80)}” · +${v.win} / −${v.lose}`)}
+/* wznowienie: czasy płyną dalej dokładnie od miejsca, w którym stanęły */
+function closeRR(why){const r=S.rr;if(!r)return;const dt=Math.max(0,Date.now()-r.t0);
+ if(S.running)S.endAt+=dt;const u=S.turn;if(u&&u.run)u.endAt+=dt;const w=S.cur;if(w&&w.status=='window'&&w.we)w.we+=dt;
+ UND.forEach(x=>{try{const o=JSON.parse(x.s);if(o.cur&&o.cur.we)o.cur.we+=dt;x.s=JSON.stringify(o)}catch(e){}});
+ S.rr=null;log('☠ Rosyjska Ruletka zakończona'+(why?' ('+why+')':'')+': gra wznowiona')}
+const rrEligible=r=>S.teams.map((t,i)=>i).filter(i=>!r.failed.includes(i)&&(S.mode=='local'||Object.values(S.players).some(p=>!p.tv&&p.team===i)));
+function rrView(k,me){const r=S.rr;if(!r)return null;const pl=S.players[k],tv=!!(pl&&pl.tv),failed=me>=0&&r.failed.includes(me);let q=r.q;
+ if(r.ph=='res'||r.ph=='bad'||failed)q=null;else if(r.ph=='ans'&&(tv||me===r.team))q=null;
+ const g=r.res&&r.res.gift,res=r.res&&{ok:r.res.ok,txt:r.res.txt,gift:g?{indiv:g.indiv,who:g.who,sk:(me===g.t&&(!g.k||g.k===k))?g.id:null}:null};
+ return{id:r.id,ph:r.ph,q,win:r.win,lose:r.lose,team:r.team,byName:r.byName,failed:r.failed,res,reward:r.sk&&r.sk!='none'?{indiv:!!r.indiv}:null,mine:r.by===k}}
+function rrIntro(){const old=document.getElementById('rrintro');if(old)old.remove();const o=document.createElement('div');o.id='rrintro';o.className='rrintro';o.setAttribute('role','alert');
+ const ch=[0,1,2,3,4,5].map(i=>`<circle cx="${(52*Math.sin(i*Math.PI/3)).toFixed(1)}" cy="${(-52*Math.cos(i*Math.PI/3)).toFixed(1)}" r="19" fill="${i==0?'#ff2d4d':'#0b0309'}" stroke="rgba(255,255,255,.4)" stroke-width="3"/>`).join('');
+ o.innerHTML=`<svg class="rrcyl" viewBox="-100 -100 200 200" aria-hidden="true"><circle r="94" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="3"/>${ch}<circle r="11" fill="#1d0b12" stroke="#a66" stroke-width="3"/></svg><div class="rrt"><div class="l1">ROSYJSKA</div><div class="l2">RULETKA</div><div class="rrsub">☠ gra wstrzymana ☠</div></div>`;
+ document.body.appendChild(o);try{navigator.vibrate&&navigator.vibrate([180,70,180])}catch(e){}
+ beep(110,.5);setTimeout(()=>beep(70,.6),420);setTimeout(()=>beep(55,.8),1150);
+ setTimeout(()=>o.classList.add('out'),2000);setTimeout(()=>o.remove(),2800)}
+function rrHostHTML(){const r=S.rr,tn=i=>`<b style="color:${COL[i]}">${esc(S.teams[i].name)}</b>`;let act='';
+ if(r.ph=='open')act=`<div class="rrwait"><span class="rrdots">●</span> Czekam na zgłoszenia…</div><div class="mu" style="text-align:center">${S.mode=='local'?'Kliknij drużynę, która się zgłosiła:':'Gracze widzą przycisk „Zgłaszam się”. Możesz też przypisać drużynę ręcznie:'}</div><div class="rrteams">${S.teams.map((t,i)=>`<button class="rrtm" style="--tc:${COL[i]}" data-a="rrassign" data-t="${i}" ${r.failed.includes(i)?'disabled':''}>${r.failed.includes(i)?'🔒 ':''}${esc(t.name)}</button>`).join('')}</div>`;
+ else if(r.ph=='ans')act=`<div class="rrwho">Odpowiada: ${tn(r.team)}${r.byName?' · '+esc(r.byName):''}</div>${r.indiv&&r.sk&&r.sk!='none'&&!r.by?'<div class="mu" style="text-align:center">Zgłoszenie przypisane ręcznie: nagroda trafi do drużyny.</div>':''}<div class="row" style="justify-content:center"><button class="ok big" data-a="rrgood">✔ Dobra +${r.win}</button><button class="no big" data-a="rrbad">✖ Zła −${r.lose}</button></div><div class="row" style="justify-content:center"><button data-a="rrundo">↩ Cofnij zgłoszenie</button></div>`;
+ else if(r.ph=='bad'){const n=rrEligible(r).length;act=`<div class="rrwho no">✖ Zła odpowiedź: ${tn(r.team)} −${r.lose}</div><div class="row" style="justify-content:center"><button class="pri big" data-a="rrreopen" ${n?'':'disabled'}>🔁 Otwórz zgłoszenia dla pozostałych (${n})</button><button class="big" data-a="rrend">⏹ Zakończ i wznów grę</button></div>`}
+ else act=`<div class="rrwho ${r.res.ok?'ok':'no'}">${r.res.ok?'✔':'✖'} ${esc(r.res.txt)}</div>${r.res.gift?`<div class="alert">🎁 Nagroda: ${SK[r.res.gift.id].i} <b>${esc(SK[r.res.gift.id].n)}</b> → ${r.res.gift.indiv?'gracz '+esc(r.res.gift.who):'drużyna '+esc(S.teams[r.res.gift.t].name)}</div>`:''}<div class="mu" style="text-align:center">Gra wznowi się automatycznie za kilka sekund.</div><div class="row" style="justify-content:center"><button data-a="rrrevert">↩ Cofnij werdykt</button><button class="pri" data-a="rrend">▶ Wznów grę teraz</button></div>`;
+ return `<div class="card rrh"><div class="row between" style="margin-top:0"><span class="flag">⏸ GRA WSTRZYMANA</span><div class="rrstk"><span class="rrst ok">✔ +${r.win}</span><span class="rrst no">✖ −${r.lose}</span>${r.sk&&r.sk!='none'?`<span class="rrst gift">🎁 ${r.sk=='rand'?'losowa umiejętność':esc(SK[r.sk].i+' '+SK[r.sk].n)}${r.indiv?' · indywidualnie':''}</span>`:''}</div></div><div class="rrlogo">☠ ROSYJSKA RULETKA ☠</div><div class="rrq">${esc(r.q)}</div>${r.a?`<div class="alert">🔑 <b>Odpowiedź:</b> ${esc(r.a)}</div>`:''}${act}${(r.ph=='open'||r.ph=='ans')?`<div class="row" style="justify-content:center"><button class="mini" data-a="rrend">⏹ Anuluj ruletkę (bez punktów)</button></div>`:''}</div>`}
+function rrClientHTML(p,me,tv){const r=p.rr,my=me&&me.team!=null?me.team:-1,sent=RRSENT===r.id,failed=my>=0&&r.failed.includes(my);
+ const tn=i=>`<b style="color:${COL[i]}">${esc(p.teams[i].name)}</b>`;
+ const head=`<div class="rrhead"><div class="rrlogo">☠ ROSYJSKA RULETKA ☠</div><div class="rrstk"><span class="rrst ok">✔ +${r.win}</span><span class="rrst no">✖ −${r.lose}</span>${r.reward?`<span class="rrst gift">🎁 + umiejętność${r.reward.indiv?' (dla odpowiadającego)':''}</span>`:''}</div></div>`;
+ const q=r.q?`<div class="rrq">${esc(r.q)}</div>`:'';let main='',foot='';
+ if(r.ph=='res')main=`<div class="rrres ${r.res.ok?'ok':'no'}"><div class="rric">${r.res.ok?'✔':'✖'}</div><div class="rrrt">${esc(r.res.txt)}</div>${r.res.gift?`<div class="rrgift">🎁 ${r.res.gift.sk?'Nagroda: '+SK[r.res.gift.sk].i+' <b>'+esc(SK[r.res.gift.sk].n)+'</b>':(r.res.gift.indiv?esc(r.res.gift.who||'Gracz')+' dostaje nagrodę specjalną':'Nagroda specjalna dla zwycięzców')}</div>`:''}<div class="mu">Gra zaraz zostanie wznowiona…</div></div>`;
+ else if(r.ph=='bad')main=`<div class="rrres no"><div class="rric">✖</div><div class="rrrt">Zła odpowiedź!</div><div class="mu">${tn(r.team)} traci ${r.lose} pkt</div><div class="mu">Prowadzący decyduje, co dalej…</div></div>`;
+ else if(failed)main=`<div class="rrown no"><div class="rric">🔒</div><div class="rrrt">Twoja drużyna odpadła z tej ruletki</div><div class="mu">${r.ph=='ans'?'Odpowiada: '+tn(r.team):'Czekaj na rozstrzygnięcie…'}</div></div>`;
+ else if(r.ph=='ans'){
+  if(my===r.team)main=`<div class="rrown" style="--tc:${COL[r.team]}"><div class="rric">🎯</div><div class="rrrt">${r.mine?'ZGŁOSIŁEŚ SIĘ!':r.byName?esc(r.byName)+' zgłosił(a) się!':'Twoja drużyna się zgłosiła!'}</div><div class="mu">${r.mine?'Odpowiadaj prowadzącemu.':'Odpowiada Twoja drużyna.'} Pytanie jest już ukryte.</div></div>`;
+  else main=`<div class="rrlock" style="--tc:${COL[r.team]}">🔒 Zgłoszenia zablokowane · odpowiada ${tn(r.team)}${r.byName?' ('+esc(r.byName)+')':''}</div>${q||`<div class="rrown" style="--tc:${COL[r.team]}"><div class="rric">⏳</div><div class="rrrt">Odpowiada: ${tn(r.team)}</div><div class="mu">${esc(r.byName||'')}</div></div>`}`}
+ else{main=q+(tv?'<div class="mu rrhint">Zgłoszenia trwają…</div>':my<0?'<div class="mu rrhint">Nie masz drużyny — tylko obserwujesz.</div>':'<div class="mu rrhint">Naciśnij przycisk, gdy znasz odpowiedź.</div>');
+  if(!tv&&my>=0)foot=`<button class="rrbuzz" data-a="rrbuzz" ${sent?'disabled':''}>${sent?'WYSŁANO…':'ZGŁASZAM SIĘ'}</button>`}
+ return `<div class="rrscr">${head}<div class="rrmain">${main}</div>${foot?`<div class="rrfoot">${foot}</div>`:''}</div>`}
 function stageHTML(p){const c=S.cur,u=S.turn;
  if(c){const q=cq(),tc=COL[c.team];
-  const fl=`${c.va?'<span class="flag">🎰 Va banque</span>':''}${c.life?'<span class="flag">❤ Drugie życie</span>':''}${c.cz!=null?'<span class="flag">🕷 Czarnuch → '+esc(S.teams[c.cz].name)+'</span>':''}${c.blind?'<span class="flag">🎯 Strzał w ciemno ×'+(S.blind/100)+'</span>':''}${S.bets.some(b=>b.stage=='armed')?'<span class="flag">🃏 Zakład Gambling na to pytanie</span>':''}${c.given?'<span class="flag">🎁 Oddane pytanie: zła odpowiedź −'+(S.opct==null?50:S.opct)+'%</span>':''}`;
+  const fl=`${c.va?'<span class="flag">🎰 Va banque</span>':''}${c.life?'<span class="flag">❤ Drugie życie</span>':''}${c.cz!=null?'<span class="flag">🕷 Czarnuch → '+esc(S.teams[c.cz].name)+'</span>':''}${c.blind?'<span class="flag">🎯 Strzał w ciemno ×'+(S.blind/100)+'</span>':''}${S.bets.some(b=>b.stage=='armed')?'<span class="flag">🃏 Zakład Gambling na to pytanie</span>':''}${c.given?'<span class="flag">🎁 Oddane pytanie: zła odpowiedź −'+(S.opct==null?50:S.opct)+'%</span>':''}${c.forced?'<span class="flag">🧩 Pytanie wybrane przez rywali</span>':''}`;
   return `<div class="card qcard"><div class="row between" style="margin-top:0"><div><span class="chip2">${esc(S.board[c.c].name)}</span> <span class="chip2 gold">${qv(c,q)} pkt</span></div><div class="mu">${c.by?'wybrał(a): '+esc(p.cur.by)+' · ':''}odpowiada: <b style="color:${tc}">${esc(S.teams[c.team].name)}</b></div></div>
   <div class="q">${esc(q.q)}</div>${fl?`<div class="row">${fl}</div>`:''}${c.note?`<div class="alert">${esc(c.note)}</div>`:''}
   <div class="ans">🔑 Odpowiedź (widzisz tylko Ty): <b>${esc(q.a)}</b></div>
@@ -503,12 +637,12 @@ function playersHTML(p){const rows=p.players.slice().sort((a,b)=>(a.team==null?-
 function pub(){const c=S.cur;return{teams:S.teams,
  players:Object.entries(S.players).filter(([k,p])=>!p.tv).map(([k,p])=>({id:k,name:p.name,team:p.team,on:!!(conns[k]&&conns[k].open)})),
  board:S.board.map(x=>({name:x.name,qs:x.qs.map(q=>({pts:q.pts,used:q.used}))})),
- cur:c&&{c:c.c,i:c.i,by:c.by&&S.players[c.by]?S.players[c.by].name:'host',team:c.team,status:c.status,pts:cq().pts,wl:c.wl||0,q:cq().q,va:!!c.va,life:!!c.life,given:!!c.given,blind:!!c.blind,epts:qv(c,cq()),cz:c.cz!=null?c.cz:null,note:c.note||null},
+ cur:c&&{c:c.c,i:c.i,by:c.by&&S.players[c.by]?S.players[c.by].name:'host',team:c.team,status:c.status,pts:cq().pts,wl:c.wl||0,q:cq().q,va:!!c.va,life:!!c.life,given:!!c.given,forced:!!c.forced,blind:!!c.blind,epts:qv(c,cq()),cz:c.cz!=null?c.cz:null,note:c.note||null},
  time:S.time,run:S.running,max:S.max||0,inv:S.inv,shield:S.shield,fx:S.fx.map(f=>({id:f.id,t:f.t,tg:f.tg})),gmin:S.gmin,gmax:S.gmax,opct:S.opct==null?50:S.opct,bets:S.bets.map(b=>({g:b.g,tg:b.tg,amt:b.amt,side:b.side,stage:b.stage})),leaders:S.leaders,tdef:S.tdef,pdef:S.pdef,lim:S.lim||0,used:S.used,round:S.round,done:!S.cur&&allDone(),turn:S.turn&&{team:S.turn.team,left:S.turn.left,run:S.turn.run}}}
 const bcast=()=>{const s=pub();for(const k in conns)if(conns[k].open){
  /* gracz widzi tylko umiejętności własnej drużyny; widok TV i gracze bez drużyny nie widzą żadnych */
  const pl=S.players[k],me=pl&&!pl.tv&&pl.team!=null?pl.team:-1;
- conns[k].send({t:'s',s:{...s,inv:s.inv.map((x,i)=>i===me?x:{}),shield:s.shield.map((x,i)=>i===me&&x),fx:s.fx.filter(f=>f.t===me),cur:s.cur&&(s.cur.team===me?{...s.cur,pts:s.cur.epts}:{...s.cur,va:false,life:false,cz:null,blind:false,note:s.cur.note&&s.cur.note.startsWith('🙋')?null:s.cur.note}),used:s.used.map((x,i)=>i===me?x:0),bets:s.bets.filter(b=>b.g===me),my:mine(k)}})}};
+ conns[k].send({t:'s',s:{...s,inv:s.inv.map((x,i)=>i===me?x:{}),shield:s.shield.map((x,i)=>i===me&&x),fx:s.fx.filter(f=>f.t===me),cur:s.cur&&(s.cur.team===me?{...s.cur,pts:s.cur.epts}:{...s.cur,va:false,life:false,cz:null,blind:false,note:s.cur.note&&s.cur.note.startsWith('🙋')?null:s.cur.note}),used:s.used.map((x,i)=>i===me?x:0),bets:s.bets.filter(b=>b.g===me),rr:rrView(k,me),my:mine(k)}})}};
 const commit=()=>{save();bcast();renderHost()};
 function openHost(code,fresh,n=0){
  let opened=false;wait('Tworzę pokój… łączenie z brokerem PeerJS','abort');
@@ -527,7 +661,7 @@ function leaveHost(del){
  clearInterval(tmr);tmr=null;UND.length=0;if(del)LS.d('qz-host');
  rel();conns={};S=null;peer=null;$('#bn').style.display='none';home()}
 function startLocal(){startTimer();commit()}
-function tick(){if(!S)return;let sync=false,end=false;
+function tick(){if(!S)return;if(S.rr){if(S.rr.ph=='res'&&Date.now()>=S.rr.until){closeRR('wynik rozliczony');commit()}return}let sync=false,end=false;
  if(S.running){const r=Math.max(0,Math.ceil((S.endAt-Date.now())/1000));
   if(r!=S.time){S.time=r;setTm('tm',r);sync=true}
   if(r<=0){S.running=false;log('Koniec czasu');beep(200,.7);end=true}}
@@ -548,9 +682,12 @@ function onMsg(c,m){if(!S)return;
  else if(m.t=='team'){const p=S.players[c.tok],i=+m.i;if(!p||p.tv||p.team!=null||!S.teams[i])return;
   if(S.max>0&&Object.values(S.players).filter(x=>!x.tv&&x.team==i).length>=S.max){try{c.send({t:'err',msg:'Ta drużyna jest już pełna.'})}catch(e){}return}
   p.team=i;log(p.name+' wybrał(a) drużynę: '+S.teams[i].name);commit()}
- else if(m.t=='use'){const p=S.players[c.tok];if(!p||p.tv||p.team==null)return;const e=useSkill(p.team,m.id,m.tg,c.tok,false,{amt:m.amt,side:m.side});if(e)try{c.send({t:'err',msg:e})}catch(x){}}
+ else if(m.t=='use'){const p=S.players[c.tok];if(!p||p.tv||p.team==null)return;const e=useSkill(p.team,m.id,m.tg,c.tok,false,{amt:m.amt,side:m.side,c:m.c,i:m.i});if(e)try{c.send({t:'err',msg:e})}catch(x){}}
+ else if(m.t=='rrbuzz'){const r=S.rr,p=S.players[c.tok];if(!r||r.ph!='open'||!p||p.tv||p.team==null||r.failed.includes(p.team))return;
+   if(Date.now()<r.openAt){try{c.send({t:'rrno'})}catch(e){}return}
+   r.ph='ans';r.team=p.team;r.by=c.tok;r.byName=p.name;log(`☠ Ruletka: zgłosił(a) się ${p.name} (${S.teams[p.team].name})`);beep(900,.3);commit()}
  else if(m.t=='leave'){const p=S.players[c.tok];if(p)log(p.name+' wyszedł(-ła)')}
- else if(m.t=='pick'){const p=S.players[c.tok];if(!p||p.tv||S.cur||p.team==null)return;const u=S.turn;if(!u||u.team!=p.team||u.left<=0)return;const L=lead(p.team);if(L&&L!=c.tok)return;const q=S.board[m.c]&&S.board[m.c].qs[m.i];if(!q||q.used)return;
+ else if(m.t=='pick'){const p=S.players[c.tok];if(!p||p.tv||S.cur||S.rr||p.team==null)return;const u=S.turn;if(!u||u.team!=p.team||u.left<=0)return;const L=lead(p.team);if(L&&L!=c.tok)return;const q=S.board[m.c]&&S.board[m.c].qs[m.i];if(!q||q.used)return;
   pushSnap('pick');u.run=false;S.cur={c:m.c,i:m.i,by:c.tok,team:p.team,award:p.team,status:'live'};applyFx(S.cur);go(S.cur);log(`${p.name} wybiera: ${S.board[m.c].name} za ${q.pts}`);beep(500);commit()}}
 let HT=null;
 function renderHost(){syncCol(S.teams.map(t=>t.color));const p=pub(),c=S.cur,online=S.mode!='local';
@@ -559,9 +696,9 @@ function renderHost(){syncCol(S.teams.map(t=>t.color));const p=pub(),c=S.cur,onl
  const side=HT=='pl'?playersHTML(p):HT=='sk'?skillsHTML():`<div class="log">${S.log.map(l=>`<div>${esc(l)}</div>`).join('')||'<span class="mu">Tu pojawią się zdarzenia z gry.</span>'}</div>`;
  app.className='';
  app.innerHTML=`<div class="wrap"><div class="top"><img class="brand" src="icon-192.png" alt="">${online?`<span class="code" title="Kod pokoju">${S.code}</span><button data-a="copylink">📋 Link</button>`:'<b>Gra lokalna</b>'}<span class="sp"></span><span class="mu">runda ${S.round}</span>
- <button data-a="undo" ${UND.length?'':'disabled'} title="${UND.length?esc(UND[UND.length-1].l):'Nie ma czego cofać'}">↶ Cofnij</button><button data-a="snd" aria-label="Dźwięk">${SND?'🔊':'🔇'}</button><button data-a="hmenu">☰ Menu</button></div>
+ <button class="rrtop" data-a="rropen" ${S.rr?'disabled':''} title="Wstrzymaj grę i zadaj pytanie specjalne">${S.rr?'☠ Ruletka trwa…':'☠ Ruletka'}</button><button data-a="undo" ${UND.length&&!S.rr?'':'disabled'} title="${UND.length?esc(UND[UND.length-1].l):'Nie ma czego cofać'}">↶ Cofnij</button><button data-a="snd" aria-label="Dźwięk">${SND?'🔊':'🔇'}</button><button data-a="hmenu">☰ Menu</button></div>
  ${scoreHTML(p,true)}
- <div class="host"><div>${stageHTML(p)}${boardHTML(p,c?'':'hpick')}</div>
+ <div class="host"><div>${S.rr?rrHostHTML():`${stageHTML(p)}${boardHTML(p,c?'':'hpick')}`}</div>
  <aside class="side"><div class="tabs">${tabs.map(([k,l])=>`<button class="${HT==k?'on':''}" data-a="htab" data-t="${k}">${l}</button>`).join('')}</div><div class="card">${side}</div></aside></div></div>`}
 
 /* ---------- GRACZ / TV ---------- */
@@ -580,17 +717,20 @@ function leaveClient(msg){clearTimeout(retry);const pr=peer,c=cl&&cl.conn;
 function onClient(m){
  if(m.t=='bye')return leaveClient(m.why);
  if(m.t=='err')return tell(m.msg);
- if(m.t=='s'){const old=P;P=m.s;SS.s('qzok','1');if(!old||!old.cur||old.cur.status!='live')if(P.cur&&P.cur.status=='live')beep(700);if(old&&old.time>0&&P.time==0)beep(200,.7);if(P.turn&&(!old||!old.turn||old.turn.team!=P.turn.team))beep(600);renderClient()}
+ if(m.t=='rrno'){RRSENT=null;if(P&&P.rr)renderClient();return}
+ if(m.t=='s'){const old=P;P=m.s;SS.s('qzok','1');if(P.rr){if(RRSEEN!==P.rr.id){RRSEEN=P.rr.id;RRSENT=null;if(SS.g('qzrr')!=String(P.rr.id)){SS.s('qzrr',String(P.rr.id));document.querySelectorAll('.ov').forEach(x=>x.remove());rrIntro()}}if(P.rr.ph!='open')RRSENT=null}else RRSEEN=null;if(!old||!old.cur||old.cur.status!='live')if(P.cur&&P.cur.status=='live')beep(700);if(old&&old.time>0&&P.time==0)beep(200,.7);if(P.turn&&(!old||!old.turn||old.turn.team!=P.turn.team))beep(600);renderClient()}
  else if(m.t=='tm'&&P){P.time=m.time;if(P.turn)P.turn.left=m.pk;setTm('tm',m.time);setTm('pk',m.pk);if(P.cur)P.cur.wl=m.wl||0;setTm('wl',m.wl||0)}}
 let SKC=SS.g('qzsk')=='1';
+let RRSEEN=null,RRSENT=null;
 function renderClient(){syncCol(P.teams.map(t=>t.color));const p=P,c=p.cur,me=p.players.find(x=>x.id==cl.tok),t=p.turn,tv=cl.tv;
- if(me&&me.team==null&&!tv){app.className='';
+ if(p.rr){app.className='';app.innerHTML=rrClientHTML(p,me,tv);return}
+  if(me&&me.team==null&&!tv){app.className='';
   app.innerHTML=`<div class="narrow"><div class="top"><img class="brand" src="icon-192.png" alt=""><b>${esc(cl.name)}</b><span class="mu">pokój ${esc(cl.code)}</span><span class="sp"></span><button data-a="leave">← Wyjdź</button></div>
   <div class="card"><h3>Wybierz swoją drużynę</h3><p class="mu">Po wyborze tylko host może Cię przenieść do innej.</p><div class="tgrid">${p.teams.map((tx,i)=>{const m=p.players.filter(x=>x.team==i),full=p.max>0&&m.length>=p.max;
    return `<button class="tin tb" style="border-color:${COL[i]}" data-a="jteam" data-i="${i}" ${full?'disabled':''}><b>${esc(tx.name)}</b><span class="mu">${m.length}${p.max?'/'+p.max:''} os.${full?' · pełna':''}${m.length?': '+esc(m.map(x=>x.name).join(', ')):''}</span></button>`}).join('')}</div></div></div>`;return}
  const mt=me&&me.team!=null&&t&&t.team==me.team,lp=t&&p.players.find(x=>x.id==p.leaders[t.team]&&x.on),canPick=!!(!tv&&!c&&mt&&t.left>0&&(!lp||lp.id==me.id));
  let qa='';
- if(c){const fl=`${c.va?'<span class="flag">🎰 Va banque</span>':''}${c.life?'<span class="flag">❤ Drugie życie</span>':''}${c.cz!=null?'<span class="flag">🕷 Czarnuch → '+esc(p.teams[c.cz].name)+'</span>':''}${c.blind?'<span class="flag">🎯 Strzał w ciemno</span>':''}${c.given?'<span class="flag">🎁 Oddane pytanie: zła odpowiedź −'+(p.opct==null?50:p.opct)+'%</span>':''}`;
+ if(c){const fl=`${c.va?'<span class="flag">🎰 Va banque</span>':''}${c.life?'<span class="flag">❤ Drugie życie</span>':''}${c.cz!=null?'<span class="flag">🕷 Czarnuch → '+esc(p.teams[c.cz].name)+'</span>':''}${c.blind?'<span class="flag">🎯 Strzał w ciemno</span>':''}${c.given?'<span class="flag">🎁 Oddane pytanie: zła odpowiedź −'+(p.opct==null?50:p.opct)+'%</span>':''}${c.forced?'<span class="flag">🧩 Pytanie wybrane przez rywali</span>':''}`;
   qa=`<div class="card qcard"><div class="row between" style="margin-top:0"><div><span class="chip2">${esc(p.board[c.c].name)}</span> <span class="chip2 gold">${c.pts} pkt</span></div><div class="mu">odpowiada: <b style="color:${COL[c.team]}">${esc(p.teams[c.team].name)}</b></div></div>
   <div class="q">${esc(c.q)}</div>${fl?`<div class="row">${fl}</div>`:''}${c.note?`<div class="alert">${esc(c.note)}</div>`:''}
   ${c.status=='window'?`<div class="alert"><b>Zła odpowiedź!</b> Okno przejęcia: <b id="wl">${c.wl}</b> s</div>`:ringHTML('tm',p.time,p.tdef)}</div>`}
