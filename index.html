@@ -164,7 +164,7 @@ const SK={
  zabierz:{n:'Zabierz pytanie',i:'✋',d:'Zabierasz pytanie drużynie, która właśnie odpowiada, i odpowiadasz zamiast niej.',w:'gdy odpowiada inna drużyna',ph:'l',s:'o'},
  va:{n:'Va banque',i:'🎰',d:'Dobra odpowiedź daje podwójne punkty, ale zła zabiera tyle punktów, ile warte jest pytanie.',w:'tylko w czasie wyboru pytania (gdy trwa Twoja tura); działa od początku odpowiedzi',ph:'t',s:'m'},
  cz:{n:'Zdradziecki Czarnuch',i:'🕷',d:'Jeśli Twoja drużyna odpowie dobrze, zabierasz część punktów pytania wybranej drużynie.',w:'tylko w czasie wyboru pytania (gdy trwa Twoja tura); działa od początku odpowiedzi',ph:'t',s:'m',tg:1},
- oddaj:{n:'Oddaj pytanie',i:'🎁',d:'Oddajesz swoje pytanie wybranej drużynie, która musi na nie odpowiedzieć.',w:'na swoim pytaniu, w trakcie odliczania',ph:'l',s:'m',tg:1},
+ oddaj:{n:'Oddaj pytanie',i:'🎁',d:'Oddajesz swoje pytanie wybranej drużynie, która musi na nie odpowiedzieć. Jeśli odpowie źle, traci część punktów z tego pytania (procent ustala host).',w:'na swoim pytaniu, w trakcie odliczania',ph:'l',s:'m',tg:1},
  tarcza:{n:'Tarcza',i:'🛡',d:'Chroni Twoją drużynę przed efektami rywali do końca rundy.',w:'w czasie wyboru pytania (zadziała od początku odpowiedzi) lub w trakcie odpowiadania (od razu)',ph:'ltw',s:'a'},
  zycie:{n:'Drugie życie',i:'❤',d:'Jeśli pierwsza odpowiedź będzie zła, dostajecie drugą szansę.',w:'na swoim pytaniu, w trakcie odliczania',ph:'l',s:'m'},
  reroll:{n:'Reroll pytania',i:'🎲',d:'Prosisz o inne pytanie. Host wymyśla nowe na bieżąco.',w:'na swoim pytaniu, w trakcie odliczania',ph:'l',s:'m'},
@@ -231,9 +231,9 @@ function home(){role=null;app.className='';const sv=LS.g('qz-host');let info='';
  <p class="foot mu">Działa bez serwera gry. Wystarczy przeglądarka.</p></div>`}
 
 /* ---------- kreator gry ---------- */
-const defD=()=>({teams:['',''],cats:[],time:60,step:0,mode:'local',pick:20,max:0,sk:defSk(),lim:2,pct:30,auto:true,colors:[],blind:150,gmin:50,gmax:300});
+const defD=()=>({teams:['',''],cats:[],time:60,step:0,mode:'local',pick:20,max:0,sk:defSk(),lim:2,pct:30,auto:true,colors:[],blind:150,gmin:50,gmax:300,opct:50});
 const saveDraft=()=>LS.s('qz-draft',JSON.stringify(D));
-function openSetup(mode){try{D=JSON.parse(LS.g('qz-draft'))}catch(e){D=null}if(!D||!D.teams||!D.cats)D=defD();D.pick=D.pick||20;D.max=D.max||0;if(!D.sk)D.sk=defSk();if(D.lim==null)D.lim=2;D.pct=D.pct||30;D.colors=Array.isArray(D.colors)?D.colors:[];D.blind=D.blind||150;D.gmin=D.gmin||50;D.gmax=D.gmax||300;Object.keys(SK).forEach(k=>{if(!D.sk[k])D.sk[k]={on:true,n:1}});if(D.auto==null)D.auto=true;D.mode=mode;D.step=0;renderSetup()}
+function openSetup(mode){try{D=JSON.parse(LS.g('qz-draft'))}catch(e){D=null}if(!D||!D.teams||!D.cats)D=defD();D.pick=D.pick||20;D.max=D.max||0;if(!D.sk)D.sk=defSk();if(D.lim==null)D.lim=2;D.pct=D.pct||30;D.colors=Array.isArray(D.colors)?D.colors:[];D.blind=D.blind||150;D.gmin=D.gmin||50;D.gmax=D.gmax||300;if(D.opct==null)D.opct=50;Object.keys(SK).forEach(k=>{if(!D.sk[k])D.sk[k]={on:true,n:1}});if(D.auto==null)D.auto=true;D.mode=mode;D.step=0;renderSetup()}
 const cleanCats=()=>D.cats.map(c=>({name:c.name.trim()||'Kategoria',qs:c.qs.filter(q=>q.q.trim()).map(q=>({pts:q.pts>0?q.pts:100,q:q.q.trim(),a:q.a.trim()||'—',used:false})).sort((x,y)=>x.pts-y.pts)})).filter(c=>c.qs.length);
 const catHTML=(c,ci)=>`<div class="cat"><div class="cat-h"><span>📂</span><input data-f="cname" data-ci="${ci}" placeholder="Nazwa kategorii" value="${esc(c.name)}">
  <button data-a="upcat" data-ci="${ci}" ${ci==0?'disabled':''} aria-label="Kategoria wyżej">↑</button><button data-a="downcat" data-ci="${ci}" ${ci==D.cats.length-1?'disabled':''} aria-label="Kategoria niżej">↓</button>
@@ -256,7 +256,8 @@ function renderSetup(){syncCol(D.colors);const loc=D.mode=='local',st=D.step;let
   <div class="row"><label class="mu" for="pc">Czarnuch: % wartości pytania</label><input id="pc" class="pts" type="number" min="1" max="100" data-f="pct" value="${D.pct}"></div>
    <div class="row"><label class="mu" for="bl">Strzał w ciemno: % punktów za pytanie</label><input id="bl" class="pts" type="number" min="100" max="1000" data-f="blind" value="${D.blind}"></div>
    <div class="row"><label class="mu" for="g1">Gambling: minimalny zakład (pkt)</label><input id="g1" class="pts" type="number" min="1" data-f="gmin" value="${D.gmin}"></div>
-   <div class="row"><label class="mu" for="g2">Gambling: maksymalny zakład (pkt)</label><input id="g2" class="pts" type="number" min="1" data-f="gmax" value="${D.gmax}"></div>`;
+   <div class="row"><label class="mu" for="g2">Gambling: maksymalny zakład (pkt)</label><input id="g2" class="pts" type="number" min="1" data-f="gmax" value="${D.gmax}"></div>
+   <div class="row"><label class="mu" for="op">Oddaj pytanie: % punktów traconych za złą odpowiedź</label><input id="op" class="pts" type="number" min="0" max="100" data-f="opct" value="${D.opct}"></div>`;
  else{const b=cleanCats(),n=b.reduce((s,c)=>s+c.qs.length,0);
   body=`<h3>Podsumowanie</h3><div class="chips">${D.teams.map((t,i)=>`<span class="chip" style="border-color:${COL[i]}">${esc(t.trim()||'Drużyna '+(i+1))}</span>`).join('')}</div>
   <p>Kategorie: <b>${b.length}</b> · pytania: <b>${n}</b></p><label class="mu" for="tt">Czas na odpowiedź (sekundy)</label><p><input id="tt" class="pts" type="number" min="5" step="5" data-f="time" value="${D.time}"></p>
@@ -271,7 +272,7 @@ document.addEventListener('input',e=>{const t=e.target,f=t.dataset&&t.dataset.f;
  if(f=='tcol'){D.colors[+t.dataset.ti]=t.value;syncCol(D.colors);const lb=t.closest('label');if(lb)lb.style.borderColor=t.value;saveDraft();return}
  if(f=='team')D.teams[+t.dataset.ti]=t.value;else if(f=='cname')D.cats[ci].name=t.value;
  else if(f=='pts')D.cats[ci].qs[qi].pts=parseInt(t.value)||0;else if(f=='q')D.cats[ci].qs[qi].q=t.value;
- else if(f=='a')D.cats[ci].qs[qi].a=t.value;else if(f=='time')D.time=parseInt(t.value)||60;else if(f=='pick')D.pick=parseInt(t.value)||20;else if(f=='max')D.max=Math.max(0,parseInt(t.value)||0);else if(f=='skon'){if(!D.sk[t.dataset.k])D.sk[t.dataset.k]={on:false,n:1};D.sk[t.dataset.k].on=t.checked}else if(f=='skn'){if(!D.sk[t.dataset.k])D.sk[t.dataset.k]={on:true,n:1};D.sk[t.dataset.k].n=Math.max(0,parseInt(t.value)||0)}else if(f=='auto')D.auto=t.checked;else if(f=='lim')D.lim=Math.max(0,parseInt(t.value)||0);else if(f=='pct')D.pct=Math.min(100,Math.max(1,parseInt(t.value)||30));else if(f=='blind')D.blind=Math.min(1000,Math.max(100,parseInt(t.value)||150));else if(f=='gmin')D.gmin=Math.max(1,parseInt(t.value)||1);else if(f=='gmax')D.gmax=Math.max(1,parseInt(t.value)||1);saveDraft()});
+ else if(f=='a')D.cats[ci].qs[qi].a=t.value;else if(f=='time')D.time=parseInt(t.value)||60;else if(f=='pick')D.pick=parseInt(t.value)||20;else if(f=='max')D.max=Math.max(0,parseInt(t.value)||0);else if(f=='skon'){if(!D.sk[t.dataset.k])D.sk[t.dataset.k]={on:false,n:1};D.sk[t.dataset.k].on=t.checked}else if(f=='skn'){if(!D.sk[t.dataset.k])D.sk[t.dataset.k]={on:true,n:1};D.sk[t.dataset.k].n=Math.max(0,parseInt(t.value)||0)}else if(f=='auto')D.auto=t.checked;else if(f=='lim')D.lim=Math.max(0,parseInt(t.value)||0);else if(f=='pct')D.pct=Math.min(100,Math.max(1,parseInt(t.value)||30));else if(f=='blind')D.blind=Math.min(1000,Math.max(100,parseInt(t.value)||150));else if(f=='gmin')D.gmin=Math.max(1,parseInt(t.value)||1);else if(f=='gmax')D.gmax=Math.max(1,parseInt(t.value)||1);else if(f=='opct'){const x=parseInt(t.value);D.opct=isNaN(x)?50:Math.min(100,Math.max(0,x))}saveDraft()});
 document.addEventListener('change',e=>{
  if(role=='host'&&S&&e.target.dataset.p){const k=e.target.dataset.p,p=S.players[k],v=+e.target.value;if(p){p.team=v<0?null:v;S.leaders=S.leaders.map((l,i)=>l==k&&i!=p.team?null:l);log('Przeniesiono: '+p.name+' → '+(p.team==null?'bez drużyny':S.teams[p.team].name));commit()}}
  if(role=='host'&&S&&S.cur&&e.target.id=='pt'){S.cur.award=+e.target.value;save()}});
@@ -315,11 +316,11 @@ const H={ // akcje hosta w grze
    <div class="row"><label><input type="checkbox" id="s_a" ${S.auto?'checked':''}> Po pytaniu automatycznie przekazuj turę</label></div>
    ${S.mode!='local'?f('s_m','Limit osób w drużynie (0 = bez limitu)',S.max||0,0):''}
    <h3>Umiejętności w grze</h3>${Object.entries(SK).map(([k,d])=>`<div class="row"><label><input type="checkbox" class="s_sk" data-k="${k}" ${S.sk[k]&&S.sk[k].on?'checked':''}> ${d.i} ${esc(d.n)}</label></div>`).join('')}
-   ${f('s_l','Limit użyć na drużynę na rundę (0 = bez limitu)',S.lim||0,0)}${f('s_c','Czarnuch: % wartości pytania',S.pct,1,100)}${f('s_b','Strzał w ciemno: % punktów',S.blind||150,100,1000)}${f('s_g1','Gambling: minimalny zakład',S.gmin||50,1)}${f('s_g2','Gambling: maksymalny zakład',S.gmax||300,1)}`,
+   ${f('s_l','Limit użyć na drużynę na rundę (0 = bez limitu)',S.lim||0,0)}${f('s_c','Czarnuch: % wartości pytania',S.pct,1,100)}${f('s_b','Strzał w ciemno: % punktów',S.blind||150,100,1000)}${f('s_g1','Gambling: minimalny zakład',S.gmin||50,1)}${f('s_g2','Gambling: maksymalny zakład',S.gmax||300,1)}${f('s_o','Oddaj pytanie: % punktów traconych za złą odpowiedź',S.opct==null?50:S.opct,0,100)}`,
    [{l:'Anuluj',v:null},{l:'Zapisz',c:'pri',get:o=>{const n=(id,d,mn,mx)=>{let x=parseInt(o.querySelector('#'+id)&&o.querySelector('#'+id).value);if(!isFinite(x))x=d;x=Math.max(mn,x);return mx?Math.min(mx,x):x};
-    return{t:n('s_t',S.tdef,5),p:n('s_p',S.pdef,5),a:o.querySelector('#s_a').checked,m:o.querySelector('#s_m')?n('s_m',S.max||0,0):S.max||0,l:n('s_l',S.lim||0,0),c:n('s_c',S.pct,1,100),b:n('s_b',S.blind||150,100,1000),g1:n('s_g1',S.gmin||50,1),g2:n('s_g2',S.gmax||300,1),sk:[...o.querySelectorAll('.s_sk')].map(x=>[x.dataset.k,x.checked])}}}]);
+    return{t:n('s_t',S.tdef,5),p:n('s_p',S.pdef,5),a:o.querySelector('#s_a').checked,m:o.querySelector('#s_m')?n('s_m',S.max||0,0):S.max||0,l:n('s_l',S.lim||0,0),c:n('s_c',S.pct,1,100),b:n('s_b',S.blind||150,100,1000),g1:n('s_g1',S.gmin||50,1),g2:n('s_g2',S.gmax||300,1),o:n('s_o',S.opct==null?50:S.opct,0,100),sk:[...o.querySelectorAll('.s_sk')].map(x=>[x.dataset.k,x.checked])}}}]);
   if(!v)return false;if(v.g2<v.g1){await tell('Maksymalny zakład w Gamblingu nie może być mniejszy niż minimalny.');return false}
-  S.tdef=v.t;S.pdef=v.p;S.auto=v.a;S.max=v.m;S.lim=v.l;S.pct=v.c;S.blind=v.b;S.gmin=v.g1;S.gmax=v.g2;
+  S.tdef=v.t;S.pdef=v.p;S.auto=v.a;S.max=v.m;S.lim=v.l;S.pct=v.c;S.blind=v.b;S.gmin=v.g1;S.gmax=v.g2;S.opct=v.o;
   v.sk.forEach(([k,on])=>{if(!S.sk[k])S.sk[k]={on:false,n:0};S.sk[k].on=on});log('Zmieniono ustawienia sesji')},
  async grant(b){const o=S.teams.map((t,i)=>`<option value="t${i}">Drużyna: ${esc(t.name)}</option>`).join('')+Object.entries(S.players).filter(([k,p])=>!p.tv).map(([k,p])=>`<option value="p${k}">Gracz: ${esc(p.name)}</option>`).join('');
   const v=await modal(`<h3>Daj / zabierz umiejętność</h3><p class="mu">Umiejętność gracza może użyć tylko on.</p><select id="gm"><option value="1">Daj</option><option value="-1" ${b&&b.dataset&&b.dataset.m=='-1'?'selected':''}>Zabierz</option></select> <select id="gt">${o}</select> <select id="gs">${Object.entries(SK).map(([k,d])=>`<option value="${k}">${d.i} ${d.n}</option>`).join('')}</select> <input id="gn" type="number" min="1" value="1">`,[{l:'Anuluj',v:null},{l:'Zastosuj',c:'pri',get:o=>({t:o.querySelector('#gt').value,s:o.querySelector('#gs').value,n:Math.abs(parseInt(o.querySelector('#gn').value)||0)*(+o.querySelector('#gm').value)})}]);
@@ -365,11 +366,11 @@ const A={
  create(){const board=cleanCats();if(!board.length)return tell('Dodaj przynajmniej jedną kategorię z pytaniem.');
   const te=teamsErr(D.teams.map((n,i)=>n.trim()||'Drużyna '+(i+1)),dcols());if(te)return tell(te);if(D.gmax<D.gmin)return tell('Maksymalny zakład w Gamblingu nie może być mniejszy niż minimalny.');
    const teams=D.teams.map((n,i)=>({name:n.trim()||'Drużyna '+(i+1),score:0,color:dcols()[i]})),tm=Math.max(5,D.time||60);
-  S={ver:2,auto:D.auto!==false,mode:D.mode,code:D.mode=='local'?null:gen(),teams,players:{},leaders:teams.map(()=>null),turn:null,sk:D.sk,lim:D.lim||0,pct:D.pct||30,blind:D.blind||150,gmin:D.gmin||50,gmax:D.gmax||300,bets:[],inv:teams.map(()=>Object.fromEntries(Object.keys(SK).filter(k=>D.sk[k]&&D.sk[k].on).map(k=>[k,D.sk[k].n||0]))),pinv:{},used:teams.map(()=>0),shield:teams.map(()=>false),fx:[],mods:{},round:1,pdef:Math.max(5,D.pick||20),max:D.max||0,board,cur:null,time:tm,tdef:tm,running:false,endAt:0,log:[]};role='host';UND.length=0;
+  S={ver:2,auto:D.auto!==false,mode:D.mode,code:D.mode=='local'?null:gen(),teams,players:{},leaders:teams.map(()=>null),turn:null,sk:D.sk,lim:D.lim||0,pct:D.pct||30,blind:D.blind||150,gmin:D.gmin||50,gmax:D.gmax||300,opct:D.opct==null?50:D.opct,bets:[],inv:teams.map(()=>Object.fromEntries(Object.keys(SK).filter(k=>D.sk[k]&&D.sk[k].on).map(k=>[k,D.sk[k].n||0]))),pinv:{},used:teams.map(()=>0),shield:teams.map(()=>false),fx:[],mods:{},round:1,pdef:Math.max(5,D.pick||20),max:D.max||0,board,cur:null,time:tm,tdef:tm,running:false,endAt:0,log:[]};role='host';UND.length=0;
   D.mode=='local'?startLocal():openHost(S.code,true)},
  async resume(){let z;try{z=JSON.parse(LS.g('qz-host'))}catch(e){}
   if(!z||!z.teams||!z.board){LS.d('qz-host');home();return tell('Zapis jest uszkodzony i został usunięty.')}
-  S=z;S.running=false;role='host';S.ver=2;S.auto=!!S.auto;S.pdef=S.pdef||20;S.max=S.max||0;if(!S.leaders||S.leaders.length!=S.teams.length)S.leaders=S.teams.map(()=>null);if(S.turn){S.turn.run=false;S.turn.fx=S.turn.fx||[]}if(!S.sk){S.sk=defSk();Object.keys(S.sk).forEach(k=>S.sk[k].on=false);S.lim=0;S.pct=30}S.inv=S.inv||S.teams.map(()=>({}));S.pinv=S.pinv||{};S.used=S.used||S.teams.map(()=>0);S.shield=S.shield||S.teams.map(()=>false);S.fx=S.fx||[];S.bets=S.bets||[];S.blind=S.blind||150;S.gmin=S.gmin||50;S.gmax=S.gmax||300;Object.keys(SK).forEach(k=>{if(!S.sk[k])S.sk[k]={on:false,n:0}});S.teams.forEach((t,i)=>{if(!okCol(t.color))t.color=COL0[i]});S.mods=S.mods||{};S.round=S.round||1;if(S.cur&&(S.cur.status=='window'||S.cur.status=='pending'))S.cur.status='live';UND.length=0;S.mode=='local'?startLocal():openHost(S.code,false)},
+  S=z;S.running=false;role='host';S.ver=2;S.auto=!!S.auto;S.pdef=S.pdef||20;S.max=S.max||0;if(!S.leaders||S.leaders.length!=S.teams.length)S.leaders=S.teams.map(()=>null);if(S.turn){S.turn.run=false;S.turn.fx=S.turn.fx||[]}if(!S.sk){S.sk=defSk();Object.keys(S.sk).forEach(k=>S.sk[k].on=false);S.lim=0;S.pct=30}S.inv=S.inv||S.teams.map(()=>({}));S.pinv=S.pinv||{};S.used=S.used||S.teams.map(()=>0);S.shield=S.shield||S.teams.map(()=>false);S.fx=S.fx||[];S.bets=S.bets||[];S.opct=S.opct==null?50:S.opct;S.blind=S.blind||150;S.gmin=S.gmin||50;S.gmax=S.gmax||300;Object.keys(SK).forEach(k=>{if(!S.sk[k])S.sk[k]={on:false,n:0}});S.teams.forEach((t,i)=>{if(!okCol(t.color))t.color=COL0[i]});S.mods=S.mods||{};S.round=S.round||1;if(S.cur&&(S.cur.status=='window'||S.cur.status=='pending'))S.cur.status='live';UND.length=0;S.mode=='local'?startLocal():openHost(S.code,false)},
  async delsave(){if(await ask('Usunąć zapisaną grę? Tego nie da się cofnąć.','Usuń','no')){LS.d('qz-host');home()}},
  abort(){leaveHost(false)},
  async leave(){if(!P||await ask('Wyjść z gry?','Wyjdź'))leaveClient()},
@@ -418,6 +419,7 @@ function applyFx(c){const fx=S.fx||[];S.fx=[];fx.forEach(f=>{
  else if(f.id=='va'){c.va=1;log('Va banque włączone')}
  else if(f.id=='cz'&&S.teams[f.tg]){c.cz=f.tg;log('Czarnuch włączony → '+S.teams[f.tg].name)}});
  S.bets.forEach(b=>{if(b.stage=='wait'&&b.tg==c.team){b.stage='armed';log('Zakład Gambling aktywny: '+S.teams[b.g].name+' → '+S.teams[b.tg].name)}})}
+const badPen=(c,q)=>c.va?qv(c,q):(c.given?Math.round(qv(c,q)*(S.opct==null?50:S.opct)/100):0);
 const qv=(c,q)=>Math.round(q.pts*(c&&c.blind?(S.blind||150)/100:1));
 function randomQ(){const cs=[];S.board.forEach((c,ci)=>{if(c.qs.some(q=>!q.used))cs.push(ci)});if(!cs.length)return null;const ci=cs[Math.random()*cs.length|0],fr=[];S.board[ci].qs.forEach((q,i)=>{if(!q.used)fr.push(i)});return{c:ci,i:fr[Math.random()*fr.length|0]}}
 /* rozliczenie zakładów Gambling: fn(zakład) zwraca 'good' / 'bad' (wynik drużyny docelowej) albo null (bez rozliczenia) */
@@ -425,7 +427,7 @@ function settleBets(fn){const keep=[];S.bets.forEach(b=>{if(b.stage!='armed'){ke
 function startQ(t){S.time=S.tdef;S.endAt=Date.now()+S.time*1000;S.running=true}
 function go(c){startQ(c.team)}
 
-function endBad(pen){const c=S.cur,q=cq(),t=c.award;let m='ŹLE: '+S.teams[t].name;if(pen&&c.va){S.teams[t].score-=qv(c,q);m+=' −'+qv(c,q)+' (Va banque)'}else m+=' (bez punktów, pytanie przepada)';log(m);S.running=false;settleBets(()=>'bad');
+function endBad(pen){const c=S.cur,q=cq(),t=c.award;let m='ŹLE: '+S.teams[t].name;const lp=pen?badPen(c,q):0;if(lp>0){S.teams[t].score-=lp;m+=' −'+lp+(c.va?' (Va banque)':' (oddane pytanie)')}else m+=' (bez punktów, pytanie przepada)';log(m);S.running=false;settleBets(()=>'bad');
  const can=S.sk.przejmij&&S.sk.przejmij.on&&S.teams.some((x,i)=>i!=c.team&&(S.inv[i].przejmij>0||Object.keys(S.players).some(k=>S.players[k].team==i&&(S.pinv[k]||{}).przejmij>0)));
  if(can){c.status='window';c.wl=5;c.we=Date.now()+5000;log('Okno przejęcia: 5 s')}else fin()}
 function okUse(t,id,k,host){const d=SK[id],c=S.cur;if(!d||!S.sk[id]||!S.sk[id].on)return 'Ta umiejętność jest wyłączona.';
@@ -448,7 +450,7 @@ function useSkill(t,id,tg,k,host,x){const e=okUse(t,id,k,host);if(e)return e;con
  if(id=='strzal'){const r=randomQ(),u=S.turn;u.run=false;S.cur={c:r.c,i:r.i,by:null,team:u.team,award:u.team,status:'live',blind:1};applyFx(S.cur);go(S.cur);log(m+': wylosowano '+S.board[r.c].name+' za '+S.board[r.c].qs[r.i].pts+' pkt (×'+(S.blind/100)+')');commit();return null}
  if(id=='gambling'){const tgT=c?c.team:S.turn.team;S.bets.push({g:t,tg:tgT,amt:bet.amt,side:bet.side,stage:'wait',k:fromP?k:null});log(m+': '+bet.amt+' pkt na '+(bet.side=='good'?'dobrą':'złą')+' odpowiedź: '+S.teams[tgT].name+(c?' (zadziała na ich kolejną turę)':' (zadziała na wybrane pytanie)'));commit();return null}
  if(!c){S.fx.push({id,t,k:fromP?k:null,tg:d.tg?tg:null});log(m+' (w czasie wyboru pytania, zadziała od początku odpowiedzi)');commit();return null}
- if(id=='przejmij'||id=='zabierz'){if(blk(c.team))m+=bl;else{settleBets(b=>b.tg==c.team?'bad':null);c.team=c.award=t;c.blind=0;c.status='live';c.wl=0;c.va=0;c.life=0;c.cz=null;c.note=null;startQ(t)}}
+ if(id=='przejmij'||id=='zabierz'){if(blk(c.team))m+=bl;else{settleBets(b=>b.tg==c.team?'bad':null);c.team=c.award=t;c.blind=0;c.given=0;c.status='live';c.wl=0;c.va=0;c.life=0;c.cz=null;c.note=null;startQ(t)}}
  else if(id=='tarcza')S.shield[t]=true;
  else if(id=='minus'){if(blk(c.team))m+=bl;else{S.time=Math.max(0,S.time-30);if(S.running)S.endAt=Math.max(Date.now(),S.endAt-30000)}}
  else if(id=='reroll'){S.running=false;S.time=S.tdef;c.note='🎲 REROLL: host wymyśla nowe pytanie, potem wznawia czas'}
@@ -457,7 +459,7 @@ function useSkill(t,id,tg,k,host,x){const e=okUse(t,id,k,host);if(e)return e;con
  else if(id=='zycie')c.life=1;
  else if(id=='va')c.va=1;
  else if(id=='cz')c.cz=tg;
- else if(id=='oddaj'){if(blk(tg))m+=bl;else{settleBets(b=>b.tg==c.team?'bad':null);c.team=c.award=tg;c.blind=0;c.va=0;c.life=0;c.cz=null;startQ(tg)}}
+ else if(id=='oddaj'){if(blk(tg))m+=bl;else{settleBets(b=>b.tg==c.team?'bad':null);c.team=c.award=tg;c.blind=0;c.given=1;c.va=0;c.life=0;c.cz=null;startQ(tg)}}
  log(m);commit();return null}
 function playerSkHTML(){const rows=Object.entries(S.players).filter(([k,p])=>!p.tv&&Object.entries(S.pinv[k]||{}).some(([a,v])=>v>0&&SK[a]));if(!rows.length)return '';
  return `<div class="skt" style="--tc:var(--mu)"><div class="row" style="margin:2px 0"><b>Gracze (umiejętności osobiste)</b></div>${rows.map(([k,p])=>`<div class="row" style="margin:4px 0"><span class="mu">${esc(p.name)}</span>${Object.entries(S.pinv[k]).filter(([a,v])=>v>0&&SK[a]).map(([a,v])=>`<span class="chipw"><button class="chipb" disabled>${SK[a].i} ${esc(SK[a].n)}${v>1?' ×'+v:''}</button><button class="chipb x" data-a="take" data-p="${k}" data-id="${a}" title="Zabierz 1 szt.: ${esc(SK[a].n)}" aria-label="Zabierz 1 szt.: ${esc(SK[a].n)} (${esc(p.name)})">−</button><button class="chipb p" data-a="give" data-p="${k}" data-id="${a}" title="Dodaj 1 szt.: ${esc(SK[a].n)}" aria-label="Dodaj 1 szt.: ${esc(SK[a].n)} (${esc(p.name)})">+</button></span>`).join('')}</div>`).join('')}</div>`}
@@ -476,14 +478,14 @@ const nt=i=>{dropFx(true);S.turn={team:i,left:S.pdef,run:true,endAt:Date.now()+S
 const lead=t=>{const L=S.leaders[t];return L&&conns[L]&&conns[L].open?L:null};
 function stageHTML(p){const c=S.cur,u=S.turn;
  if(c){const q=cq(),tc=COL[c.team];
-  const fl=`${c.va?'<span class="flag">🎰 Va banque</span>':''}${c.life?'<span class="flag">❤ Drugie życie</span>':''}${c.cz!=null?'<span class="flag">🕷 Czarnuch → '+esc(S.teams[c.cz].name)+'</span>':''}${c.blind?'<span class="flag">🎯 Strzał w ciemno ×'+(S.blind/100)+'</span>':''}${S.bets.some(b=>b.stage=='armed')?'<span class="flag">🃏 Zakład Gambling na to pytanie</span>':''}`;
+  const fl=`${c.va?'<span class="flag">🎰 Va banque</span>':''}${c.life?'<span class="flag">❤ Drugie życie</span>':''}${c.cz!=null?'<span class="flag">🕷 Czarnuch → '+esc(S.teams[c.cz].name)+'</span>':''}${c.blind?'<span class="flag">🎯 Strzał w ciemno ×'+(S.blind/100)+'</span>':''}${S.bets.some(b=>b.stage=='armed')?'<span class="flag">🃏 Zakład Gambling na to pytanie</span>':''}${c.given?'<span class="flag">🎁 Oddane pytanie: zła odpowiedź −'+(S.opct==null?50:S.opct)+'%</span>':''}`;
   return `<div class="card qcard"><div class="row between" style="margin-top:0"><div><span class="chip2">${esc(S.board[c.c].name)}</span> <span class="chip2 gold">${qv(c,q)} pkt</span></div><div class="mu">${c.by?'wybrał(a): '+esc(p.cur.by)+' · ':''}odpowiada: <b style="color:${tc}">${esc(S.teams[c.team].name)}</b></div></div>
   <div class="q">${esc(q.q)}</div>${fl?`<div class="row">${fl}</div>`:''}${c.note?`<div class="alert">${esc(c.note)}</div>`:''}
   <div class="ans">🔑 Odpowiedź (widzisz tylko Ty): <b>${esc(q.a)}</b></div>
   ${c.status=='window'?`<div class="alert">Zła odpowiedź. Okno przejęcia: <b id="wl">${c.wl}</b> s</div><div class="row"><button data-a="closewin">Zamknij okno</button></div>`:
   `<div class="ctl"><div class="row">${ringHTML('tm',S.time,S.tdef)}<div><div class="row" style="margin:0 0 6px"><button class="pri" data-a="start" ${!S.running&&S.time<=0?'disabled':''}>${S.running?'⏸ Zatrzymaj czas':'▶ Wznów czas'}</button></div><div class="row" style="margin:0"><button data-a="minus">−10 s</button><button data-a="plus">+10 s</button></div></div></div>
   <div class="verdict"><div class="row" style="margin-top:0"><label for="pt" class="mu">Punkty dla:</label><select id="pt">${S.teams.map((t,i)=>`<option value="${i}" ${i==c.award?'selected':''}>${esc(t.name)}</option>`).join('')}</select></div>
-  <div class="row"><button class="ok big" data-a="good">✔ Dobra +${qv(c,q)*(c.va?2:1)}</button><button class="no big" data-a="bad">✖ Zła${c.va?' (−'+qv(c,q)+')':''}</button></div>
+  <div class="row"><button class="ok big" data-a="good">✔ Dobra +${qv(c,q)*(c.va?2:1)}</button><button class="no big" data-a="bad">✖ Zła${badPen(c,q)?' (−'+badPen(c,q)+')':''}</button></div>
   <div class="row">${c.va?'<button data-a="nopen">Zła, bez kary</button>':''}${c.life?'<button data-a="retry">↺ Zła, druga szansa</button>':''}<button class="ghost" data-a="back">↩ Odłóż pytanie</button></div></div></div>`}</div>`}
  if(p.done)return `<div class="card stage"><h2>🏆 Koniec gry!</h2><p class="mu">Wszystkie pytania zostały wykorzystane.</p>${rankHTML(S.teams)}</div>`;
  const tb=S.teams.map((t,i)=>`<button class="tbtn ${u&&u.team==i?'on':''}" style="border-color:${COL[i]}" data-a="turn" data-i="${i}">${esc(t.name)}</button>`).join('');
@@ -501,8 +503,8 @@ function playersHTML(p){const rows=p.players.slice().sort((a,b)=>(a.team==null?-
 function pub(){const c=S.cur;return{teams:S.teams,
  players:Object.entries(S.players).filter(([k,p])=>!p.tv).map(([k,p])=>({id:k,name:p.name,team:p.team,on:!!(conns[k]&&conns[k].open)})),
  board:S.board.map(x=>({name:x.name,qs:x.qs.map(q=>({pts:q.pts,used:q.used}))})),
- cur:c&&{c:c.c,i:c.i,by:c.by&&S.players[c.by]?S.players[c.by].name:'host',team:c.team,status:c.status,pts:cq().pts,wl:c.wl||0,q:cq().q,va:!!c.va,life:!!c.life,blind:!!c.blind,epts:qv(c,cq()),cz:c.cz!=null?c.cz:null,note:c.note||null},
- time:S.time,run:S.running,max:S.max||0,inv:S.inv,shield:S.shield,fx:S.fx.map(f=>({id:f.id,t:f.t,tg:f.tg})),gmin:S.gmin,gmax:S.gmax,bets:S.bets.map(b=>({g:b.g,tg:b.tg,amt:b.amt,side:b.side,stage:b.stage})),leaders:S.leaders,tdef:S.tdef,pdef:S.pdef,lim:S.lim||0,used:S.used,round:S.round,done:!S.cur&&allDone(),turn:S.turn&&{team:S.turn.team,left:S.turn.left,run:S.turn.run}}}
+ cur:c&&{c:c.c,i:c.i,by:c.by&&S.players[c.by]?S.players[c.by].name:'host',team:c.team,status:c.status,pts:cq().pts,wl:c.wl||0,q:cq().q,va:!!c.va,life:!!c.life,given:!!c.given,blind:!!c.blind,epts:qv(c,cq()),cz:c.cz!=null?c.cz:null,note:c.note||null},
+ time:S.time,run:S.running,max:S.max||0,inv:S.inv,shield:S.shield,fx:S.fx.map(f=>({id:f.id,t:f.t,tg:f.tg})),gmin:S.gmin,gmax:S.gmax,opct:S.opct==null?50:S.opct,bets:S.bets.map(b=>({g:b.g,tg:b.tg,amt:b.amt,side:b.side,stage:b.stage})),leaders:S.leaders,tdef:S.tdef,pdef:S.pdef,lim:S.lim||0,used:S.used,round:S.round,done:!S.cur&&allDone(),turn:S.turn&&{team:S.turn.team,left:S.turn.left,run:S.turn.run}}}
 const bcast=()=>{const s=pub();for(const k in conns)if(conns[k].open){
  /* gracz widzi tylko umiejętności własnej drużyny; widok TV i gracze bez drużyny nie widzą żadnych */
  const pl=S.players[k],me=pl&&!pl.tv&&pl.team!=null?pl.team:-1;
@@ -588,7 +590,7 @@ function renderClient(){syncCol(P.teams.map(t=>t.color));const p=P,c=p.cur,me=p.
    return `<button class="tin tb" style="border-color:${COL[i]}" data-a="jteam" data-i="${i}" ${full?'disabled':''}><b>${esc(tx.name)}</b><span class="mu">${m.length}${p.max?'/'+p.max:''} os.${full?' · pełna':''}${m.length?': '+esc(m.map(x=>x.name).join(', ')):''}</span></button>`}).join('')}</div></div></div>`;return}
  const mt=me&&me.team!=null&&t&&t.team==me.team,lp=t&&p.players.find(x=>x.id==p.leaders[t.team]&&x.on),canPick=!!(!tv&&!c&&mt&&t.left>0&&(!lp||lp.id==me.id));
  let qa='';
- if(c){const fl=`${c.va?'<span class="flag">🎰 Va banque</span>':''}${c.life?'<span class="flag">❤ Drugie życie</span>':''}${c.cz!=null?'<span class="flag">🕷 Czarnuch → '+esc(p.teams[c.cz].name)+'</span>':''}${c.blind?'<span class="flag">🎯 Strzał w ciemno</span>':''}`;
+ if(c){const fl=`${c.va?'<span class="flag">🎰 Va banque</span>':''}${c.life?'<span class="flag">❤ Drugie życie</span>':''}${c.cz!=null?'<span class="flag">🕷 Czarnuch → '+esc(p.teams[c.cz].name)+'</span>':''}${c.blind?'<span class="flag">🎯 Strzał w ciemno</span>':''}${c.given?'<span class="flag">🎁 Oddane pytanie: zła odpowiedź −'+(p.opct==null?50:p.opct)+'%</span>':''}`;
   qa=`<div class="card qcard"><div class="row between" style="margin-top:0"><div><span class="chip2">${esc(p.board[c.c].name)}</span> <span class="chip2 gold">${c.pts} pkt</span></div><div class="mu">odpowiada: <b style="color:${COL[c.team]}">${esc(p.teams[c.team].name)}</b></div></div>
   <div class="q">${esc(c.q)}</div>${fl?`<div class="row">${fl}</div>`:''}${c.note?`<div class="alert">${esc(c.note)}</div>`:''}
   ${c.status=='window'?`<div class="alert"><b>Zła odpowiedź!</b> Okno przejęcia: <b id="wl">${c.wl}</b> s</div>`:ringHTML('tm',p.time,p.tdef)}</div>`}
