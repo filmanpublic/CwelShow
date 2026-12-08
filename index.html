@@ -69,7 +69,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--cy)}
 .ch{background:linear-gradient(135deg,rgba(139,92,255,.92),rgba(255,79,216,.72));padding:12px 6px;text-align:center;font-weight:900;text-transform:uppercase;letter-spacing:.05em;font-size:.82em;border-radius:13px;display:grid;place-items:center;min-height:58px;box-shadow:0 8px 20px rgba(139,92,255,.3)}
 .cell{padding:22px 4px;font-size:1.6em;font-weight:900;color:var(--ac);background:linear-gradient(160deg,#222a80,#12165a);border:1px solid rgba(130,150,255,.38);border-radius:13px;text-shadow:0 0 14px rgba(255,210,74,.55)}
 .cell:hover:not(:disabled){border-color:var(--ac);box-shadow:0 0 24px rgba(255,210,74,.4);transform:translateY(-2px) scale(1.03)}
-.cell:disabled{opacity:.9}.cell.used{opacity:.13;text-shadow:none}
+.cell{transition:opacity .25s,filter .25s,transform .12s,box-shadow .15s,border-color .15s}.cell:disabled{opacity:.9}.cell.off:not(.used):not(.cur){opacity:.32;filter:saturate(.35)}.cell.go{border-color:var(--ac);box-shadow:0 0 16px rgba(255,210,74,.3)}.cell.used{opacity:.13;text-shadow:none}
 .cell.cur{background:linear-gradient(135deg,#ffd24a,#ffa41b);color:#1c1300;text-shadow:none;opacity:1}
 /* wyniki */
 .sc{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
@@ -199,12 +199,12 @@ function exportQ(board){const t=unparse(board);return modal(`<h3>Eksport pytań<
   {l:'⬇ Pobierz plik',c:'pri',get:o=>{try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/plain'}));a.download='pytania.txt';a.click()}catch(e){}}}])}
 
 /* ---------- widoki wspólne ---------- */
-function boardHTML(p,act){
+function boardHTML(p,act,dim){
  const rows=Math.max(...p.board.map(c=>c.qs.length));
  let h=`<div class="bw"><div class="board" style="grid-template-columns:repeat(${p.board.length},minmax(105px,1fr))">`;
  p.board.forEach(c=>h+=`<div class="ch">${esc(c.name)}</div>`);
  for(let r=0;r<rows;r++)p.board.forEach((c,ci)=>{const q=c.qs[r];
-  h+=!q?'<div></div>':`<button class="cell ${q.used?'used':''} ${p.cur&&p.cur.c==ci&&p.cur.i==r?'cur':''}" ${act&&!q.used?`data-a="${act}" data-c="${ci}" data-i="${r}"`:'disabled'}>${q.pts}</button>`});
+  h+=!q?'<div></div>':`<button class="cell ${q.used?'used':''} ${dim&&!q.used?'off':''} ${act&&!q.used&&dim===false?'go':''} ${p.cur&&p.cur.c==ci&&p.cur.i==r?'cur':''}" ${act&&!q.used?`data-a="${act}" data-c="${ci}" data-i="${r}"`:'disabled'}>${q.pts}</button>`});
  return h+'</div></div>'}
 const scoreHTML=(p,adj,mt)=>`<div class="sc">${p.teams.map((t,i)=>{const inv=Object.entries((p.inv&&p.inv[i])||{}).filter(([k,v])=>v>0&&SK[k]).map(([k,v])=>`<span title="${esc(SK[k].n)}">${SK[k].i}${v>1?'<small>×'+v+'</small>':''}</span>`).join(' '),tu=p.turn&&p.turn.team==i;
  return `<div class="team ${tu?'turn':''}" style="--tc:${COL[i]}">${tu?'<span class="tbadge">TURA</span>':''}${mt===i?'<span class="tbadge me">TY</span>':''}<b>${esc(t.name)}</b><span class="n">${t.score}</span><div class="inv">${(p.shield&&p.shield[i])?'<span title="Tarcza">🛡</span> ':((p.fx||[]).some(f=>f.id=='tarcza'&&f.t==i)?'<span title="Tarcza (włączy się po wyborze pytania)" style="opacity:.45">🛡</span> ':'')}${inv}</div>${adj?`<button class="mini" data-a="adj" data-i="${i}" aria-label="Korekta punktów ${esc(t.name)}">± punkty</button>`:''}</div>`}).join('')}</div>`;
@@ -540,7 +540,7 @@ function renderClient(){const p=P,c=p.cur,me=p.players.find(x=>x.id==cl.tok),t=p
   ${my.length?`<div class="skl">${my.map(x=>{const d=SK[x.id];return `<div class="skc ${x.ok?'on':''} ${x.ok&&x.id=='przejmij'?'hot':''}"><span class="ic">${d.i}</span><div><b>${esc(d.n)}${x.n>1?` <span class="cnt">×${x.n}</span>`:''}</b><div class="mu">${esc(d.d)}</div><div class="when">${x.ok?'✅ Możesz użyć teraz':'⏳ '+(x.why&&/Limit/.test(x.why)?esc(x.why):'Kiedy: '+esc(d.w))}</div></div><button class="${x.ok?'ok':''}" data-a="use" data-id="${x.id}" ${x.ok?'':'disabled'}>Użyj</button></div>`}).join('')}</div>`:'<p class="mu">Nie masz teraz żadnych umiejętności. Host może Ci je przyznać.</p>'}</div>`:'';
  app.className=tv?'tv':'';
  app.innerHTML=`<div class="wrap"><div class="top"><img class="brand" src="icon-192.png" alt=""><b>${tv?'📺 Widok TV':esc(cl.name)}</b>${me&&me.team!=null?`<span style="color:${COL[me.team]}">● ${esc(p.teams[me.team].name)}${p.leaders[me.team]==cl.tok?' ⭐ lider':''}</span>`:''}<span class="mu">pokój ${esc(cl.code)}</span><span class="sp"></span><button data-a="snd" aria-label="Dźwięk">${SND?'🔊':'🔇'}</button><button data-a="leave">← Wyjdź</button></div>
- ${scoreHTML(p,false,me&&me.team!=null?me.team:null)}<div class="play ${sks?'':'nosk'}"><div class="qa">${qa}</div>${sks?`<aside class="sks">${sks}</aside>`:''}<div class="bd">${boardHTML(p,canPick?'pick':'')}</div></div></div>`}
+ ${scoreHTML(p,false,me&&me.team!=null?me.team:null)}<div class="play ${sks?'':'nosk'}"><div class="qa">${qa}</div>${sks?`<aside class="sks">${sks}</aside>`:''}<div class="bd">${boardHTML(p,canPick?'pick':'',tv?null:!canPick)}</div></div></div>`}
 
 /* ---------- aplikacja (PWA) ---------- */
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();DIP=e;if($('.tiles'))home()});
