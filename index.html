@@ -20,7 +20,7 @@ h1,h2,h3{margin:.2em 0 .5em;line-height:1.15}h2{font-size:1.45em}h3{font-size:1.
 .mu{color:var(--mu);font-size:.9em}.pad{padding:8px 12px}
 button,select,input,textarea{font:inherit;color:var(--tx);background:rgba(0,0,0,.28);border:1px solid var(--bd);border-radius:12px;padding:9px 14px}
 select option{background:#1a1442;color:#fff}
-input,textarea{width:100%}input[type=checkbox]{width:auto;accent-color:var(--ac)}select{max-width:100%}input.pts{width:92px}
+input,textarea{width:100%}input[type=checkbox],input[type=radio]{width:auto;accent-color:var(--ac)}select{max-width:100%}input.pts{width:92px}
 button{cursor:pointer;font-weight:600;background:var(--card2);transition:transform .12s,box-shadow .15s,border-color .15s,background .15s}
 button:hover:not(:disabled){border-color:var(--cy);box-shadow:0 0 0 3px rgba(53,224,255,.13);transform:translateY(-1px)}
 button:active:not(:disabled){transform:translateY(0)}
@@ -173,7 +173,52 @@ details{margin-top:10px}summary{cursor:pointer;color:var(--ac);font-weight:700}.
 .rrteams{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:10px 0}
 .rrtm{min-height:54px;padding:10px 22px;font-size:1.05em;font-weight:800;border-width:2px;border-color:var(--tc)}
 .rrwho{text-align:center;font-size:1.35em;font-weight:900;margin:10px 0}.rrwho.no{color:#ff9aab}.rrwho.ok{color:#8dffc9}
-@media(prefers-reduced-motion:reduce){.rrbuzz,.rrtop,.rrt,.rrintro::after,.rrintro .rrcyl,.rrmain,.rrhead,.rrt .rrsub{animation:none!important}}
+
+/* ---------- NOC HAZARDU (KASYNO) ---------- */
+@keyframes nhGlow{0%,100%{box-shadow:0 0 0 0 rgba(255,210,74,.55)}50%{box-shadow:0 0 0 7px rgba(255,210,74,0)}}
+@keyframes nhPulse{0%,100%{transform:scale(1);box-shadow:0 0 0 6px rgba(255,210,74,.25),0 16px 46px rgba(255,170,30,.45),inset 0 -8px 0 rgba(0,0,0,.25)}50%{transform:scale(1.025);box-shadow:0 0 0 14px rgba(255,210,74,.1),0 20px 62px rgba(255,170,30,.75),inset 0 -8px 0 rgba(0,0,0,.25)}}
+@keyframes wheelSpin{0%{transform:rotate(0deg)}100%{transform:rotate(1440deg)}}
+.nhtop{background:linear-gradient(135deg,#ffd24a,#d97706);border:0;color:#1c1300;font-weight:900;animation:nhGlow 2.4s infinite}
+.nhtop:disabled{animation:rrBlink 1.2s infinite;opacity:.8}
+.nh-scr{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;gap:14px;max-width:1100px;margin:0 auto;padding:14px;background:radial-gradient(ellipse at 50% -8%,rgba(255,210,74,.25),transparent 65%)}
+.nh-logo{font-weight:900;letter-spacing:.14em;font-size:clamp(1.2rem,4.8vw,2.2rem);background:linear-gradient(90deg,#fff3c4,#ffd24a,#ff9f1c);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(255,210,74,.55));text-align:center;text-transform:uppercase}
+.nh-buzz{display:block;width:100%;min-height:28vh;font-size:clamp(1.7rem,7.8vw,3.6rem);font-weight:900;letter-spacing:.05em;color:#1c1300;border:0;border-radius:30px;background:linear-gradient(180deg,#ffe27a,#f59e0b);text-shadow:0 2px 0 rgba(255,255,255,.4);animation:nhPulse 1.15s ease-in-out infinite;touch-action:manipulation;user-select:none}
+.nh-buzz:active:not(:disabled){transform:scale(.96);animation:none}
+.nh-buzz:disabled{animation:none;filter:grayscale(.7);opacity:.55;cursor:default}
+.nh-panel{border-color:rgba(255,210,74,.75);background:linear-gradient(180deg,rgba(255,210,74,.09),rgba(12,18,38,.85));box-shadow:0 0 44px rgba(255,210,74,.15)}
+.casino-felt{background:radial-gradient(circle at 50% 30%,#14532d 0%,#064e3b 55%,#022c22 100%);border:3px solid #d97706;border-radius:24px;padding:18px;box-shadow:inset 0 0 40px rgba(0,0,0,.6),0 16px 36px rgba(0,0,0,.5);position:relative;overflow:hidden}
+.casino-bar{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;background:rgba(0,0,0,.45);border:1px solid rgba(255,210,74,.35);border-radius:16px;padding:10px 14px;margin-bottom:14px}
+.chip-pill{display:inline-flex;align-items:center;gap:6px;background:rgba(255,210,74,.15);border:1px solid var(--ac);color:var(--ac);padding:4px 12px;border-radius:99px;font-weight:800}
+.game-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:14px 0}
+.g-card{background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.03));border:2px solid rgba(255,210,74,.45);border-radius:20px;padding:20px;text-align:center;cursor:pointer;transition:.18s}
+.g-card:hover:not(:disabled){border-color:var(--ac);transform:translateY(-3px);box-shadow:0 12px 30px rgba(255,210,74,.25)}
+.g-card .g-ic{font-size:3em;margin-bottom:8px;display:block}
+/* Karty do gry */
+.cards-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;min-height:96px;align-items:center;margin:10px 0}
+.pcard{width:66px;height:94px;border-radius:10px;background:#fff;color:#111;display:flex;flex-direction:column;justify-content:space-between;padding:6px 8px;font-weight:900;font-size:1.15em;box-shadow:0 6px 16px rgba(0,0,0,.45);border:1px solid #cbd5e1;position:relative;user-select:none}
+.pcard.red{color:#dc2626}.pcard.back{background:repeating-linear-gradient(45deg,#1e3a8a,#1e3a8a 6px,#1d4ed8 6px,#1d4ed8 12px);border:2px solid #fff;color:transparent}
+.pcard .c-mid{font-size:1.45em;text-align:center;line-height:1}
+/* Żetony */
+.chips-sel{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0}
+.c-btn{width:46px;height:46px;border-radius:50%;font-weight:900;font-size:.82em;display:grid;place-items:center;border:3px dashed rgba(255,255,255,.8);box-shadow:0 4px 10px rgba(0,0,0,.4);padding:0}
+.c-btn.on{transform:scale(1.14);box-shadow:0 0 0 3px var(--ac),0 6px 16px rgba(0,0,0,.6)}
+.c-10{background:#2563eb;color:#fff}.c-25{background:#16a34a;color:#fff}.c-50{background:#dc2626;color:#fff}.c-100{background:#111827;color:#ffd24a}.c-500{background:#7c3aed;color:#fff}
+/* Stół ruletki */
+.rlt-wrap{overflow-x:auto;padding-bottom:6px}
+.rlt-grid{display:grid;grid-template-columns:46px repeat(12,minmax(38px,1fr)) 44px;gap:3px;min-width:560px;background:rgba(0,0,0,.35);padding:6px;border-radius:14px;border:1px solid rgba(255,255,255,.2)}
+.rlt-cell{padding:10px 2px;font-weight:900;font-size:.92em;border-radius:6px;border:1px solid rgba(255,255,255,.25);color:#fff;position:relative;text-align:center;min-height:42px;display:grid;place-items:center}
+.rlt-cell.r-red{background:#b91c1c}.rlt-cell.r-blk{background:#18181b}.rlt-cell.r-grn{background:#15803d;grid-row:1/4}.rlt-cell.r-out{background:rgba(255,255,255,.1);font-size:.8em}
+.rlt-cell:hover:not(:disabled){border-color:var(--ac);z-index:2;transform:scale(1.04)}
+.rlt-bet-badge{position:absolute;top:-5px;right:-4px;background:var(--ac);color:#111;font-size:.68em;font-weight:900;padding:1px 5px;border-radius:99px;box-shadow:0 2px 6px rgba(0,0,0,.6);pointer-events:none}
+.rlt-out-row{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:4px;min-width:560px}
+.rlt-out-row2{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-top:4px;min-width:560px}
+.rlt-wheel{width:84px;height:84px;border-radius:50%;border:6px solid #d97706;background:conic-gradient(#15803d 0deg 10deg,#b91c1c 10deg 20deg,#18181b 20deg 30deg,#b91c1c 30deg 40deg,#18181b 40deg 50deg,#b91c1c 50deg 60deg,#18181b 60deg 70deg,#b91c1c 70deg 80deg,#18181b 80deg 90deg,#b91c1c 90deg 100deg,#18181b 100deg 110deg,#b91c1c 110deg 120deg,#18181b 120deg 130deg,#b91c1c 130deg 140deg,#18181b 140deg 150deg,#b91c1c 150deg 160deg,#18181b 160deg 170deg,#b91c1c 170deg 180deg,#18181b 180deg 190deg,#b91c1c 190deg 200deg,#18181b 200deg 210deg,#b91c1c 210deg 220deg,#18181b 220deg 230deg,#b91c1c 230deg 240deg,#18181b 240deg 250deg,#b91c1c 250deg 260deg,#18181b 260deg 270deg,#b91c1c 270deg 280deg,#18181b 280deg 290deg,#b91c1c 290deg 300deg,#18181b 300deg 310deg,#b91c1c 310deg 320deg,#18181b 320deg 330deg,#b91c1c 330deg 340deg,#18181b 340deg 350deg,#b91c1c 350deg 360deg);display:grid;place-items:center;box-shadow:0 0 24px rgba(0,0,0,.6)}
+.rlt-wheel.spinning{animation:wheelSpin 1.4s cubic-bezier(.15,.85,.25,1)}
+.rlt-num-ball{width:44px;height:44px;border-radius:50%;background:#111;border:2px solid var(--ac);display:grid;place-items:center;font-weight:900;font-size:1.25em;color:#fff}
+.rlt-num-ball.red{background:#b91c1c}.rlt-num-ball.blk{background:#18181b}.rlt-num-ball.grn{background:#15803d}
+.vote-box{background:rgba(0,0,0,.35);border:1px solid rgba(255,210,74,.4);border-radius:16px;padding:12px;margin:10px 0}
+
+@media(prefers-reduced-motion:reduce){.rrbuzz,.rrtop,.nhtop,.nh-buzz,.rrt,.rrintro::after,.rrintro .rrcyl,.rrmain,.rrhead,.rrt .rrsub{animation:none!important}}
 .colin{width:46px;height:42px;padding:2px;border-radius:12px;cursor:pointer;flex:none}
 .chipw{display:inline-flex;align-items:center;gap:3px}.chipb.p{padding:5px 10px;min-width:32px;min-height:30px;border-color:var(--ok)}
 .chipb.x{padding:5px 10px;min-width:32px;min-height:30px;border-color:var(--no)}
@@ -191,7 +236,7 @@ details{margin-top:10px}summary{cursor:pointer;color:var(--ac);font-weight:700}.
 /* nakładki */
 #bn{position:fixed;top:0;left:0;right:0;background:var(--no);color:#fff;text-align:center;padding:7px;display:none;z-index:60;font-weight:700}#bn button{padding:2px 10px}
 .ov{position:fixed;inset:0;background:rgba(5,3,20,.72);backdrop-filter:blur(5px);display:grid;place-items:center;z-index:50;padding:14px}
-.md{background:#17123f;border:1px solid var(--bd);border-radius:20px;padding:20px;max-width:560px;width:100%;max-height:90vh;overflow:auto;box-shadow:0 30px 70px rgba(0,0,0,.5)}
+.md{background:#17123f;border:1px solid var(--bd);border-radius:20px;padding:20px;max-width:620px;width:100%;max-height:90vh;overflow:auto;box-shadow:0 30px 70px rgba(0,0,0,.5)}
 .md textarea{min-height:220px;font-family:ui-monospace,monospace;font-size:.85em}.end{justify-content:flex-end}
 #toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);background:#1d1650;border:1px solid var(--bd);padding:10px 18px;border-radius:99px;opacity:0;pointer-events:none;transition:.25s;z-index:70}#toast.show{opacity:1;transform:translate(-50%,0)}
 </style></head>
@@ -210,7 +255,7 @@ let DIP=null,S=null,P=null,D=null,peer,conns={},cl=null,role=null,audio,retry,tm
 let SND=LS.g('qz-snd')=='1';
 const beep=(f=600,d=.15)=>{if(!SND)return;try{audio=audio||new AudioContext();const o=audio.createOscillator(),g=audio.createGain();o.frequency.value=f;o.connect(g);g.connect(audio.destination);g.gain.setValueAtTime(.12,audio.currentTime);o.start();o.stop(audio.currentTime+d)}catch(e){}};
 const setTm=(id,v)=>{const e=$('#'+id);if(!e)return;e.textContent=v;e.classList.toggle('low',v<=10);const r=e.closest('.ring');if(r){r.classList.toggle('low',v<=10);r.style.setProperty('--p',Math.max(0,Math.min(100,v/(+r.dataset.tot||1)*100)))}};
-const toast=m=>{let t=$('#toast');if(!t){t=document.createElement('div');t.id='toast';document.body.appendChild(t)}t.textContent=m;t.className='show';clearTimeout(t._h);t._h=setTimeout(()=>{t.className=''},2000)};
+const toast=m=>{let t=$('#toast');if(!t){t=document.createElement('div');t.id='toast';document.body.appendChild(t)}t.textContent=m;t.className='show';clearTimeout(t._h);t._h=setTimeout(()=>{t.className=''},2200)};
 let WL=null;
 const wake=async()=>{try{if('wakeLock' in navigator&&!WL){WL=await navigator.wakeLock.request('screen');WL.addEventListener('release',()=>{WL=null})}}catch(e){}};
 const rel=()=>{try{WL&&WL.release()}catch(e){}WL=null};
@@ -236,7 +281,7 @@ const fxHTML=(fx,teams)=>fx&&fx.length?`<div class="row">${fx.map(f=>`<span clas
 const defSk=()=>Object.fromEntries(Object.keys(SK).map(k=>[k,{on:true,n:1}]));
 const gen=()=>Array.from({length:5},()=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[Math.random()*32|0]).join('');
 
-/* ---------- własne okna (systemowe bywają zablokowane) ---------- */
+/* ---------- własne okna ---------- */
 function modal(html,btns){return new Promise(res=>{const o=document.createElement('div');o.className='ov';
  o.innerHTML=`<div class="md" role="dialog" aria-modal="true">${html}<div class="row end">${btns.map((b,i)=>`<button class="${b.c||''}" data-i="${i}">${b.l}</button>`).join('')}</div></div>`;
  o.addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;const x=btns[b.dataset.i];const v=x.get?x.get(o):x.v;o.remove();res(v)});
@@ -353,8 +398,442 @@ const teamsErr=(names,cols)=>{const nm=names.map(x=>x.trim().toLowerCase()),cl=c
 const dcols=()=>D.teams.map((_,i)=>okCol(D.colors[i])||COL0[i]);
 const edit=(fn,focus)=>{fn();saveDraft();renderSetup();if(focus)focus()};
 
+/* ---------- NOC HAZARDU: LOGIKA KASYNA ---------- */
+const NH_RED=new Set([1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36]);
+const SUITS=['♠','♥','♦','♣'],RANKS=['2','3','4','5','6','7','8','9','10','J','Q','K','A'];
+const mkDeck=(n=1)=>{const d=[];for(let k=0;k<n;k++)for(const s of SUITS)for(let i=0;i<RANKS.length;i++)d.push({r:RANKS[i],v:i+2,s,red:s=='♥'||s=='♦'});for(let i=d.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[d[i],d[j]]=[d[j],d[i]]}return d};
+const bjVal=cards=>{let sum=0,aces=0;for(const c of cards){if(c.r=='A'){sum+=11;aces++}else if(['K','Q','J','10'].includes(c.r))sum+=10;else sum+=+c.r}while(sum>21&&aces>0){sum-=10;aces--}return{sum,soft:aces>0}};
+function pkEval(cards){
+  const n=cards.length;let best=[-1];
+  const comb=(idx,arr)=>{if(arr.length==5){const sc=pkScore5(arr);for(let i=0;i<sc.length;i++){if(sc[i]>best[i]){best=sc;break}if(sc[i]<best[i])break}return}for(let i=idx;i<=n-(5-arr.length);i++)comb(i+1,[...arr,cards[i]])};
+  comb(0,[]);return best;
+}
+function pkScore5(c){
+  const vs=c.map(x=>x.v).sort((a,b)=>b-a);
+  const fl=c.every(x=>x.s==c[0].s);
+  let st=0;
+  if(vs[0]-vs[4]==4&&new Set(vs).size==5)st=vs[0];
+  else if(vs[0]==14&&vs[1]==5&&vs[2]==4&&vs[3]==3&&vs[4]==2)st=5;
+  const cnts={};vs.forEach(v=>cnts[v]=(cnts[v]||0)+1);
+  const grp=Object.entries(cnts).map(([v,k])=>({v:+v,k})).sort((a,b)=>b.k-a.k||b.v-a.v);
+  if(fl&&st)return[8,st];
+  if(grp[0].k==4)return[7,grp[0].v,grp[1].v];
+  if(grp[0].k==3&&grp[1].k==2)return[6,grp[0].v,grp[1].v];
+  if(fl)return[5,...vs];
+  if(st)return[4,st];
+  if(grp[0].k==3)return[3,grp[0].v,grp[1].v,grp[2].v];
+  if(grp[0].k==2&&grp[1].k==2)return[2,grp[0].v,grp[1].v,grp[2].v];
+  if(grp[0].k==2)return[1,grp[0].v,grp[1].v,grp[2].v,grp[3].v];
+  return[0,...vs];
+}
+const PK_NAMES=['Wysoka karta','Para','Dwie pary','Trójka','Strit','Kolor','Full','Kareta','Poker'];
+const cmpPk=(a,b)=>{for(let i=0;i<Math.max(a.length,b.length);i++){if((a[i]||0)>(b[i]||0))return 1;if((a[i]||0)<(b[i]||0))return-1}return 0};
+const cardHTML=(c,hide=false)=>hide?`<div class="pcard back">?</div>`:`<div class="pcard ${c.red?'red':''}"><div>${c.r}</div><div class="c-mid">${c.s}</div><div style="text-align:right">${c.r}</div></div>`;
+
+function nhResolveController(){
+  const nh=S.nh;if(!nh||nh.team==null)return;
+  const members=Object.entries(S.players).filter(([k,p])=>!p.tv&&p.team===nh.team&&conns[k]&&conns[k].open).map(([k])=>k);
+  if(!members.length){nh.ctrl=null;return}
+  if(members.length==1){nh.ctrl=members[0];return}
+  const tally={};
+  Object.entries(nh.votes||{}).forEach(([voter,cand])=>{if(members.includes(voter)&&members.includes(cand))tally[cand]=(tally[cand]||0)+1});
+  let maxV=0,cands=[];
+  Object.entries(tally).forEach(([k,v])=>{if(v>maxV){maxV=v;cands=[k]}else if(v==maxV)cands.push(k)});
+  if(cands.length==1){nh.ctrl=cands[0];return}
+  const L=lead(nh.team);
+  if(L&&members.includes(L))nh.ctrl=L;
+  else if(nh.by&&members.includes(nh.by))nh.ctrl=nh.by;
+  else nh.ctrl=members[0];
+}
+
+function nhStart(cfg){
+  const n=Date.now();
+  S.nhd=cfg;
+  S.nh={
+    id:n,t0:n,paused:false,pauseAt:0,
+    ph:cfg.mode=='pick'?'play':'open',
+    games:cfg.games,
+    team:cfg.mode=='pick'?cfg.team:null,
+    by:null,byName:null,ctrl:null,votes:{},
+    cfg,
+    chips:0,startChips:0,
+    rounds:0,
+    endAt:cfg.dur>0?n+cfg.dur*60000:0,
+    decEndAt:0,
+    game:null,
+    rlt:null,bj:null,pk:null,
+    lastMsg:''
+  };
+  if(cfg.mode=='pick'){
+    nhInitBank(cfg.team);
+    nhResolveController();
+    log(`🎰 Noc Hazardu: host wybrał drużynę ${S.teams[cfg.team].name}`);
+  }else{
+    log(`🎰 Noc Hazardu otwarta! Zgłoszenia natychmiastowe.`);
+  }
+}
+
+function nhInitBank(ti){
+  const nh=S.nh,sc=Math.max(0,S.teams[ti].score);
+  const entry=Math.min(sc,Math.max(nh.cfg.entryMin,Math.min(nh.cfg.entryMax,sc)));
+  S.teams[ti].score-=entry;
+  nh.chips=entry;nh.startChips=entry;
+}
+
+function nhTouchDec(){
+  const nh=S.nh;if(!nh)return;
+  nh.decEndAt=nh.cfg.decTime>0?Date.now()+nh.cfg.decTime*1000:0;
+}
+
+function nhSelectGame(g){
+  const nh=S.nh;if(!nh||!nh.games[g])return;
+  nh.game=g;nh.lastMsg='';
+  if(g=='rlt')nh.rlt={bets:[],chip:Math.max(1,nh.cfg.rltOutMin),spinning:false,res:null,hist:[]};
+  else if(g=='bj')nh.bj={deck:mkDeck(nh.cfg.bjDecks),bet:Math.max(1,nh.cfg.bjMin),insBet:0,ph:'bet',hands:[],active:0,dealer:[],resMsg:''};
+  else if(g=='pk'){
+    const st=Math.min(nh.chips,Math.max(nh.cfg.pkMinStack,nh.chips));
+    nh.pk={ph:'idle',pot:0,pStack:nh.chips,bStack:st,pBet:0,bBet:0,pCards:[],bCards:[],board:[],deck:[],toAct:'p',lastAct:'',resMsg:''};
+  }
+  nhTouchDec();
+  log(`🎰 Noc Hazardu: wybrano grę ${g=='rlt'?'Ruletka':g=='bj'?'Blackjack':'Poker Texas Hold\'em'}`);
+}
+
+function nhFinish(reason){
+  const nh=S.nh;if(!nh)return;
+  if(nh.team!=null&&nh.chips>0){
+    S.teams[nh.team].score+=nh.chips;
+  }
+  const dt=Math.max(0,Date.now()-nh.t0-(nh.paused?Date.now()-nh.pauseAt:0));
+  if(S.running)S.endAt+=dt;
+  const u=S.turn;if(u&&u.run)u.endAt+=dt;
+  const w=S.cur;if(w&&w.status=='window'&&w.we)w.we+=dt;
+  log(`🎰 Noc Hazardu zakończona${reason?' ('+reason+')':''}${nh.team!=null?': '+S.teams[nh.team].name+' wraca z '+nh.chips+' żetonami':''}`);
+  S.nh=null;
+}
+
+function nhCheckLimits(){
+  const nh=S.nh;if(!nh)return false;
+  if(nh.cfg.maxRounds>0&&nh.rounds>=nh.cfg.maxRounds){nhFinish('osiągnięto limit '+nh.cfg.maxRounds+' rund');return true}
+  if(nh.chips<=0&&nh.game!='pk'){nhFinish('brak żetonów');return true}
+  if(nh.game=='pk'&&nh.pk&&nh.pk.ph=='idle'&&(nh.pk.pStack<=0||nh.pk.bStack<=0)){
+    nh.chips=nh.pk.pStack;
+    nhFinish(nh.pk.pStack<=0?'brak żetonów':'pokonano krupiera w pokerze');return true;
+  }
+  return false;
+}
+
+/* --- RULETKA EUROPEJSKA --- */
+const RLT_ROWS=[[3,6,9,12,15,18,21,24,27,30,33,36],[2,5,8,11,14,17,20,23,26,29,32,35],[1,4,7,10,13,16,19,22,25,28,31,34]];
+function rltEvalBet(b,num){
+  const k=b.k;
+  if(k.startsWith('n:'))return +k.slice(2)===num?35:0;
+  if(num===0)return 0;
+  if(k=='red')return NH_RED.has(num)?1:0;
+  if(k=='blk')return !NH_RED.has(num)?1:0;
+  if(k=='even')return num%2===0?1:0;
+  if(k=='odd')return num%2===1?1:0;
+  if(k=='low')return num>=1&&num<=18?1:0;
+  if(k=='high')return num>=19&&num<=36?1:0;
+  if(k=='d1')return num>=1&&num<=12?2:0;
+  if(k=='d2')return num>=13&&num<=24?2:0;
+  if(k=='d3')return num>=25&&num<=36?2:0;
+  if(k=='c1')return num%3===1?2:0;
+  if(k=='c2')return num%3===2?2:0;
+  if(k=='c3')return num%3===0?2:0;
+  if(k.startsWith('st:'))return b.nums.includes(num)?11:0;
+  if(k.startsWith('ln:'))return b.nums.includes(num)?5:0;
+  return 0;
+}
+function rltAction(m){
+  const nh=S.nh,r=nh.rlt;if(!r||r.spinning)return;
+  if(m.op=='chip'){r.chip=Math.max(1,+m.v||10);return}
+  if(m.op=='clear'){nh.chips+=r.bets.reduce((s,x)=>s+x.amt,0);r.bets=[];return}
+  if(m.op=='bet'){
+    const isIn=m.k.startsWith('n:')||m.k.startsWith('st:')||m.k.startsWith('ln:');
+    const mn=isIn?nh.cfg.rltInMin:nh.cfg.rltOutMin,mx=isIn?nh.cfg.rltInMax:nh.cfg.rltOutMax;
+    const add=r.chip;
+    if(nh.chips<add)return toast('Za mało żetonów');
+    const totTable=r.bets.reduce((s,x)=>s+x.amt,0)+add;
+    if(totTable>nh.cfg.rltTableMax)return toast('Przekroczono limit całego stołu ('+nh.cfg.rltTableMax+')');
+    let ex=r.bets.find(x=>x.k==m.k);
+    const nextAmt=(ex?ex.amt:0)+add;
+    if(nextAmt<mn)return toast('Minimalny zakład na to pole to '+mn);
+    if(nextAmt>mx)return toast('Maksymalny zakład na to pole to '+mx);
+    nh.chips-=add;
+    if(ex)ex.amt+=add;else r.bets.push({k:m.k,lbl:m.lbl,nums:m.nums||[],amt:add});
+    nhTouchDec();
+  }
+  if(m.op=='spin'){
+    if(!r.bets.length)return toast('Postaw najpierw żetony na stół');
+    const num=Math.random()*37|0;
+    let won=0;
+    r.bets.forEach(b=>{const mult=rltEvalBet(b,num);if(mult>0)won+=b.amt*(mult+1)});
+    nh.chips+=won;
+    nh.rounds++;
+    const col=num===0?'grn':NH_RED.has(num)?'red':'blk';
+    r.res={num,col,won,staked:r.bets.reduce((s,x)=>s+x.amt,0)};
+    r.hist.unshift({num,col});r.hist.length=Math.min(12,r.hist.length);
+    r.bets=[];
+    nh.lastMsg=`Ruletka: wypadło ${num} (${col=='grn'?'ZIELONE':col=='red'?'CZERWONE':'CZARNE'}) · wygrana: ${won} żet.`;
+    log('🎰 '+nh.lastMsg);
+    beep(won>0?800:300,.25);
+    nhTouchDec();
+    nhCheckLimits();
+  }
+}
+
+/* --- BLACKJACK --- */
+function bjAction(m){
+  const nh=S.nh,b=nh.bj;if(!b)return;
+  if(m.op=='betval'){b.bet=Math.min(nh.cfg.bjMax,Math.max(nh.cfg.bjMin,+m.v||nh.cfg.bjMin));return}
+  if(m.op=='deal'){
+    if(b.ph!='bet'&&b.ph!='done')return;
+    const bet=Math.min(nh.cfg.bjMax,Math.max(nh.cfg.bjMin,b.bet));
+    if(nh.chips<bet)return toast('Za mało żetonów');
+    if(b.deck.length<20)b.deck=mkDeck(nh.cfg.bjDecks);
+    nh.chips-=bet;
+    b.bet=bet;b.insBet=0;b.resMsg='';
+    const p1=b.deck.pop(),d1=b.deck.pop(),p2=b.deck.pop(),d2=b.deck.pop();
+    b.hands=[{cards:[p1,p2],bet,done:false,surr:false}];
+    b.dealer=[d1,d2];
+    b.active=0;
+    const pv=bjVal([p1,p2]).sum,dv=bjVal([d1,d2]).sum;
+    if(pv===21||dv===21){
+      bjSettle();
+    }else{
+      b.ph='play';
+    }
+    nhTouchDec();
+    return;
+  }
+  if(b.ph!='play')return;
+  const h=b.hands[b.active];
+  if(m.op=='ins'){
+    if(b.dealer[0].r!='A'||b.insBet>0||h.cards.length!=2)return;
+    const cost=Math.floor(h.bet/2);
+    if(nh.chips<cost)return toast('Za mało żetonów na ubezpieczenie');
+    nh.chips-=cost;b.insBet=cost;
+    toast('Wykupiono ubezpieczenie za '+cost);
+    nhTouchDec();return;
+  }
+  if(m.op=='surr'){
+    if(!nh.cfg.bjSurrender||h.cards.length!=2||b.hands.length>1)return;
+    h.surr=true;h.done=true;
+    nh.chips+=Math.floor(h.bet/2);
+    bjNextHand();return;
+  }
+  if(m.op=='hit'){
+    h.cards.push(b.deck.pop());
+    if(bjVal(h.cards).sum>=21){h.done=true;bjNextHand()}
+    nhTouchDec();return;
+  }
+  if(m.op=='stand'){
+    h.done=true;bjNextHand();nhTouchDec();return;
+  }
+  if(m.op=='double'){
+    if(h.cards.length!=2||nh.chips<h.bet)return toast('Nie można podwoić');
+    nh.chips-=h.bet;h.bet*=2;
+    h.cards.push(b.deck.pop());
+    h.done=true;bjNextHand();nhTouchDec();return;
+  }
+  if(m.op=='split'){
+    if(h.cards.length!=2||b.hands.length>=nh.cfg.bjMaxSplits+1||nh.chips<h.bet)return;
+    const v1=['K','Q','J','10'].includes(h.cards[0].r)?10:h.cards[0].r;
+    const v2=['K','Q','J','10'].includes(h.cards[1].r)?10:h.cards[1].r;
+    if(v1!==v2)return;
+    nh.chips-=h.bet;
+    const c2=h.cards.pop();
+    h.cards.push(b.deck.pop());
+    b.hands.splice(b.active+1,0,{cards:[c2,b.deck.pop()],bet:h.bet,done:false,surr:false});
+    nhTouchDec();
+  }
+}
+function bjNextHand(){
+  const b=S.nh.bj;
+  const nxt=b.hands.findIndex(x=>!x.done);
+  if(nxt>=0){b.active=nxt;return}
+  bjSettle();
+}
+function bjSettle(){
+  const nh=S.nh,b=nh.bj;
+  const anyLive=b.hands.some(h=>!h.surr&&bjVal(h.cards).sum<=21);
+  if(anyLive){
+    for(;;){
+      const dv=bjVal(b.dealer);
+      if(dv.sum<17||(dv.sum===17&&dv.soft&&nh.cfg.bjSoft17))b.dealer.push(b.deck.pop());
+      else break;
+    }
+  }
+  const dVal=bjVal(b.dealer).sum,dNat=b.dealer.length===2&&dVal===21;
+  let totalRet=0,msgs=[];
+  if(b.insBet>0){
+    if(dNat){totalRet+=b.insBet*3;msgs.push('Ubezpieczenie trafione (+'+(b.insBet*2)+')')}
+    else msgs.push('Ubezpieczenie przegrane');
+  }
+  b.hands.forEach((h,idx)=>{
+    if(h.surr){msgs.push(`Ręka ${idx+1}: poddanie (zwrot ${Math.floor(h.bet/2)})`);return}
+    const pv=bjVal(h.cards).sum,pNat=h.cards.length===2&&pv===21&&b.hands.length===1;
+    if(pv>21){msgs.push(`Ręka ${idx+1}: fura (${pv})`);return}
+    if(pNat&&!dNat){
+      const pay=nh.cfg.bjPayout=='6:5'?Math.floor(h.bet*2.2):Math.floor(h.bet*2.5);
+      totalRet+=pay;msgs.push(`Ręka ${idx+1}: BLACKJACK! (+${pay-h.bet})`);
+    }else if(dVal>21||pv>dVal){
+      totalRet+=h.bet*2;msgs.push(`Ręka ${idx+1}: wygrana (${pv} vs ${dVal})`);
+    }else if(pv===dVal){
+      totalRet+=h.bet;msgs.push(`Ręka ${idx+1}: remis (${pv})`);
+    }else{
+      msgs.push(`Ręka ${idx+1}: przegrana (${pv} vs ${dVal})`);
+    }
+  });
+  nh.chips+=totalRet;
+  nh.rounds++;
+  b.ph='done';
+  b.resMsg=msgs.join(' · ');
+  nh.lastMsg='Blackjack: '+b.resMsg;
+  log('🎰 '+nh.lastMsg);
+  nhCheckLimits();
+}
+
+/* --- POKER TEXAS HOLD'EM (1v1 Z BOTEM KRUPIEREM) --- */
+function pkStartHand(){
+  const nh=S.nh,p=nh.pk;if(!p)return;
+  const sb=nh.cfg.pkSb,bb=nh.cfg.pkBb;
+  if(p.pStack<bb||p.bStack<bb){nhCheckLimits();return}
+  p.deck=mkDeck(1);
+  p.pCards=[p.deck.pop(),p.deck.pop()];
+  p.bCards=[p.deck.pop(),p.deck.pop()];
+  p.board=[];
+  const psb=Math.min(p.pStack,sb),bbb=Math.min(p.bStack,bb);
+  p.pStack-=psb;p.bStack-=bbb;
+  p.pBet=psb;p.bBet=bbb;p.pot=psb+bbb;
+  p.ph='preflop';p.toAct='p';p.lastAct=`Blind: Gracz ${psb}, Krupier ${bbb}`;p.resMsg='';
+  nh.chips=p.pStack;
+  nhTouchDec();
+}
+function pkBotDecide(){
+  const nh=S.nh,p=nh.pk;
+  const toCall=Math.max(0,p.pBet-p.bBet);
+  const lvl=nh.cfg.pkBot; // easy, med, hard
+  let str=0.35;
+  if(p.board.length===0){
+    const [c1,c2]=p.bCards;
+    str=(c1.v+c2.v)/28+(c1.v===c2.v?0.35:0)+(c1.s===c2.s?0.08:0);
+  }else{
+    const sc=pkEval([...p.bCards,...p.board]);
+    str=Math.min(1,0.22+sc[0]*0.15+sc[1]/45);
+  }
+  if(lvl=='easy')str=str*0.7+Math.random()*0.3;
+  else if(lvl=='hard')str=Math.min(1,str*1.12+(Math.random()-0.45)*0.12);
+  else str=str*0.85+Math.random()*0.2;
+
+  if(toCall===0){
+    if(str>0.72&&p.bStack>=nh.cfg.pkMinRaise){
+      const r=Math.min(p.bStack,Math.max(nh.cfg.pkMinRaise,Math.floor(p.pot*0.6)));
+      p.bStack-=r;p.bBet+=r;p.pot+=r;
+      p.lastAct='Krupier podbija o '+r;p.toAct='p';return;
+    }
+    p.lastAct='Krupier czeka (check)';pkAdvanceStreet();return;
+  }
+  if(str<0.32&&toCall>nh.cfg.pkBb){
+    // Bot pasuje
+    p.pStack+=p.pot;p.pot=0;p.ph='done';
+    p.resMsg='Krupier spasował (Fold) — wygrywasz pulę!';
+    pkEndHand();return;
+  }
+  if(str>0.78&&p.bStack>toCall+nh.cfg.pkMinRaise){
+    const raiseAmt=Math.min(p.bStack-toCall,Math.max(nh.cfg.pkMinRaise,Math.floor(p.pot*0.5)));
+    const tot=toCall+raiseAmt;
+    p.bStack-=tot;p.bBet+=tot;p.pot+=tot;
+    p.lastAct='Krupier przebija o '+raiseAmt;p.toAct='p';return;
+  }
+  const callAmt=Math.min(p.bStack,toCall);
+  p.bStack-=callAmt;p.bBet+=callAmt;p.pot+=callAmt;
+  p.lastAct='Krupier sprawdza ('+callAmt+')';
+  pkAdvanceStreet();
+}
+function pkAdvanceStreet(){
+  const p=S.nh.pk;
+  p.pBet=0;p.bBet=0;
+  if(p.pStack===0||p.bStack===0){
+    while(p.board.length<5)p.board.push(p.deck.pop());
+    pkShowdown();return;
+  }
+  if(p.ph=='preflop'){p.ph='flop';p.board.push(p.deck.pop(),p.deck.pop(),p.deck.pop())}
+  else if(p.ph=='flop'){p.ph='turn';p.board.push(p.deck.pop())}
+  else if(p.ph=='turn'){p.ph='river';p.board.push(p.deck.pop())}
+  else{pkShowdown();return}
+  p.toAct='p';
+}
+function pkShowdown(){
+  const p=S.nh.pk;
+  const ps=pkEval([...p.pCards,...p.board]),bs=pkEval([...p.bCards,...p.board]);
+  const cmp=cmpPk(ps,bs);
+  if(cmp>0){
+    p.pStack+=p.pot;
+    p.resMsg=`Showdown: Wygrywasz pulę ${p.pot}! (${PK_NAMES[ps[0]]} vs ${PK_NAMES[bs[0]]})`;
+  }else if(cmp<0){
+    p.bStack+=p.pot;
+    p.resMsg=`Showdown: Krupier wygrywa pulę ${p.pot}! (${PK_NAMES[bs[0]]} vs ${PK_NAMES[ps[0]]})`;
+  }else{
+    const half=Math.floor(p.pot/2);
+    p.pStack+=half;p.bStack+=(p.pot-half);
+    p.resMsg=`Showdown: Remis! Podział puli (${PK_NAMES[ps[0]]})`;
+  }
+  p.pot=0;p.ph='done';
+  pkEndHand();
+}
+function pkEndHand(){
+  const nh=S.nh,p=nh.pk;
+  nh.chips=p.pStack;
+  nh.rounds++;
+  nh.lastMsg='Poker: '+p.resMsg;
+  log('🎰 '+nh.lastMsg);
+  nhCheckLimits();
+}
+function pkAction(m){
+  const nh=S.nh,p=nh.pk;if(!p)return;
+  if(m.op=='deal'){if(p.ph=='idle'||p.ph=='done')pkStartHand();return}
+  if(!['preflop','flop','turn','river'].includes(p.ph)||p.toAct!='p')return;
+  const toCall=Math.max(0,p.bBet-p.pBet);
+  if(m.op=='fold'){
+    p.bStack+=p.pot;p.pot=0;p.ph='done';
+    p.resMsg='Spasowałeś (Fold) — krupier zgarnia pulę.';
+    pkEndHand();return;
+  }
+  if(m.op=='check'){
+    if(toCall>0)return;
+    p.lastAct='Gracz czeka (check)';
+    p.toAct='b';pkBotDecide();nhTouchDec();return;
+  }
+  if(m.op=='call'){
+    const amt=Math.min(p.pStack,toCall);
+    p.pStack-=amt;p.pBet+=amt;p.pot+=amt;nh.chips=p.pStack;
+    p.lastAct='Gracz sprawdza ('+amt+')';
+    if(p.ph=='preflop'&&toCall===nh.cfg.pkBb-nh.cfg.pkSb){
+      p.toAct='b';pkBotDecide();
+    }else{
+      pkAdvanceStreet();
+    }
+    nhTouchDec();return;
+  }
+  if(m.op=='raise'){
+    const r=Math.max(nh.cfg.pkMinRaise,+m.v||nh.cfg.pkMinRaise);
+    const tot=Math.min(p.pStack,toCall+r);
+    if(tot<=toCall&&p.pStack>toCall)return toast('Minimalne podbicie to '+nh.cfg.pkMinRaise);
+    p.pStack-=tot;p.pBet+=tot;p.pot+=tot;nh.chips=p.pStack;
+    p.lastAct='Gracz podbija (łącznie '+tot+')';
+    p.toAct='b';pkBotDecide();nhTouchDec();return;
+  }
+  if(m.op=='allin'){
+    const tot=p.pStack;
+    p.pStack=0;p.pBet+=tot;p.pot+=tot;nh.chips=0;
+    p.lastAct='Gracz wchodzi ALL-IN ('+tot+')!';
+    p.toAct='b';pkBotDecide();nhTouchDec();
+  }
+}
+
 /* ---------- akcje ---------- */
-const H={ // akcje hosta w grze
+const H={
  start(){if(S.running){S.time=Math.max(0,Math.ceil((S.endAt-Date.now())/1000));S.running=false}else{S.endAt=Date.now()+S.time*1000;S.running=true}log(S.running?'Start czasu':'Stop czasu');beep(500)},
  plus(){S.time+=10;if(S.running)S.endAt+=10000;log('+10 s')},
  minus(){S.time=Math.max(0,S.time-10);if(S.running)S.endAt=Math.max(Date.now(),S.endAt-10000);log('−10 s')},
@@ -412,11 +891,11 @@ const H={ // akcje hosta w grze
  nextturn(){if(S.cur)return false;nt(S.turn?(S.turn.team+1)%S.teams.length:0)},
  noturn(){if(S.turn)shieldTick(S.turn.team);S.turn=null;dropFx(true);log('Zdjęto turę')},
  renew(){if(!S.turn)return false;rp();log('Odnowiono czas na wybór pytania')},
- lead(b){const k=b.dataset.p,p=S.players[k];if(!p||p.team==null)return false;const was=S.leaders[p.team]==k;S.leaders[p.team]=was?null:k;log(was?'Zdjęto lidera: '+p.name:'Lider drużyny '+S.teams[p.team].name+': '+p.name)},
- undo(){if(S.rr)return false;const x=UND.pop();if(!x)return false;const keep=S.teams.map(t=>({name:t.name,color:t.color}));Object.assign(S,JSON.parse(x.s));S.teams.forEach((t,i)=>{if(keep[i]){t.name=keep[i].name;t.color=keep[i].color}});S.running=false;if(S.turn&&S.turn.run)S.turn.endAt=Date.now()+S.turn.left*1000;log('↶ Cofnięto: '+x.l)},
+ lead(b){const k=b.dataset.p,p=S.players[k];if(!p||p.team==null)return false;const was=S.leaders[p.team]==k;S.leaders[p.team]=was?null:k;if(S.nh&&S.nh.team===p.team)nhResolveController();log(was?'Zdjęto lidera: '+p.name:'Lider drużyny '+S.teams[p.team].name+': '+p.name)},
+ undo(){if(S.rr||S.nh)return false;const x=UND.pop();if(!x)return false;const keep=S.teams.map(t=>({name:t.name,color:t.color}));Object.assign(S,JSON.parse(x.s));S.teams.forEach((t,i)=>{if(keep[i]){t.name=keep[i].name;t.color=keep[i].color}});S.running=false;if(S.turn&&S.turn.run)S.turn.endAt=Date.now()+S.turn.left*1000;log('↶ Cofnięto: '+x.l)},
  async adj(b){const i=+b.dataset.i;const v=await modal(`<h3>Korekta punktów</h3><p>${esc(S.teams[i].name)}: dodaj lub odejmij punkty (np. 50 albo −50).</p><input type="number" step="10" placeholder="np. 50">`,[{l:'Anuluj',v:null},{l:'Zastosuj',c:'pri',get:o=>parseInt(o.querySelector('input').value)}]);
   if(!v)return false;S.teams[i].score+=v;log(`Korekta: ${S.teams[i].name} ${v>0?'+':''}${v}`)},
- async rropen(){if(S.rr)return false;const d=S.rrd||{win:200,lose:100};let v0={q:'',a:'',win:d.win,lose:d.lose,sk:d.sk||'none',indiv:!!d.indiv,t:S.rrt==null?30:S.rrt},v;
+ async rropen(){if(S.rr||S.nh)return false;const d=S.rrd||{win:200,lose:100};let v0={q:'',a:'',win:d.win,lose:d.lose,sk:d.sk||'none',indiv:!!d.indiv,t:S.rrt==null?30:S.rrt},v;
   for(;;){v=await modal(`<h3>☠ Rosyjska Ruletka</h3><p class="mu">Gra zostanie <b>całkowicie wstrzymana</b>: czasy, tura i umiejętności. Gracze zobaczą pytanie i przycisk „Zgłaszam się”.</p>
    <label class="mu" for="rq">Pytanie (widzą je gracze)</label><textarea id="rq" rows="3" maxlength="400" style="width:100%" placeholder="Wpisz pytanie…">${esc(v0.q)}</textarea>
    <label class="mu" for="ra">Poprawna odpowiedź (tylko dla Ciebie, opcjonalnie)</label><input id="ra" maxlength="200" style="width:100%" value="${esc(v0.a)}">
@@ -438,6 +917,97 @@ const H={ // akcje hosta w grze
  rrreopen(){const r=S.rr;if(!r||r.ph!='bad'||!rrEligible(r).length)return false;r.ph='open';r.team=null;r.by=null;r.byName=null;r.openAt=Date.now()+700;r.dl=r.t>0?r.openAt+r.t*1000:0;log('☠ Ruletka: zgłoszenia otwarte dla pozostałych drużyn')},
  rrrevert(){const r=S.rr;if(!r||r.ph!='res'||!r.prev)return false;const x=r.prev;S.teams[x.t].score-=x.d;if(x.f)r.failed.pop();if(x.gift){const g=x.gift;if(g.k&&S.pinv[g.k])S.pinv[g.k][g.id]=Math.max(0,(S.pinv[g.k][g.id]||0)-1);else S.inv[g.t][g.id]=Math.max(0,(S.inv[g.t][g.id]||0)-1)}if(UND.length&&/Ruletka/.test(UND[UND.length-1].l))UND.pop();r.team=x.t;r.ph='ans';r.res=null;r.prev=null;r.until=0;log('☠ Ruletka: cofnięto werdykt')},
  async rrend(){const r=S.rr;if(!r)return false;if((r.ph=='open'||r.ph=='ans')&&!await ask('Zakończyć Rosyjską Ruletkę bez punktów i wznowić grę?','Zakończ','no'))return false;closeRR(r.ph=='res'?'':'bez dalszych punktów')},
+
+ /* --- AKCJE HOSTA: NOC HAZARDU --- */
+ async nhopen(){
+  if(S.rr||S.nh)return false;
+  const d=S.nhd||{games:{rlt:true,bj:true,pk:true},mode:'first',team:0,entryMin:100,entryMax:1000,decTime:45,dur:0,maxRounds:0,
+    rltInMin:10,rltInMax:200,rltOutMin:20,rltOutMax:500,rltTableMax:1500,
+    bjDecks:6,bjMin:20,bjMax:500,bjPayout:'3:2',bjSoft17:false,bjMaxSplits:3,bjSurrender:true,
+    pkMinStack:100,pkSb:10,pkBb:20,pkMinRaise:20,pkBot:'med'};
+  const f=(id,l,val,min,max)=>`<div class="row"><label class="mu" for="${id}" style="flex:1">${l}</label><input id="${id}" class="pts" type="number" min="${min}" ${max?`max="${max}"`:''} value="${val}"></div>`;
+  const v=await modal(`<h3>🎰 Noc Hazardu — Konfiguracja</h3>
+   <p class="mu">Gra zostaje wstrzymana, a wybrana drużyna wchodzi do kasyna z żetonami ze swoich punktów.</p>
+   <div class="row"><b>Dostępne minigry:</b>
+    <label><input type="checkbox" id="nh_rlt" ${d.games.rlt?'checked':''}> 🎡 Ruletka Europejska</label>
+    <label><input type="checkbox" id="nh_bj" ${d.games.bj?'checked':''}> 🃏 Blackjack</label>
+    <label><input type="checkbox" id="nh_pk" ${d.games.pk?'checked':''}> ♠️ Poker Hold'em</label>
+   </div>
+   <div class="row"><label class="mu" style="flex:1">Tryb wyboru drużyny:</label>
+    <select id="nh_mode"><option value="first" ${d.mode=='first'?'selected':''}>⚡ Kto pierwszy ten lepszy (od razu przycisk)</option><option value="pick" ${d.mode=='pick'?'selected':''}>👑 Host wybiera drużynę</option></select>
+   </div>
+   <div class="row"><label class="mu" style="flex:1">Drużyna (gdy host wybiera):</label>
+    <select id="nh_team">${S.teams.map((t,i)=>`<option value="${i}" ${d.team==i?'selected':''}>${esc(t.name)} (${t.score} pkt)</option>`).join('')}</select>
+   </div>
+   ${f('nh_emin','Minimalne wejście (żetony z pkt)',d.entryMin,1)}
+   ${f('nh_emax','Maksymalne wejście (żetony z pkt)',d.entryMax,1)}
+   ${f('nh_dec','Czas na decyzję (s, 0 = bez limitu)',d.decTime,0,600)}
+   ${f('nh_dur','Limit czasu całej Nocy (min, 0 = bez limitu)',d.dur,0,120)}
+   ${f('nh_rnd','Limit liczby rund (0 = bez limitu)',d.maxRounds,0,100)}
+   <details><summary>🎡 Ustawienia Ruletki Europejskiej</summary>
+    ${f('r_imin','Min. zakład wewnętrzny (numery)',d.rltInMin,1)}
+    ${f('r_imax','Max. zakład wewnętrzny (numery)',d.rltInMax,1)}
+    ${f('r_omin','Min. zakład zewnętrzny (kolory/parzyste)',d.rltOutMin,1)}
+    ${f('r_omax','Max. zakład zewnętrzny',d.rltOutMax,1)}
+    ${f('r_tmax','Limit całego stołu na obrót',d.rltTableMax,1)}
+   </details>
+   <details><summary>🃏 Ustawienia Blackjacka</summary>
+    ${f('b_dck','Liczba talii (1–8)',d.bjDecks,1,8)}
+    ${f('b_min','Minimalny zakład',d.bjMin,1)}
+    ${f('b_max','Maksymalny zakład',d.bjMax,1)}
+    <div class="row"><label class="mu" style="flex:1">Wypłata za Blackjacka:</label><select id="b_pay"><option value="3:2" ${d.bjPayout=='3:2'?'selected':''}>3:2 (klasyczny)</option><option value="6:5" ${d.bjPayout=='6:5'?'selected':''}>6:5</option></select></div>
+    ${f('b_spl','Maksymalna liczba splitów',d.bjMaxSplits,0,4)}
+    <div class="row"><label><input type="checkbox" id="b_s17" ${d.bjSoft17?'checked':''}> Krupier dobiera na miękkim 17 (H17)</label></div>
+    <div class="row"><label><input type="checkbox" id="b_sur" ${d.bjSurrender?'checked':''}> Zezwól na poddanie (Surrender)</label></div>
+   </details>
+   <details><summary>♠️ Ustawienia Pokera Texas Hold'em</summary>
+    ${f('p_stk','Minimalny stack startowy',d.pkMinStack,10)}
+    ${f('p_sb','Small Blind',d.pkSb,1)}
+    ${f('p_bb','Big Blind',d.pkBb,2)}
+    ${f('p_mr','Minimalne podbicie',d.pkMinRaise,1)}
+    <div class="row"><label class="mu" style="flex:1">Poziom wirtualnego krupiera (bota):</label><select id="p_bot"><option value="easy" ${d.pkBot=='easy'?'selected':''}>Łatwy</option><option value="med" ${d.pkBot=='med'?'selected':''}>Średni</option><option value="hard" ${d.pkBot=='hard'?'selected':''}>Trudny</option></select></div>
+   </details>`,
+   [{l:'Anuluj',v:null},{l:'🎰 Rozpocznij Noc Hazardu',c:'pri',get:o=>{
+     const n=(id,def)=>Math.max(0,parseInt(o.querySelector('#'+id).value)||def);
+     return{
+       games:{rlt:o.querySelector('#nh_rlt').checked,bj:o.querySelector('#nh_bj').checked,pk:o.querySelector('#nh_pk').checked},
+       mode:o.querySelector('#nh_mode').value,
+       team:+o.querySelector('#nh_team').value,
+       entryMin:Math.max(1,n('nh_emin',100)),entryMax:Math.max(1,n('nh_emax',1000)),
+       decTime:n('nh_dec',0),dur:n('nh_dur',0),maxRounds:n('nh_rnd',0),
+       rltInMin:Math.max(1,n('r_imin',10)),rltInMax:Math.max(1,n('r_imax',200)),
+       rltOutMin:Math.max(1,n('r_omin',20)),rltOutMax:Math.max(1,n('r_omax',500)),
+       rltTableMax:Math.max(1,n('r_tmax',1500)),
+       bjDecks:Math.min(8,Math.max(1,n('b_dck',6))),bjMin:Math.max(1,n('b_min',20)),bjMax:Math.max(1,n('b_max',500)),
+       bjPayout:o.querySelector('#b_pay').value,bjMaxSplits:n('b_spl',0),
+       bjSoft17:o.querySelector('#b_s17').checked,bjSurrender:o.querySelector('#b_sur').checked,
+       pkMinStack:Math.max(10,n('p_stk',100)),pkSb:Math.max(1,n('p_sb',10)),pkBb:Math.max(2,n('p_bb',20)),
+       pkMinRaise:Math.max(1,n('p_mr',20)),pkBot:o.querySelector('#p_bot').value
+     };
+   }}]);
+  if(!v)return false;
+  if(!v.games.rlt&&!v.games.bj&&!v.games.pk){await tell('Wybierz przynajmniej jedną minigrę.');return false}
+  nhStart(v);
+ },
+ nhassign(b){const nh=S.nh,t=+b.dataset.t;if(!nh||nh.ph!='open'||!S.teams[t])return false;nh.ph='play';nh.team=t;nhInitBank(t);nhResolveController();log(`🎰 Noc Hazardu: przypisano drużynę ${S.teams[t].name}`)},
+ nhpause(){const nh=S.nh;if(!nh)return false;nh.paused=!nh.paused;if(nh.paused)nh.pauseAt=Date.now();else{const dt=Date.now()-nh.pauseAt;nh.t0+=dt;if(nh.endAt)nh.endAt+=dt;if(nh.decEndAt)nh.decEndAt+=dt}log(nh.paused?'🎰 Noc Hazardu: PAUZA':'🎰 Noc Hazardu: WZNOWIONO')},
+ async nhchips(){const nh=S.nh;if(!nh||nh.team==null)return false;
+  const v=await modal(`<h3>💰 Korekta żetonów</h3><p>Aktualnie: <b>${nh.chips}</b> żetonów. Wpisz zmianę (np. 100 lub −100):</p><input type="number" step="10" placeholder="100">`,[{l:'Anuluj',v:null},{l:'Zastosuj',c:'pri',get:o=>parseInt(o.querySelector('input').value)}]);
+  if(!v)return false;nh.chips=Math.max(0,nh.chips+v);if(nh.pk)nh.pk.pStack=nh.chips;log(`🎰 Korekta żetonów (${S.teams[nh.team].name}): ${v>0?'+':''}${v} → ${nh.chips}`)},
+ nhctrl(b){const nh=S.nh;if(!nh)return false;nh.ctrl=b.dataset.p;log('🎰 Zmieniono sterującego stołem')},
+ nhcancelhand(){const nh=S.nh;if(!nh)return false;
+  if(nh.game=='rlt'&&nh.rlt){nh.chips+=nh.rlt.bets.reduce((s,x)=>s+x.amt,0);nh.rlt.bets=[];log('🎰 Ruletka: anulowano zakłady ze zwrotem żetonów')}
+  else if(nh.game=='bj'&&nh.bj&&nh.bj.ph=='play'){const ret=nh.bj.hands.reduce((s,h)=>s+(h.surr?0:h.bet),0)+nh.bj.insBet;nh.chips+=ret;nh.bj.ph='bet';nh.bj.hands=[];nh.bj.dealer=[];log('🎰 Blackjack: anulowano rozdanie ze zwrotem '+ret+' żet.')}
+  else if(nh.game=='pk'&&nh.pk&&['preflop','flop','turn','river'].includes(nh.pk.ph)){const half=Math.floor(nh.pk.pot/2);nh.pk.pStack+=half;nh.pk.bStack+=(nh.pk.pot-half);nh.pk.pot=0;nh.pk.ph='idle';nh.chips=nh.pk.pStack;log('🎰 Poker: anulowano rozdanie ze zwrotem puli')}
+ },
+ async nhend(){if(!S.nh)return false;if(!await ask('Zakończyć Noc Hazardu i dopisać pozostałe żetony do punktów drużyny?','Zakończ i rozlicz'))return false;nhFinish('zakończono przez hosta')},
+ nhpickgame(b){const nh=S.nh;if(!nh||nh.ph!='play'||nh.game)return false;nhSelectGame(b.dataset.g)},
+ nhbackgames(){const nh=S.nh;if(!nh||!nh.game)return false;
+  if(nh.game=='rlt'&&nh.rlt&&nh.rlt.bets.length)return tell('Najpierw wyczyść postawione zakłady.');
+  if(nh.game=='bj'&&nh.bj&&nh.bj.ph=='play')return tell('Dokończ aktualne rozdanie w Blackjacku.');
+  if(nh.game=='pk'&&nh.pk&&['preflop','flop','turn','river'].includes(nh.pk.ph))return tell('Dokończ aktualne rozdanie w Pokerze.');
+  nh.game=null;nh.lastMsg=''},
+
  async hmenu(){const v=await modal('<h3>☰ Menu gry</h3><p class="mu">Gra zapisuje się automatycznie po każdej akcji.</p>',[{l:'Zamknij',v:null},{l:'✏️ Edytuj drużyny',v:'edteams'},{l:'⚙ Ustawienia sesji',v:'settings'},{l:'📤 Eksport pytań',v:'exp'},{l:'🚪 Wyjdź do menu',v:'menu'},{l:'🗑 Zakończ i usuń zapis',c:'no',v:'end'}]);if(v&&await H[v]()!==false)commit();return false},
  async exp(){await exportQ(S.board);return false},
  async menu(){if(S.mode!='local'&&Object.keys(conns).length&&!await ask('Gracze zostaną rozłączeni. Wyjść do menu? Zapis gry zostanie.','Wyjdź'))return false;leaveHost(false);return false},
@@ -445,6 +1015,7 @@ const H={ // akcje hosta w grze
  async kick(b){const k=b.dataset.p,p=S.players[k];if(!p||!await ask('Usunąć gracza '+p.name+' z gry?','Usuń','no'))return false;log('Usunięto gracza: '+p.name);S.leaders=S.leaders.map(l=>l==k?null:l);const c=conns[k];delete S.players[k];delete conns[k];
   if(c){try{c.send({t:'bye',why:'Host usunął Cię z gry.'})}catch(e){}setTimeout(()=>{try{c.close()}catch(e){}},300)}}
 };
+
 const A={
  async install(){if(!DIP)return;DIP.prompt();try{await DIP.userChoice}catch(e){}DIP=null;if($('.tiles'))home()},
  ilocal(){openSetup('local')},ihost(){openSetup('online')},home(){home()},
@@ -467,7 +1038,7 @@ const A={
  create(){const board=cleanCats();if(!board.length)return tell('Dodaj przynajmniej jedną kategorię z pytaniem.');
   const te=teamsErr(D.teams.map((n,i)=>n.trim()||'Drużyna '+(i+1)),dcols());if(te)return tell(te);if(D.gmax<D.gmin)return tell('Maksymalny zakład w Gamblingu nie może być mniejszy niż minimalny.');
    const teams=D.teams.map((n,i)=>({name:n.trim()||'Drużyna '+(i+1),score:0,color:dcols()[i]})),tm=Math.max(5,D.time||60);
-  S={ver:2,auto:D.auto!==false,mode:D.mode,code:D.mode=='local'?null:gen(),teams,players:{},leaders:teams.map(()=>null),turn:null,sk:D.sk,lim:D.lim||0,limT:D.limT||0,usedT:teams.map(()=>0),pct:D.pct||30,shT:D.shT||2,blind:D.blind||150,gmin:D.gmin||50,gmax:D.gmax||300,opct:D.opct==null?50:D.opct,rrt:D.rrt==null?30:D.rrt,bets:[],inv:teams.map(()=>Object.fromEntries(Object.keys(SK).filter(k=>D.sk[k]&&D.sk[k].on).map(k=>[k,D.sk[k].n||0]))),pinv:{},used:teams.map(()=>0),shield:teams.map(()=>0),fx:[],mods:{},round:1,pdef:Math.max(5,D.pick||20),max:D.max||0,board,cur:null,time:tm,tdef:tm,running:false,endAt:0,log:[]};role='host';UND.length=0;
+  S={ver:2,auto:D.auto!==false,mode:D.mode,code:D.mode=='local'?null:gen(),teams,players:{},leaders:teams.map(()=>null),turn:null,sk:D.sk,lim:D.lim||0,limT:D.limT||0,usedT:teams.map(()=>0),pct:D.pct||30,shT:D.shT||2,blind:D.blind||150,gmin:D.gmin||50,gmax:D.gmax||300,opct:D.opct==null?50:D.opct,rrt:D.rrt==null?30:D.rrt,bets:[],inv:teams.map(()=>Object.fromEntries(Object.keys(SK).filter(k=>D.sk[k]&&D.sk[k].on).map(k=>[k,D.sk[k].n||0]))),pinv:{},used:teams.map(()=>0),shield:teams.map(()=>0),fx:[],mods:{},round:1,pdef:Math.max(5,D.pick||20),max:D.max||0,board,cur:null,time:tm,tdef:tm,running:false,endAt:0,log:[],nh:null};role='host';UND.length=0;
   D.mode=='local'?startLocal():openHost(S.code,true)},
  async resume(){let z;try{z=JSON.parse(LS.g('qz-host'))}catch(e){}
   if(!z||!z.teams||!z.board){LS.d('qz-host');home();return tell('Zapis jest uszkodzony i został usunięty.')}
@@ -487,6 +1058,14 @@ const A={
  jteam(b){cl.conn.send({t:'team',i:+b.dataset.i})},
  sktog(){SKC=!SKC;SS.s('qzsk',SKC?'1':'0');if(cl&&P)renderClient()},
  rrbuzz(){if(role!='client'||!cl||!P||!P.rr||P.rr.ph!='open'||RRSENT===P.rr.id)return;RRSENT=P.rr.id;try{cl.conn.send({t:'rrbuzz'});navigator.vibrate&&navigator.vibrate(60)}catch(e){RRSENT=null}renderClient()},
+ nhbuzz(){if(role!='client'||!cl||!P||!P.nh||P.nh.ph!='open')return;try{cl.conn.send({t:'nhbuzz'});navigator.vibrate&&navigator.vibrate(60)}catch(e){}},
+ nhvote(b){if(role!='client'||!cl||!P||!P.nh)return;cl.conn.send({t:'nhvote',cand:b.dataset.p})},
+ nhact(b){
+  const m={t:'nhact',g:b.dataset.g,op:b.dataset.op,v:b.dataset.v,k:b.dataset.k,lbl:b.dataset.lbl,nums:b.dataset.nums?b.dataset.nums.split(',').map(Number):[]};
+  if(b.dataset.inp){const el=document.getElementById(b.dataset.inp);if(el)m.v=el.value}
+  if(role=='client'&&cl)cl.conn.send(m);
+  else if(role=='host'&&S&&S.nh&&S.mode=='local'){handleNhAct(m);commit()}
+ },
  async use(b){const id=b.dataset.id;let tg=null,x={};if(SK[id].tg){const me=P.players.find(x=>x.id==cl.tok);tg=await pickTeam(P.teams,me?me.team:-1);if(tg==null)return}
   if(id=='strzal'&&!await ask('Strzał w ciemno: pytanie wylosuje się od razu. Użyć?','Losuj'))return;
   if(id=='gambling'){const ti=P.cur?P.cur.team:(P.turn?P.turn.team:null);if(ti==null)return;const v=await betDlg(P.teams,ti,!!P.cur,P.gmin,P.gmax);if(!v)return;x=v}
@@ -500,7 +1079,7 @@ const A={
 };
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
  if(A[a])return A[a](b);
- if(role=='host'&&S&&H[a]){if(S.rr&&RRBLOCK.has(a))return;const n=UND.length;if(UL[a])pushSnap(a);if(await H[a](b)===false){UND.length=n;return}commit()}});
+ if(role=='host'&&S&&H[a]){if((S.rr||S.nh)&&RRBLOCK.has(a))return;const n=UND.length;if(UL[a])pushSnap(a);if(await H[a](b)===false){UND.length=n;return}commit()}});
 document.addEventListener('keydown',e=>{if(e.key=='Enter'&&(e.target.id=='jc'||e.target.id=='jn'))A.go()});
 addEventListener('beforeunload',e=>{if(role=='host'&&S){e.preventDefault();e.returnValue=''}});
 
@@ -512,13 +1091,11 @@ const UL={approve:'zatwierdzenie pytania',reject:'odrzucenie wyboru',good:'dobra
 const pushSnap=a=>{UND.push({l:UL[a],s:JSON.stringify({teams:S.teams,board:S.board,cur:S.cur,turn:S.turn,time:S.time,bets:S.bets,inv:S.inv,pinv:S.pinv,used:S.used,usedT:uT(),shield:S.shield,fx:S.fx,mods:S.mods})});if(UND.length>30)UND.shift()};
 const cnt=(t,id,k)=>{const L=lead(t);return((k&&S.pinv[k]&&S.pinv[k][id])||0)+((!k||!L||L==k)?(S.inv[t][id]||0):0)};
 const allDone=()=>S.board.every(c=>c.qs.every(q=>q.used));
-/* Tarcza: S.shield[i] = ile jeszcze tur właściciela chroni (0 = brak). Rozpada się po zablokowaniu ataku. */
 const SH_DEF=2,shT=()=>Math.max(1,(S&&+S.shT)||SH_DEF),shOn=i=>(+S.shield[i]||0)>0;
 function shieldUp(t){S.shield[t]=shT()}
 function shieldBreak(x,what){S.shield[x]=0;log('🛡 Tarcza drużyny '+S.teams[x].name+' rozpadła się, blokując: '+what)}
 function shieldTick(t){if(shOn(t)){S.shield[t]--;if(S.shield[t]<=0)log('🛡 Tarcza drużyny '+S.teams[t].name+' wygasła')}}
 const fin=()=>{const q=cq(),u=S.turn;q.used=true;if(q.st==null)q.st=-1;S.cur=null;S.running=false;S.turn=null;if(u)shieldTick(u.team);if(u&&S.auto&&!allDone())nt((u.team+1)%S.teams.length)};
-/* efekty włączone w czasie wyboru pytania: czekają i działają dopiero od początku odpowiedzi */
 const uT=()=>S.usedT||(S.usedT=S.teams.map(()=>0));
 function refundFx(f){if(f.k&&S.pinv[f.k])S.pinv[f.k][f.id]=(S.pinv[f.k][f.id]||0)+1;else S.inv[f.t][f.id]=(S.inv[f.t][f.id]||0)+1;S.used[f.t]=Math.max(0,S.used[f.t]-1);uT()[f.t]=Math.max(0,(uT()[f.t]||0)-1)}
 function dropFx(keepShield){const keep=[];(S.fx||[]).forEach(f=>{if(keepShield&&f.id=='tarcza')keep.push(f);else{refundFx(f);log('Zwrot umiejętności (nie zdążyła zadziałać): '+SK[f.id].n+', '+S.teams[f.t].name)}});S.fx=keep}
@@ -531,7 +1108,6 @@ function applyFx(c){const fx=S.fx||[];S.fx=[];fx.forEach(f=>{
 const badPen=(c,q)=>c.va?qv(c,q):(c.given?Math.round(qv(c,q)*(S.opct==null?50:S.opct)/100):0);
 const qv=(c,q)=>Math.round(q.pts*(c&&c.blind?(S.blind||150)/100:1));
 function randomQ(){const cs=[];S.board.forEach((c,ci)=>{if(c.qs.some(q=>!q.used))cs.push(ci)});if(!cs.length)return null;const ci=cs[Math.random()*cs.length|0],fr=[];S.board[ci].qs.forEach((q,i)=>{if(!q.used)fr.push(i)});return{c:ci,i:fr[Math.random()*fr.length|0]}}
-/* rozliczenie zakładów Gambling: fn(zakład) zwraca 'good' / 'bad' (wynik drużyny docelowej) albo null (bez rozliczenia) */
 function settleBets(fn){const keep=[];S.bets.forEach(b=>{if(b.stage!='armed'){keep.push(b);return}const r=fn(b);if(!r){keep.push(b);return}const win=b.side==r;S.teams[b.g].score+=win?b.amt:-b.amt;log(`🃏 Gambling: ${S.teams[b.g].name} obstawił(a) ${b.amt} pkt na ${b.side=='good'?'dobrą':'złą'} odpowiedź ${S.teams[b.tg].name}: ${win?'wygrana +':'przegrana −'}${b.amt}`)});S.bets=keep}
 function startQ(t){S.time=S.tdef;S.endAt=Date.now()+S.time*1000;S.running=true}
 function go(c){startQ(c.team)}
@@ -539,7 +1115,7 @@ function go(c){startQ(c.team)}
 function endBad(pen){const c=S.cur,q=cq(),t=c.award;let m='ŹLE: '+S.teams[t].name;const lp=pen?badPen(c,q):0;if(lp>0){S.teams[t].score-=lp;m+=' −'+lp+(c.va?' (Va banque)':' (oddane pytanie)')}else m+=' (bez punktów, pytanie przepada)';log(m);S.running=false;settleBets(()=>'bad');
  const can=S.sk.przejmij&&S.sk.przejmij.on&&S.teams.some((x,i)=>i!=c.team&&(S.inv[i].przejmij>0||Object.keys(S.players).some(k=>S.players[k].team==i&&(S.pinv[k]||{}).przejmij>0)));
  if(can){c.status='window';c.wl=5;c.we=Date.now()+5000;log('Okno przejęcia: 5 s')}else fin()}
-function okUse(t,id,k,host){const d=SK[id],c=S.cur;if(S.rr)return 'Trwa Rosyjska Ruletka: gra jest wstrzymana.';if(!d||!S.sk[id]||!S.sk[id].on)return 'Ta umiejętność jest wyłączona.';
+function okUse(t,id,k,host){const d=SK[id],c=S.cur;if(S.rr||S.nh)return 'Gra jest wstrzymana podczas trybu specjalnego.';if(!d||!S.sk[id]||!S.sk[id].on)return 'Ta umiejętność jest wyłączona.';
  const u=S.turn;let ph;
  if(c)ph=c.status=='window'?'w':'l';
  else if(u&&u.left>0)ph='t';
@@ -591,12 +1167,12 @@ const pk=k=>Object.entries(S.pinv[k]||{}).filter(([a,v])=>v>0&&SK[a]).map(([a,v]
 const rp=()=>{if(S.turn){S.turn.left=S.pdef;S.turn.run=true;S.turn.endAt=Date.now()+S.pdef*1000}};
 const nt=i=>{dropFx(true);S.usedT=S.teams.map(()=>0);S.turn={team:i,left:S.pdef,run:true,endAt:Date.now()+S.pdef*1000,fx:[]};log('Tura: '+S.teams[i].name);beep(600)};
 const lead=t=>{const L=S.leaders[t];return L&&conns[L]&&conns[L].open?L:null};
+
 /* ---------- ROSYJSKA RULETKA ---------- */
 const RR_INTRO=2600;
 const RRBLOCK=new Set(['hpick','good','bad','nopen','retry','closewin','back','renew','turn','nextturn','noturn','huse','newround','undo','approve','reject']);
 function rrStart(v){const n=Date.now();S.rr={id:n,ph:'open',q:v.q,a:v.a,win:v.win,lose:v.lose,sk:v.sk||'none',indiv:!!v.indiv,t0:n,openAt:n+RR_INTRO,t:v.t||0,dl:v.t>0?n+RR_INTRO+v.t*1000:0,team:null,by:null,byName:null,failed:[],res:null,until:0,prev:null};S.rrd={win:v.win,lose:v.lose,sk:v.sk||'none',indiv:!!v.indiv};S.rrt=v.t||0;
  log(`☠ Rosyjska Ruletka (gra wstrzymana): „${v.q.slice(0,80)}” · +${v.win} / −${v.lose}`)}
-/* wznowienie: czasy płyną dalej dokładnie od miejsca, w którym stanęły */
 function closeRR(why){const r=S.rr;if(!r)return;const dt=Math.max(0,Date.now()-r.t0);
  if(S.running)S.endAt+=dt;const u=S.turn;if(u&&u.run)u.endAt+=dt;const w=S.cur;if(w&&w.status=='window'&&w.we)w.we+=dt;
  UND.forEach(x=>{try{const o=JSON.parse(x.s);if(o.cur&&o.cur.we)o.cur.we+=dt;x.s=JSON.stringify(o)}catch(e){}});
@@ -634,6 +1210,194 @@ function rrClientHTML(p,me,tv){const r=p.rr,my=me&&me.team!=null?me.team:-1,sent
  else{main=q+rrTimer(p)+(tv?'<div class="mu rrhint">Zgłoszenia trwają…</div>':my<0?'<div class="mu rrhint">Nie masz drużyny — tylko obserwujesz.</div>':'<div class="mu rrhint">Naciśnij przycisk, gdy znasz odpowiedź.</div>');
   if(!tv&&my>=0)foot=`<button class="rrbuzz" data-a="rrbuzz" ${sent?'disabled':''}>${sent?'WYSŁANO…':'ZGŁASZAM SIĘ'}</button>`}
  return `<div class="rrscr">${head}<div class="rrmain">${main}</div>${foot?`<div class="rrfoot">${foot}</div>`:''}</div>`}
+
+/* ---------- RENDERING: NOC HAZARDU (HOST + GRACZ + TV) ---------- */
+function nhTableHTML(nh,canPlay,isHost){
+  const g=nh.game;
+  if(!g){
+    const gs=[['rlt','🎡','Ruletka Europejska','Obstawiaj numery, kolory i tuziny.'],
+              ['bj','🃏','Blackjack','Zagraj przeciwko krupierowi do 21.'],
+              ['pk','♠️','Poker Texas Hold\'em','Pojedynek 1 na 1 z krupierem.']].filter(x=>nh.games[x[0]]);
+    return `<div class="casino-felt"><h3 style="text-align:center;font-size:1.3em;margin-bottom:4px">Wybierz minigrę kasynową</h3><p class="mu" style="text-align:center">Grasz o żetony (${nh.chips} pkt). Niewykorzystane wrócą do wyniku drużyny.</p>
+      <div class="game-cards">${gs.map(([id,ic,nm,ds])=>`<button class="g-card" ${canPlay?`data-a="nhpickgame" data-g="${id}"`:'disabled'}><span class="g-ic">${ic}</span><b>${nm}</b><div class="mu" style="margin-top:6px">${ds}</div></button>`).join('')}</div></div>`;
+  }
+  if(g=='rlt'){
+    const r=nh.rlt,totBet=r.bets.reduce((s,x)=>s+x.amt,0);
+    const betMap={};r.bets.forEach(b=>betMap[b.k]=b.amt);
+    const cell=(k,lbl,cls,nums='')=>`<button class="rlt-cell ${cls}" ${canPlay?`data-a="nhact" data-g="rlt" data-op="bet" data-k="${k}" data-lbl="${esc(lbl)}" data-nums="${nums}"`:'disabled'}>${lbl}${betMap[k]?`<span class="rlt-bet-badge">${betMap[k]}</span>`:''}</button>`;
+    let grid=`<div class="rlt-wrap"><div class="rlt-grid">${cell('n:0','0','r-grn')}`;
+    for(let row=0;row<3;row++){
+      for(let col=0;col<12;col++){
+        const n=RLT_ROWS[row][col];
+        grid+=cell('n:'+n,n,NH_RED.has(n)?'r-red':'r-blk');
+      }
+      grid+=cell('c'+(3-row),'2:1','r-out');
+    }
+    grid+=`</div><div class="rlt-out-row">${cell('d1','1–12','r-out')}${cell('d2','13–24','r-out')}${cell('d3','25–36','r-out')}</div>
+      <div class="rlt-out-row2">${cell('low','1–18','r-out')}${cell('even','PARZYSTE','r-out')}${cell('red','🔴 CZERWONE','r-red')}${cell('blk','⚫ CZARNE','r-blk')}${cell('odd','NIEPARZYSTE','r-out')}${cell('high','19–36','r-out')}</div></div>`;
+    const chips=[10,25,50,100,500].map(v=>`<button class="c-btn c-${v} ${r.chip==v?'on':''}" ${canPlay?`data-a="nhact" data-g="rlt" data-op="chip" data-v="${v}"`:'disabled'}>${v}</button>`).join('');
+    return `<div class="casino-felt">
+      <div class="row between" style="margin-top:0">
+        <div class="row" style="margin:0"><div class="rlt-wheel"><div class="rlt-num-ball ${r.res?r.res.col:''}">${r.res?r.res.num:'?'}</div></div>
+        <div><b>🎡 Ruletka Europejska</b><div class="mu">Stawka na stole: <b>${totBet}</b> · Max stołu: ${nh.cfg.rltTableMax}</div><div class="mu">Ostatnie: ${r.hist.map(x=>`<span style="color:${x.col=='red'?'#ff6b6b':x.col=='grn'?'#34e39a':'#cbd5e1'};font-weight:800">${x.num}</span>`).join(', ')||'—'}</div></div></div>
+        ${canPlay?`<button class="mini" data-a="nhbackgames">← Zmień grę</button>`:''}
+      </div>
+      ${grid}
+      ${canPlay?`<div class="chips-sel">${chips}</div>
+      <div class="row" style="justify-content:center">
+        <button class="pri big" data-a="nhact" data-g="rlt" data-op="spin" ${totBet>0?'':'disabled'}>🎡 Zakręć kołem (${totBet} żet.)</button>
+        <button data-a="nhact" data-g="rlt" data-op="clear" ${totBet>0?'':'disabled'}>🗑 Wyczyść</button>
+      </div>`:'<p class="mu" style="text-align:center">Obserwujesz grę przy stole ruletki…</p>'}
+    </div>`;
+  }
+  if(g=='bj'){
+    const b=nh.bj;
+    const hideHole=b.ph=='play'&&!isHost;
+    const dCards=b.dealer.map((c,i)=>cardHTML(c,i===1&&hideHole)).join('');
+    const dScore=b.dealer.length?(hideHole?bjVal([b.dealer[0]]).sum+' + ?':bjVal(b.dealer).sum):'—';
+    const handsHTML=b.hands.map((h,idx)=>`<div class="card" style="margin:6px 0;padding:10px;border-color:${b.ph=='play'&&b.active===idx?'var(--ac)':'var(--bd)'}">
+      <div class="row between" style="margin:0"><b>Ręka ${idx+1} (${h.bet} żet.)</b><span>Suma: <b>${bjVal(h.cards).sum}</b></span></div>
+      <div class="cards-row">${h.cards.map(c=>cardHTML(c)).join('')}</div>
+    </div>`).join('');
+    let ctrls='';
+    if(canPlay){
+      if(b.ph=='bet'||b.ph=='done'){
+        ctrls=`<div class="row" style="justify-content:center">
+          <label class="mu">Zakład (${nh.cfg.bjMin}–${nh.cfg.bjMax}):</label>
+          <input id="bj_bet_in" class="pts" type="number" min="${nh.cfg.bjMin}" max="${nh.cfg.bjMax}" value="${b.bet}">
+          <button class="pri big" data-a="nhact" data-g="bj" data-op="deal" data-inp="bj_bet_in">🃏 Rozdaj karty</button>
+          <button data-a="nhbackgames">← Zmień grę</button>
+        </div>`;
+      }else if(b.ph=='play'){
+        const h=b.hands[b.active];
+        const canDbl=h.cards.length===2&&nh.chips>=h.bet;
+        const canSpl=h.cards.length===2&&b.hands.length<nh.cfg.bjMaxSplits+1&&nh.chips>=h.bet&&((['K','Q','J','10'].includes(h.cards[0].r)?10:h.cards[0].r)===(['K','Q','J','10'].includes(h.cards[1].r)?10:h.cards[1].r));
+        const canIns=b.dealer[0].r=='A'&&b.insBet===0&&h.cards.length===2&&nh.chips>=Math.floor(h.bet/2);
+        const canSur=nh.cfg.bjSurrender&&h.cards.length===2&&b.hands.length===1;
+        ctrls=`<div class="row" style="justify-content:center">
+          <button class="ok big" data-a="nhact" data-g="bj" data-op="hit">➕ Dobierz (Hit)</button>
+          <button class="no big" data-a="nhact" data-g="bj" data-op="stand">✋ Stop (Stand)</button>
+          <button data-a="nhact" data-g="bj" data-op="double" ${canDbl?'':'disabled'}>2× Podwój</button>
+          <button data-a="nhact" data-g="bj" data-op="split" ${canSpl?'':'disabled'}>✂️ Split</button>
+          ${canIns?`<button data-a="nhact" data-g="bj" data-op="ins">🛡 Ubezpieczenie (${Math.floor(h.bet/2)})</button>`:''}
+          ${canSur?`<button class="ghost" data-a="nhact" data-g="bj" data-op="surr">🏳 Poddaj się</button>`:''}
+        </div>`;
+      }
+    }
+    return `<div class="casino-felt">
+      <div style="text-align:center"><span class="mu">Krupier (${dScore})</span><div class="cards-row">${dCards||'<span class="mu">Brak kart</span>'}</div></div>
+      ${b.resMsg?`<div class="alert" style="text-align:center"><b>${esc(b.resMsg)}</b></div>`:''}
+      ${handsHTML}
+      ${ctrls||'<p class="mu" style="text-align:center">Obserwujesz rozdanie Blackjacka…</p>'}
+    </div>`;
+  }
+  if(g=='pk'){
+    const p=nh.pk;
+    const showBot=(p.ph=='done'&&p.resMsg.startsWith('Showdown'))||isHost;
+    const toCall=Math.max(0,p.bBet-p.pBet);
+    let ctrls='';
+    if(canPlay){
+      if(p.ph=='idle'||p.ph=='done'){
+        ctrls=`<div class="row" style="justify-content:center">
+          <button class="pri big" data-a="nhact" data-g="pk" data-op="deal">♠️ Rozdaj nowe rozdanie (Blindy ${nh.cfg.pkSb}/${nh.cfg.pkBb})</button>
+          <button data-a="nhbackgames">← Zmień grę</button>
+        </div>`;
+      }else if(p.toAct=='p'){
+        ctrls=`<div class="row" style="justify-content:center">
+          <button class="no" data-a="nhact" data-g="pk" data-op="fold">🏳 Pas (Fold)</button>
+          ${toCall===0?`<button class="ok" data-a="nhact" data-g="pk" data-op="check">✔ Czekaj (Check)</button>`:`<button class="ok" data-a="nhact" data-g="pk" data-op="call">✔ Sprawdź (${Math.min(p.pStack,toCall)})</button>`}
+          ${p.pStack>toCall?`<input id="pk_r_in" class="pts" type="number" min="${nh.cfg.pkMinRaise}" max="${p.pStack}" value="${Math.min(p.pStack,nh.cfg.pkMinRaise)}"><button class="pri" data-a="nhact" data-g="pk" data-op="raise" data-inp="pk_r_in">⬆ Podbij</button>`:''}
+          ${p.pStack>0?`<button class="no" data-a="nhact" data-g="pk" data-op="allin">🔥 ALL-IN (${p.pStack})</button>`:''}
+        </div>`;
+      }
+    }
+    return `<div class="casino-felt">
+      <div class="row between" style="margin-top:0">
+        <span>🤖 Krupier: <b>${p.bStack}</b> żet.</span>
+        <span class="chip-pill">PULA: ${p.pot}</span>
+        <span>👤 Gracz: <b>${p.pStack}</b> żet.</span>
+      </div>
+      <div style="text-align:center"><span class="mu">Karty krupiera${isHost&&p.ph!='done'?' (podgląd hosta)':''}</span><div class="cards-row">${p.bCards.map(c=>cardHTML(c,!showBot)).join('')||'<span class="mu">—</span>'}</div></div>
+      <div style="text-align:center"><span class="mu">Stół (${p.ph.toUpperCase()})</span><div class="cards-row">${p.board.map(c=>cardHTML(c)).join('')||'<span class="mu">Czeka na flop</span>'}</div></div>
+      <div style="text-align:center"><span class="mu">Twoje karty</span><div class="cards-row">${p.pCards.map(c=>cardHTML(c)).join('')||'<span class="mu">—</span>'}</div></div>
+      ${p.lastAct?`<div class="mu" style="text-align:center">${esc(p.lastAct)}</div>`:''}
+      ${p.resMsg?`<div class="alert" style="text-align:center"><b>${esc(p.resMsg)}</b></div>`:''}
+      ${ctrls}
+    </div>`;
+  }
+  return '';
+}
+
+function nhHostHTML(){
+  const nh=S.nh;
+  if(nh.ph=='open'){
+    return `<div class="card nh-panel">
+      <div class="row between" style="margin-top:0"><span class="flag">⏸ GRA WSTRZYMANA · NOC HAZARDU</span><span class="mu">Wejście: ${nh.cfg.entryMin}–${nh.cfg.entryMax} żet.</span></div>
+      <div class="nh-logo">🎰 NOC HAZARDU 🎰</div>
+      <p style="text-align:center;font-weight:700">Przycisk „WCHODZĘ DO KASYNA” jest już aktywny na ekranach graczy!</p>
+      <div class="rrteams">${S.teams.map((t,i)=>`<button class="rrtm" style="--tc:${COL[i]}" data-a="nhassign" data-t="${i}">${esc(t.name)} (${t.score} pkt)</button>`).join('')}</div>
+      <div class="row" style="justify-content:center"><button class="no" data-a="nhend">⏹ Anuluj Noc Hazardu</button></div>
+    </div>`;
+  }
+  const members=Object.entries(S.players).filter(([k,p])=>!p.tv&&p.team===nh.team);
+  const ctrlName=nh.ctrl&&S.players[nh.ctrl]?S.players[nh.ctrl].name:(S.mode=='local'?'Host (tryb lokalny)':'Brak gracza');
+  return `<div class="card nh-panel">
+    <div class="row between" style="margin-top:0">
+      <span class="flag">${nh.paused?'⏸ PAUZA':'🎰 NOC HAZARDU TRWA'}</span>
+      <div class="row" style="margin:0">
+        <span class="chip-pill">Drużyna: ${esc(S.teams[nh.team].name)}</span>
+        <span class="chip-pill">Żetony: ${nh.chips} (start: ${nh.startChips})</span>
+        <span class="chip-pill">Rundy: ${nh.rounds}${nh.cfg.maxRounds?'/'+nh.cfg.maxRounds:''}</span>
+      </div>
+    </div>
+    <div class="row between">
+      <span class="mu">Steruje stołem: <b>${esc(ctrlName)}</b></span>
+      ${members.length>1?`<div class="row" style="margin:0"><span class="mu">Zmień sterującego:</span>${members.map(([k,p])=>`<button class="mini ${nh.ctrl==k?'pri':''}" data-a="nhctrl" data-p="${k}">${esc(p.name)}</button>`).join('')}</div>`:''}
+    </div>
+    <div class="row">
+      <button data-a="nhpause">${nh.paused?'▶ Wznów':'⏸ Pauza'}</button>
+      <button data-a="nhchips">💰 Korekta żetonów</button>
+      <button data-a="nhcancelhand">↩ Anuluj rozdanie (zwrot)</button>
+      <button class="pri" data-a="nhend">🏁 Zakończ i rozlicz</button>
+    </div>
+    ${nhTableHTML(nh,S.mode=='local'&&!nh.paused,true)}
+  </div>`;
+}
+
+function nhClientHTML(p,me,tv){
+  const nh=p.nh,my=me&&me.team!=null?me.team:-1;
+  if(nh.ph=='open'){
+    return `<div class="nh-scr">
+      <div class="nh-logo">🎰 NOC HAZARDU 🎰</div>
+      <div class="rrmain">
+        <div class="rrq" style="border-color:rgba(255,210,74,.6)">Kasyno otwarte! Pierwsza drużyna, która się zgłosi, wchodzi do gry o wielkie punkty.<br><span class="mu">Wejście: ${nh.cfg.entryMin}–${nh.cfg.entryMax} żetonów z puli drużyny.</span></div>
+      </div>
+      ${!tv&&my>=0?`<div class="rrfoot"><button class="nh-buzz" data-a="nhbuzz">🎰 WCHODZĘ DO KASYNA!</button></div>`:`<p class="mu" style="text-align:center">${tv?'Widok TV — oczekujemy na zgłoszenie drużyny…':'Wybierz drużynę, aby zagrać.'}</p>`}
+    </div>`;
+  }
+  const isMyTeam=my===nh.team;
+  const isCtrl=isMyTeam&&nh.ctrl===cl.tok&&!nh.paused;
+  const teamMembers=p.players.filter(x=>x.team===nh.team&&x.on);
+  const voteBox=isMyTeam&&teamMembers.length>1?`<div class="vote-box">
+    <div class="row between" style="margin:0"><b>🗳 Głosowanie na sterującego stołem (remis rozstrzyga lider)</b><span class="mu">Steruje: <b>${esc((teamMembers.find(x=>x.id===nh.ctrl)||{}).name||'—')}</b></span></div>
+    <div class="row" style="margin-bottom:0">${teamMembers.map(m=>`<button class="mini ${nh.votes[cl.tok]===m.id?'pri':''}" data-a="nhvote" data-p="${m.id}">${esc(m.name)} (${Object.values(nh.votes).filter(v=>v===m.id).length})</button>`).join('')}</div>
+  </div>`:'';
+
+  return `<div class="nh-scr">
+    <div class="casino-bar">
+      <div><b style="color:var(--ac);font-size:1.15em">🎰 NOC HAZARDU</b> · Gra drużyna: <b style="color:${COL[nh.team]}">${esc(p.teams[nh.team].name)}</b></div>
+      <div class="row" style="margin:0">
+        <span class="chip-pill">💰 Żetony: ${nh.chips}</span>
+        <span class="chip-pill">Rundy: ${nh.rounds}${nh.cfg.maxRounds?'/'+nh.cfg.maxRounds:''}</span>
+        ${nh.paused?'<span class="flag">⏸ PAUZA HOSTA</span>':''}
+      </div>
+    </div>
+    ${voteBox}
+    ${!isMyTeam?`<div class="alert" style="text-align:center">📺 Oglądasz rozgrywkę drużyny <b style="color:${COL[nh.team]}">${esc(p.teams[nh.team].name)}</b> na żywo.</div>`:(!isCtrl&&!nh.paused?`<div class="alert" style="text-align:center">Stołem steruje <b>${esc((teamMembers.find(x=>x.id===nh.ctrl)||{}).name||'lider')}</b> — doradzaj na głos!</div>`:'')}
+    ${nhTableHTML(nh,isCtrl,false)}
+  </div>`;
+}
+
 function stageHTML(p){const c=S.cur,u=S.turn;
  if(c){const q=cq(),tc=COL[c.team];
   const fl=`${c.va?'<span class="flag">🎰 Va banque</span>':''}${c.life?'<span class="flag">❤ Drugie życie</span>':''}${c.cz!=null?'<span class="flag">🕷 Czarnuch → '+esc(S.teams[c.cz].name)+'</span>':''}${c.blind?'<span class="flag">🎯 Strzał w ciemno ×'+(S.blind/100)+'</span>':''}${S.bets.some(b=>b.stage=='armed')?'<span class="flag">🃏 Zakład Gambling na to pytanie</span>':''}${c.given?'<span class="flag">🎁 Oddane pytanie: zła odpowiedź −'+(S.opct==null?50:S.opct)+'%</span>':''}${c.forced?'<span class="flag">🧩 Pytanie wybrane przez rywali</span>':''}`;
@@ -658,15 +1422,33 @@ function playersHTML(p){const rows=p.players.slice().sort((a,b)=>(a.team==null?-
   <select data-p="${x.id}" aria-label="Drużyna gracza ${esc(x.name)}"><option value="-1" ${x.team==null?'selected':''}>— bez drużyny —</option>${S.teams.map((t,i)=>`<option value="${i}" ${i==x.team?'selected':''}>${esc(t.name)}</option>`).join('')}</select>
   <button class="mini" data-a="lead" data-p="${x.id}" ${x.team==null?'disabled':''} aria-label="Lider drużyny: ${esc(x.name)}" title="Ustaw lub zdejmij lidera">⭐</button><button class="mini" data-a="kick" data-p="${x.id}" aria-label="Usuń gracza ${esc(x.name)}">✕</button></div>`).join(''):'<p class="mu">Nikt jeszcze nie dołączył. Wyślij graczom link (przycisk „Link” u góry) albo podaj im kod pokoju.</p>'}
 
+function nhView(){
+  const nh=S.nh;if(!nh)return null;
+  let pkPub=null;
+  if(nh.pk){
+    const showBot=nh.pk.ph=='done'&&nh.pk.resMsg.startsWith('Showdown');
+    pkPub={...nh.pk,deck:[],bCards:nh.pk.bCards.map(c=>showBot?c:{r:'?',s:'?',v:0,red:false})};
+  }
+  let bjPub=null;
+  if(nh.bj){
+    const hideHole=nh.bj.ph=='play';
+    bjPub={...nh.bj,deck:[],dealer:nh.bj.dealer.map((c,i)=>(i===1&&hideHole)?{r:'?',s:'?',v:0,red:false}:c)};
+  }
+  return{
+    id:nh.id,ph:nh.ph,paused:nh.paused,games:nh.games,team:nh.team,ctrl:nh.ctrl,votes:nh.votes,
+    cfg:nh.cfg,chips:nh.chips,startChips:nh.startChips,rounds:nh.rounds,game:nh.game,
+    rlt:nh.rlt,bj:bjPub,pk:pkPub,lastMsg:nh.lastMsg
+  };
+}
+
 function pub(){const c=S.cur;return{teams:S.teams,
  players:Object.entries(S.players).filter(([k,p])=>!p.tv).map(([k,p])=>({id:k,name:p.name,team:p.team,on:!!(conns[k]&&conns[k].open)})),
  board:S.board.map(x=>({name:x.name,qs:x.qs.map(q=>({pts:q.pts,used:q.used,st:q.st==null?null:q.st}))})),
  cur:c&&{c:c.c,i:c.i,by:c.by&&S.players[c.by]?S.players[c.by].name:'host',team:c.team,status:c.status,pts:cq().pts,wl:c.wl||0,q:cq().q,va:!!c.va,life:!!c.life,given:!!c.given,forced:!!c.forced,blind:!!c.blind,epts:qv(c,cq()),cz:c.cz!=null?c.cz:null,note:c.note||null},
  time:S.time,run:S.running,max:S.max||0,inv:S.inv,shield:S.shield,fx:S.fx.map(f=>({id:f.id,t:f.t,tg:f.tg})),gmin:S.gmin,gmax:S.gmax,opct:S.opct==null?50:S.opct,bets:S.bets.map(b=>({g:b.g,tg:b.tg,amt:b.amt,side:b.side,stage:b.stage})),leaders:S.leaders,tdef:S.tdef,pdef:S.pdef,lim:S.lim||0,limT:S.limT||0,used:S.used,usedT:uT(),round:S.round,done:!S.cur&&allDone(),turn:S.turn&&{team:S.turn.team,left:S.turn.left,run:S.turn.run}}}
-const bcast=()=>{const s=pub();for(const k in conns)if(conns[k].open){
- /* gracz widzi tylko umiejętności własnej drużyny; widok TV i gracze bez drużyny nie widzą żadnych */
+const bcast=()=>{const s=pub(),nhv=nhView();for(const k in conns)if(conns[k].open){
  const pl=S.players[k],me=pl&&!pl.tv&&pl.team!=null?pl.team:-1;
- conns[k].send({t:'s',s:{...s,inv:s.inv.map((x,i)=>i===me?x:{}),shield:s.shield.map((x,i)=>i===me?x:(x>0&&x<shT()?x:0)),fx:s.fx.filter(f=>f.t===me),cur:s.cur&&(s.cur.team===me?{...s.cur,pts:s.cur.epts}:{...s.cur,va:false,life:false,cz:null,blind:false,note:s.cur.note&&s.cur.note.startsWith('🙋')?null:s.cur.note}),used:s.used.map((x,i)=>i===me?x:0),usedT:s.usedT.map((x,i)=>i===me?x:0),bets:s.bets.filter(b=>b.g===me),rr:rrView(k,me),my:mine(k)}})}};
+ conns[k].send({t:'s',s:{...s,inv:s.inv.map((x,i)=>i===me?x:{}),shield:s.shield.map((x,i)=>i===me?x:(x>0&&x<shT()?x:0)),fx:s.fx.filter(f=>f.t===me),cur:s.cur&&(s.cur.team===me?{...s.cur,pts:s.cur.epts}:{...s.cur,va:false,life:false,cz:null,blind:false,note:s.cur.note&&s.cur.note.startsWith('🙋')?null:s.cur.note}),used:s.used.map((x,i)=>i===me?x:0),usedT:s.usedT.map((x,i)=>i===me?x:0),bets:s.bets.filter(b=>b.g===me),rr:rrView(k,me),nh:nhv,my:mine(k)}})}};
 const commit=()=>{save();bcast();renderHost()};
 function openHost(code,fresh,n=0){
  let opened=false;wait('Tworzę pokój… łączenie z brokerem PeerJS','abort');
@@ -685,7 +1467,15 @@ function leaveHost(del){
  clearInterval(tmr);tmr=null;UND.length=0;if(del)LS.d('qz-host');
  rel();conns={};S=null;peer=null;$('#bn').style.display='none';home()}
 function startLocal(){startTimer();commit()}
-function tick(){if(!S)return;if(S.rr){const r=S.rr,now=Date.now();if(r.ph=='res'&&now>=r.until){closeRR('wynik rozliczony');commit()}else if(r.ph=='open'&&r.dl){const e=document.getElementById('rrleft');if(e)e.textContent=Math.max(0,Math.min(r.t,Math.ceil((r.dl-now)/1000)));if(now>=r.dl){rrTimeout();commit()}}return}let sync=false,end=false;
+function tick(){
+  if(!S)return;
+  if(S.nh){
+    const nh=S.nh;
+    if(!nh.paused&&nh.endAt>0&&Date.now()>=nh.endAt){nhFinish('upłynął limit czasu Nocy Hazardu');commit()}
+    return;
+  }
+  if(S.rr){const r=S.rr,now=Date.now();if(r.ph=='res'&&now>=r.until){closeRR('wynik rozliczony');commit()}else if(r.ph=='open'&&r.dl){const e=document.getElementById('rrleft');if(e)e.textContent=Math.max(0,Math.min(r.t,Math.ceil((r.dl-now)/1000)));if(now>=r.dl){rrTimeout();commit()}}return}
+  let sync=false,end=false;
  if(S.running){const r=Math.max(0,Math.ceil((S.endAt-Date.now())/1000));
   if(r!=S.time){S.time=r;setTm('tm',r);sync=true}
   if(r<=0){S.running=false;log('Koniec czasu');beep(200,.7);end=true}}
@@ -698,21 +1488,41 @@ function tick(){if(!S)return;if(S.rr){const r=S.rr,now=Date.now();if(r.ph=='res'
  if(sync)for(const k in conns)if(conns[k].open)conns[k].send({t:'tm',time:S.time,pk:u?u.left:0,wl:S.cur?S.cur.wl||0:0})}
 function startTimer(){wake();if(tmr)return;tmr=setInterval(tick,250)}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});
+
+function handleNhAct(m){
+  const nh=S.nh;if(!nh||nh.paused)return;
+  if(m.g=='rlt')rltAction(m);
+  else if(m.g=='bj')bjAction(m);
+  else if(m.g=='pk')pkAction(m);
+}
+
 function onMsg(c,m){if(!S)return;
  if(m.t=='join'){const k=m.tok;let p=S.players[k];
   if(!p){p=S.players[k]={name:m.name,team:null,tv:!!m.tv};log(p.tv?'Dołączył widok TV':m.name+' dołączył(a) do gry')}
   else p.name=m.name||p.name;
-  conns[k]=c;c.tok=k;c.on('close',()=>{if(conns[k]===c){delete conns[k];commit()}});commit()}
+  conns[k]=c;c.tok=k;c.on('close',()=>{if(conns[k]===c){delete conns[k];if(S.nh&&S.nh.team!=null)nhResolveController();commit()}});if(S.nh&&S.nh.team!=null)nhResolveController();commit()}
  else if(m.t=='team'){const p=S.players[c.tok],i=+m.i;if(!p||p.tv||p.team!=null||!S.teams[i])return;
   if(S.max>0&&Object.values(S.players).filter(x=>!x.tv&&x.team==i).length>=S.max){try{c.send({t:'err',msg:'Ta drużyna jest już pełna.'})}catch(e){}return}
-  p.team=i;log(p.name+' wybrał(a) drużynę: '+S.teams[i].name);commit()}
+  p.team=i;log(p.name+' wybrał(a) drużynę: '+S.teams[i].name);if(S.nh&&S.nh.team===i)nhResolveController();commit()}
  else if(m.t=='use'){const p=S.players[c.tok];if(!p||p.tv||p.team==null)return;const e=useSkill(p.team,m.id,m.tg,c.tok,false,{amt:m.amt,side:m.side,c:m.c,i:m.i});if(e)try{c.send({t:'err',msg:e})}catch(x){}}
  else if(m.t=='rrbuzz'){const r=S.rr,p=S.players[c.tok];if(!r||r.ph!='open'||!p||p.tv||p.team==null||r.failed.includes(p.team))return;
    if(Date.now()<r.openAt){try{c.send({t:'rrno'})}catch(e){}return}
    r.ph='ans';r.team=p.team;r.by=c.tok;r.byName=p.name;log(`☠ Ruletka: zgłosił(a) się ${p.name} (${S.teams[p.team].name})`);beep(900,.3);commit()}
+ else if(m.t=='nhbuzz'){const nh=S.nh,p=S.players[c.tok];if(!nh||nh.ph!='open'||!p||p.tv||p.team==null)return;
+   nh.ph='play';nh.team=p.team;nh.by=c.tok;nh.byName=p.name;nhInitBank(p.team);nhResolveController();
+   log(`🎰 Noc Hazardu: zgłosił(a) się ${p.name} (${S.teams[p.team].name})`);beep(850,.3);commit()}
+ else if(m.t=='nhvote'){const nh=S.nh,p=S.players[c.tok];if(!nh||nh.ph!='play'||!p||p.tv||p.team!==nh.team)return;
+   nh.votes[c.tok]=m.cand;nhResolveController();commit()}
+ else if(m.t=='nhpickgame'){const nh=S.nh,p=S.players[c.tok];if(!nh||nh.ph!='play'||nh.paused||!p||p.team!==nh.team||nh.ctrl!==c.tok||nh.game)return;
+   nhSelectGame(m.g);commit()}
+ else if(m.t=='nhbackgames'){const nh=S.nh,p=S.players[c.tok];if(!nh||nh.ph!='play'||nh.paused||!p||p.team!==nh.team||nh.ctrl!==c.tok||!nh.game)return;
+   H.nhbackgames();commit()}
+ else if(m.t=='nhact'){const nh=S.nh,p=S.players[c.tok];if(!nh||nh.ph!='play'||nh.paused||!p||p.team!==nh.team||nh.ctrl!==c.tok)return;
+   handleNhAct(m);commit()}
  else if(m.t=='leave'){const p=S.players[c.tok];if(p)log(p.name+' wyszedł(-ła)')}
- else if(m.t=='pick'){const p=S.players[c.tok];if(!p||p.tv||S.cur||S.rr||p.team==null)return;const u=S.turn;if(!u||u.team!=p.team||u.left<=0)return;const L=lead(p.team);if(L&&L!=c.tok)return;const q=S.board[m.c]&&S.board[m.c].qs[m.i];if(!q||q.used)return;
+ else if(m.t=='pick'){const p=S.players[c.tok];if(!p||p.tv||S.cur||S.rr||S.nh||p.team==null)return;const u=S.turn;if(!u||u.team!=p.team||u.left<=0)return;const L=lead(p.team);if(L&&L!=c.tok)return;const q=S.board[m.c]&&S.board[m.c].qs[m.i];if(!q||q.used)return;
   pushSnap('pick');u.run=false;S.cur={c:m.c,i:m.i,by:c.tok,team:p.team,award:p.team,status:'live'};applyFx(S.cur);go(S.cur);log(`${p.name} wybiera: ${S.board[m.c].name} za ${q.pts}`);beep(500);commit()}}
+
 let HT=null;
 function renderHost(){syncCol(S.teams.map(t=>t.color));const p=pub(),c=S.cur,online=S.mode!='local';
  if(!HT||(HT=='pl'&&!online))HT=online?'pl':'sk';
@@ -720,9 +1530,10 @@ function renderHost(){syncCol(S.teams.map(t=>t.color));const p=pub(),c=S.cur,onl
  const side=HT=='pl'?playersHTML(p):HT=='sk'?skillsHTML():`<div class="log">${S.log.map(l=>`<div>${esc(l)}</div>`).join('')||'<span class="mu">Tu pojawią się zdarzenia z gry.</span>'}</div>`;
  app.className='';
  app.innerHTML=`<div class="wrap"><div class="top"><img class="brand" src="icon-192.png" alt="">${online?`<span class="code" title="Kod pokoju">${S.code}</span><button data-a="copylink">📋 Link</button>`:'<b>Gra lokalna</b>'}<span class="sp"></span><span class="mu">runda ${S.round}</span>
- <button class="rrtop" data-a="rropen" ${S.rr?'disabled':''} title="Wstrzymaj grę i zadaj pytanie specjalne">${S.rr?'☠ Ruletka trwa…':'☠ Ruletka'}</button><button data-a="undo" ${UND.length&&!S.rr?'':'disabled'} title="${UND.length?esc(UND[UND.length-1].l):'Nie ma czego cofać'}">↶ Cofnij</button><button data-a="snd" aria-label="Dźwięk">${SND?'🔊':'🔇'}</button><button data-a="hmenu">☰ Menu</button></div>
+ <button class="nhtop" data-a="nhopen" ${S.rr||S.nh?'disabled':''} title="Otwórz kasyno dla drużyn">${S.nh?'🎰 Noc trwa…':'🎰 Noc Hazardu'}</button>
+ <button class="rrtop" data-a="rropen" ${S.rr||S.nh?'disabled':''} title="Wstrzymaj grę i zadaj pytanie specjalne">${S.rr?'☠ Ruletka trwa…':'☠ Ruletka'}</button><button data-a="undo" ${UND.length&&!S.rr&&!S.nh?'':'disabled'} title="${UND.length?esc(UND[UND.length-1].l):'Nie ma czego cofać'}">↶ Cofnij</button><button data-a="snd" aria-label="Dźwięk">${SND?'🔊':'🔇'}</button><button data-a="hmenu">☰ Menu</button></div>
  ${scoreHTML(p,true)}
- <div class="host"><div>${S.rr?rrHostHTML():`${stageHTML(p)}${boardHTML(p,c?'':'hpick')}`}</div>
+ <div class="host"><div>${S.nh?nhHostHTML():S.rr?rrHostHTML():`${stageHTML(p)}${boardHTML(p,c?'':'hpick')}`}</div>
  <aside class="side"><div class="tabs">${tabs.map(([k,l])=>`<button class="${HT==k?'on':''}" data-a="htab" data-t="${k}">${l}</button>`).join('')}</div><div class="card">${side}</div></aside></div></div>`}
 
 /* ---------- GRACZ / TV ---------- */
@@ -742,12 +1553,21 @@ function onClient(m){
  if(m.t=='bye')return leaveClient(m.why);
  if(m.t=='err')return tell(m.msg);
  if(m.t=='rrno'){RRSENT=null;if(P&&P.rr)renderClient();return}
- if(m.t=='s'){const old=P;P=m.s;P._t=Date.now();SS.s('qzok','1');if(P.rr){if(RRSEEN!==P.rr.id){RRSEEN=P.rr.id;RRSENT=null;if(SS.g('qzrr')!=String(P.rr.id)){SS.s('qzrr',String(P.rr.id));document.querySelectorAll('.ov').forEach(x=>x.remove());rrIntro()}}if(P.rr.ph!='open')RRSENT=null}else RRSEEN=null;if(!old||!old.cur||old.cur.status!='live')if(P.cur&&P.cur.status=='live')beep(700);if(old&&old.time>0&&P.time==0)beep(200,.7);if(P.turn&&(!old||!old.turn||old.turn.team!=P.turn.team))beep(600);renderClient()}
+ if(m.t=='s'){const old=P;P=m.s;P._t=Date.now();SS.s('qzok','1');
+  if(P.nh&&(!old||!old.nh)){document.querySelectorAll('.ov').forEach(x=>x.remove());beep(880,.25)}
+  if(P.rr){if(RRSEEN!==P.rr.id){RRSEEN=P.rr.id;RRSENT=null;if(SS.g('qzrr')!=String(P.rr.id)){SS.s('qzrr',String(P.rr.id));document.querySelectorAll('.ov').forEach(x=>x.remove());rrIntro()}}if(P.rr.ph!='open')RRSENT=null}else RRSEEN=null;
+  if(!old||!old.cur||old.cur.status!='live')if(P.cur&&P.cur.status=='live')beep(700);if(old&&old.time>0&&P.time==0)beep(200,.7);if(P.turn&&(!old||!old.turn||old.turn.team!=P.turn.team))beep(600);renderClient()}
  else if(m.t=='tm'&&P){P.time=m.time;if(P.turn)P.turn.left=m.pk;setTm('tm',m.time);setTm('pk',m.pk);if(P.cur)P.cur.wl=m.wl||0;setTm('wl',m.wl||0)}}
 let SKC=SS.g('qzsk')=='1';
 let RRSEEN=null,RRSENT=null;
 setInterval(()=>{if(role!='client'||!P||!P.rr||P.rr.left==null||!P.rr.total)return;const sh=Math.min(P.rr.total,Math.max(0,P.rr.left-(Date.now()-(P._t||0))/1000)),e=document.getElementById('rrsec');if(e)e.textContent=Math.ceil(sh);const t=document.querySelector('.rrtimer');if(t)t.classList.toggle('urgent',sh<=5)},250);
+
+// Przechwycenie akcji kasyna po stronie klienta
+A.nhpickgame=b=>{if(role=='client'&&cl)cl.conn.send({t:'nhpickgame',g:b.dataset.g});else if(role=='host'&&S&&S.nh){nhSelectGame(b.dataset.g);commit()}};
+A.nhbackgames=()=>{if(role=='client'&&cl)cl.conn.send({t:'nhbackgames'});else if(role=='host'&&S&&S.nh){H.nhbackgames();commit()}};
+
 function renderClient(){syncCol(P.teams.map(t=>t.color));const p=P,c=p.cur,me=p.players.find(x=>x.id==cl.tok),t=p.turn,tv=cl.tv;
+ if(p.nh){app.className='';app.innerHTML=nhClientHTML(p,me,tv);return}
  if(p.rr){app.className='';app.innerHTML=rrClientHTML(p,me,tv);return}
   if(me&&me.team==null&&!tv){app.className='';
   app.innerHTML=`<div class="narrow"><div class="top"><img class="brand" src="icon-192.png" alt=""><b>${esc(cl.name)}</b><span class="mu">pokój ${esc(cl.code)}</span><span class="sp"></span><button data-a="leave">← Wyjdź</button></div>
@@ -768,7 +1588,7 @@ function renderClient(){syncCol(P.teams.map(t=>t.color));const p=P,c=p.cur,me=p.
  app.innerHTML=`<div class="wrap"><div class="top"><img class="brand" src="icon-192.png" alt=""><b>${tv?'📺 Widok TV':esc(cl.name)}</b>${me&&me.team!=null?`<span style="color:${COL[me.team]}">● ${esc(p.teams[me.team].name)}${p.leaders[me.team]==cl.tok?' ⭐ lider':''}</span>`:''}<span class="mu">pokój ${esc(cl.code)}</span><span class="sp"></span><button data-a="snd" aria-label="Dźwięk">${SND?'🔊':'🔇'}</button><button data-a="leave">← Wyjdź</button></div>
  ${scoreHTML(p,false,me&&me.team!=null?me.team:null)}<div class="play ${sks?'':'nosk'}"><div class="qa">${qa}</div>${sks?`<aside class="sks">${sks}</aside>`:''}<div class="bd">${boardHTML(p,canPick?'pick':'',tv?null:!canPick)}</div></div></div>`}
 
-/* ---------- zapasowe logo (gdy logo.webp / icon-192.png nie są obok pliku) ---------- */
+/* ---------- zapasowe logo ---------- */
 const svgURI=x=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(x);
 const FB_LOGO=svgURI(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 512"><defs><radialGradient id="g" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#5a2fb0"/><stop offset="1" stop-color="#150c3d"/></radialGradient><linearGradient id="t" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe27a"/><stop offset="1" stop-color="#ff9f1c"/></linearGradient></defs><circle cx="260" cy="256" r="236" fill="url(#g)" stroke="#ffd24a" stroke-width="8"/><text x="260" y="130" text-anchor="middle" font-size="64" font-family="Arial,sans-serif">⭐ ❓ ⭐</text><text x="260" y="262" text-anchor="middle" font-size="108" font-weight="900" font-family="Arial Black,Impact,Arial,sans-serif" fill="url(#t)" stroke="#3a1c00" stroke-width="3">CWEL</text><text x="260" y="364" text-anchor="middle" font-size="108" font-weight="900" font-family="Arial Black,Impact,Arial,sans-serif" fill="url(#t)" stroke="#3a1c00" stroke-width="3">SHOW</text><text x="260" y="424" text-anchor="middle" font-size="30" letter-spacing="8" font-family="Arial,sans-serif" fill="#cfc6ff">TELETURNIEJ</text></svg>`);
 const FB_ICON=svgURI(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="40" fill="#2a1670"/><text x="96" y="124" text-anchor="middle" font-size="96" font-weight="900" font-family="Arial Black,Arial,sans-serif" fill="#ffd24a">C</text></svg>`);
