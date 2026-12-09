@@ -1,5 +1,5 @@
 // Teleturniej: skrypt offline. Zmień numer wersji przy każdej aktualizacji aplikacji.
-const V='teleturniej-v15';
+const V='teleturniej-v16';
 const SHELL=['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png','./icon-maskable.png','./logo.webp'];
 const PEERJS='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js';
 self.addEventListener('install',e=>{e.waitUntil((async()=>{
