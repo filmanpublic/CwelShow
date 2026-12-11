@@ -920,7 +920,7 @@ function bjAct(a){const n=S.nh,r=n.rt;if(n.game!='blackjack'||!r||r.ph!='play')r
  else if(a=='bjdouble'){if(!ac.dbl)return 'Nie można podwoić.';n.chips-=h.bet;h.bet*=2;h.dbl=true;h.cards.push(bjDraw(r));h.st=bjVal(h.cards).v>21?'bust':'stand';bjAdvance()}
  else if(a=='bjsplit'){if(!ac.split)return 'Nie można rozdzielić.';n.chips-=h.bet;const c2=h.cards.pop(),ace=bjCardVal(h.cards[0])==11,nw={cards:[c2],bet:h.bet,st:'act',dbl:false,split:true,res:null};
   h.split=true;if(ace){h.aceSplit=true;nw.aceSplit=true}h.cards.push(bjDraw(r));nw.cards.push(bjDraw(r));r.hands.splice(r.cur+1,0,nw);
-  if(ace||bjVal(h.cards).v==21){h.st='stand';bjAdvance()}else bjSetDl()}
+  if(ace){h.st='stand';nw.st='stand';bjAdvance()}else if(bjVal(h.cards).v==21){h.st='stand';bjAdvance()}else bjSetDl()}
  else if(a=='bjsur'){if(!ac.sur)return 'Poddanie jest niedostępne.';h.st='sur';bjAdvance()}
  return null}
 
